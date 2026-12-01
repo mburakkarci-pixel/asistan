@@ -846,6 +846,19 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
 .tq-cd small{display:block;font-size:11px;font-weight:500}.tq-cd small.lt{color:var(--bad)}.tq-cd small.ok{color:#2e9d5b}
 .tq-hint{margin-left:auto}
 #tqCfClr{padding:5px 10px;font-size:13px;border-color:var(--acc);color:var(--acc)}#tqCfClr[hidden]{display:none}
+.lk-inb{grid-column:1/-1}
+.lk-inr{display:flex;gap:8px}
+.lk-inr input{flex:1;min-width:0;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#eef3f7;padding:10px 12px;font:inherit}
+.lk-inr input::placeholder{color:rgba(238,243,247,.5)}
+.lk-inr input:focus{outline:2px solid color-mix(in srgb,var(--acc) 70%,#fff);outline-offset:1px}
+.lk-inr button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:0 18px;background:var(--acc);color:var(--acc-ink)}
+.lk-inpv{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.lk-inpv:empty{display:none}
+.lk-inpv .qa-c{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#eef3f7}
+.lk-inl{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-size:13px}.lk-inl:empty{display:none}
+.lk-inl div{opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lk-inl div::before{content:"✓ ";color:#5fd39a}
+.lk-inb small{display:block;margin-top:6px;opacity:.6;font-size:12px}
+#lkInbN{font-weight:500;letter-spacing:0;text-transform:none;opacity:.9}
+@media(min-width:721px) and (max-height:960px){.lk-inb small{display:none}.lk-inr input{padding:8px 12px}.lk-inb h3{margin-bottom:6px}}
 </style>
 <style id="uiStyle"></style>
 <style id="pgStyle"></style>
@@ -859,6 +872,7 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
     <div class="lk-cards">
       <div class="lk-card"><h3>Hava durumu</h3><div id="lkWx"><div class="lk-tip">Yükleniyor…</div></div></div>
       <div class="lk-card lk-note"><h3>Hızlı not</h3><textarea id="lkNote" placeholder="Aklına geleni yaz…" aria-label="Hızlı not"></textarea><small>Otomatik kaydedilir · paneldeki Hızlı not kartıyla aynı nottur</small></div>
+      <div class="lk-card lk-inb"><h3>📥 Gelen kutusu <span id="lkInbN"></span></h3><div class="lk-inr"><input type="text" id="lkInb" placeholder="Aklındakini yaz, Enter ile kutuya at · ör. cuma 10 adet 6205 rulman" aria-label="Gelen kutusuna ekle" autocomplete="off"><button type="button" id="lkInbGo">At</button></div><div class="lk-inpv" id="lkInbPv"></div><div class="lk-inl" id="lkInbL"></div><small>Giriş yaptıktan sonra Bugün ekranında görev, etkinlik, talep ya da nota çevirirsin</small></div>
     </div>
     <div class="lk-pin">
       <div class="lk-msg" id="lkMsg" aria-live="polite">PIN'ini gir</div>
@@ -5189,6 +5203,7 @@ function lockShow(mode){
   $("#lkName").textContent=lkName();$("#lkSkip").hidden=LK.mode==="unlock";$("#lkForgot").hidden=LK.mode!=="unlock";
   lkMsg(LK.mode==="unlock"?"PIN'ini gir":"Yeni 4 haneli PIN belirle");
   const n=$("#lkNote");if(document.activeElement!==n)n.value=wxl("qnote","");
+  LK.inbS=[];lkInbDraw();const ii=$("#lkInb");if(ii)ii.value="";const ip=$("#lkInbPv");if(ip)ip.innerHTML="";
   document.documentElement.classList.add("locked");lkClock();clearInterval(LK.tick);LK.tick=setInterval(lkClock,1000);lkWeather();
   if(document.activeElement&&document.activeElement.blur&&!$("#lock").contains(document.activeElement))document.activeElement.blur();
 }
@@ -5235,11 +5250,23 @@ addEventListener("keydown",e=>{
   if(!lkOn())return;
   e.stopPropagation();
   if(e.target&&e.target.id==="lkNote")return;
+  if(e.target&&e.target.id==="lkInb"){if(e.key==="Enter"&&!e.isComposing){e.preventDefault();lkInbAdd()}else if(e.key==="Escape"){e.target.value="";$("#lkInbPv").innerHTML=""}return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   let k=null;if(/^\d$/.test(e.key))k=e.key;else if(e.key==="Backspace")k="back";else if(e.key==="Escape")k="clear";else if(e.key==="Enter"){e.preventDefault();lkSubmit();return}
   if(k){e.preventDefault();lkKey(k);const b=$(`#lkPad [data-lk="${k}"]`);if(b){b.classList.add("press");setTimeout(()=>b.classList.remove("press"),110)}}
 },true);
-addEventListener("contextmenu",e=>{if(lkOn()&&!(e.target.closest&&e.target.closest("#lkNote")))e.stopPropagation()},true);
+addEventListener("contextmenu",e=>{if(lkOn()&&!(e.target.closest&&e.target.closest("#lkNote,#lkInb")))e.stopPropagation()},true);
+/* kilit ekranından gelen kutusuna ekleme: yalnızca bu oturumda eklenenler gösterilir, kutudaki eski öğeler PIN'siz görünmez */
+function lkInbDraw(){
+  const n=(db.inbox||[]).length,c=$("#lkInbN");if(c)c.textContent=n?"· "+n+" öğe":"";
+  const l=$("#lkInbL");if(l)l.innerHTML=(LK.inbS||[]).slice(-4).map(t=>`<div>${esc(t)}</div>`).join("");
+}
+function lkInbAdd(){
+  const i=$("#lkInb"),v=i.value.replace(/\s+/g," ").trim();if(!v){i.focus();return}
+  if(inbAdd(v,true)){(LK.inbS=LK.inbS||[]).push(v);i.value="";$("#lkInbPv").innerHTML="";lkInbDraw();i.focus()}
+}
+$("#lkInbGo").onclick=lkInbAdd;
+$("#lkInb").addEventListener("input",e=>{$("#lkInbPv").innerHTML=typeof inbChips==="function"?inbChips(e.target.value):""});
 /* otomatik kilit: uygulama arka planda belirlenen süreden uzun kalırsa */
 document.addEventListener("visibilitychange",()=>{
   if(!pinSet())return;
