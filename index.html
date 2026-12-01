@@ -675,6 +675,35 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
 #whPop .wh-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:15px}
 #whPop .wh-s{margin-top:8px}#whPop .wh-s small{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600}
 #whPop .wh-s p{margin:2px 0 0}#whPop .wh-t p{color:var(--acc)}
+/* bildirimler sekmesi */
+.nf-ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.nf-c{border:1px solid var(--line);border-radius:var(--r,12px);padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.nf-ct{display:flex;gap:10px;align-items:center}.nf-ct small{display:block;color:var(--mute);font-size:12px}.nf-ci{font-size:24px;line-height:1}
+.nf-c .tag{margin:0}
+.nf-g{margin-top:10px}.nf-gh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;margin:6px 0 2px}
+.nf-r{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.nf-rt{flex:1;min-width:0}.nf-rt b{font-weight:600}.nf-rt small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.nf-r:not(.on) .nf-ps{opacity:.5}
+.nf-ps{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}
+.nf-p{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.nf-p input[type=time],.nf-p select{font:inherit;font-size:13px}
+.nf-pc{color:var(--ink)}
+.nf-loc{font-size:11px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:4px}
+.tgl{position:relative;flex:none;width:40px;height:23px;margin-top:1px;cursor:pointer}
+.tgl input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.tgl i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .15s}
+.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.tgl input:checked+i{background:var(--acc)}.tgl input:checked+i::after{transform:translateX(17px)}
+.tgl input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.nf-day{font-weight:700;font-size:13px;margin:12px 0 4px;color:var(--acc)}
+.nf-u{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.nf-u.mu{opacity:.5}.nf-u.mu .nf-ub b{text-decoration:line-through}
+.nf-ut{font-variant-numeric:tabular-nums;width:44px;flex:none}.nf-ui{width:22px;text-align:center;flex:none}
+.nf-ub{flex:1;min-width:0;cursor:default}.nf-ub[data-topen],.nf-ub[data-eopen]{cursor:pointer}
+.nf-ub b{display:block;font-weight:600;font-size:14px}.nf-ub small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nf-ub .nf-sh{color:var(--warn)}
+.nf-chs{display:flex;gap:4px;flex:none;font-size:13px}.nf-mb{flex:none;padding:4px 10px;font-size:12.5px}
+.nf-l{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.nf-l small{color:var(--mute);width:96px;flex:none}.nf-l b{display:block}.nf-l span{color:var(--mute)}
+@media(max-width:720px){.nf-u{flex-wrap:wrap}.nf-chs{display:none}}
 </style>
 <style id="uiStyle"></style>
 <style id="pgStyle"></style>
@@ -702,6 +731,7 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
   <button data-t="panel" class="on" title="Panel"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="nl2">Panel</span></button>
   <button data-t="gorev" title="Görevler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8 5.7-5.8"/></svg><span class="nl2">Görevler</span></button>
   <button data-t="takvim" title="Takvim"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span class="nl2">Takvim</span></button>
+  <button data-t="bildirim" title="Bildirimler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span class="nl2">Bildirimler</span></button>
   <div class="ng" aria-hidden="true">Çalışma</div>
   <button data-t="proje" title="Projeler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 7v8M12 7v5M16 7v10"/></svg><span class="nl2">Projeler</span></button>
   <button data-t="notlar" title="Notlar"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span class="nl2">Notlar</span></button>
@@ -774,7 +804,7 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
     <h3 id="gunBaslik"></h3><div id="gunListe"></div>
     <div class="row" style="margin-top:10px">
       <input type="text" id="eBaslik" placeholder="Etkinlik adı"><input type="time" id="eSaat" aria-label="Saat">
-      <select id="eHat" aria-label="Hatırlatma"><option value="0">Hatırlatma yok</option><option value="10" selected>10 dk önce</option><option value="60">1 saat önce</option><option value="1440">1 gün önce</option></select>
+      <select id="eHat" aria-label="Hatırlatma"><option value="0">Hatırlatma yok</option><option value="5">5 dk önce</option><option value="10" selected>10 dk önce</option><option value="15">15 dk önce</option><option value="30">30 dk önce</option><option value="60">1 saat önce</option><option value="120">2 saat önce</option><option value="1440">1 gün önce</option><option value="2880">2 gün önce</option></select>
       <button class="btn" id="eEkle">Etkinlik ekle</button>
     </div>
   </div>
@@ -853,6 +883,29 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
   <div class="box" id="muhC"></div>
   <div class="box" id="muhT"></div>
 </section>
+<section id="bildirim">
+  <h2>Bildirimler</h2><p class="sub">Görev, etkinlik, proje ve alışkanlık hatırlatmalarını tek yerden ayarla. Aynı kurallar hem uygulama açıkken bu cihazda hem de kapalıyken telefonda (ntfy) çalışır.</p>
+  <div class="box"><h3>Kanallar</h3>
+    <div class="nf-ch">
+      <div class="nf-c"><div class="nf-ct"><span class="nf-ci">🔔</span><div><b>Bu cihaz</b><small id="nfBrSt"></small></div></div>
+        <p class="tag">Uygulama açıkken ekranın köşesinde uyarı çıkar; izin verirsen işletim sisteminin bildirimi de gelir.</p>
+        <div class="row"><button class="btn g" id="bildirimIzin">Bildirim izni ver</button><button class="btn g" id="nfBrTest">Dene</button></div></div>
+      <div class="nf-c"><div class="nf-ct"><span class="nf-ci">📱</span><div><b>Telefon (ntfy)</b><small id="nDurum"></small></div></div>
+        <p class="tag">Telefona ücretsiz <b>ntfy</b> uygulamasını kur ve aşağıdaki konu adına abone ol. Bildirimler önümüzdeki 3 gün için sunucuya zamanlanır; uygulama kapalıyken de gelir. Silinen ya da değişen öğenin bildirimi otomatik iptal edilir.</p>
+        <label class="f" for="nConu">Konu adı (tahmin edilmesi zor olsun, şifre gibi)</label>
+        <input type="text" id="nConu" style="width:100%">
+        <div class="row" style="margin-top:8px"><button class="btn" id="nAc">Kaydet ve aç</button><button class="btn g" id="nKapat">Kapat</button><button class="btn g" id="nTest">Dene</button><button class="btn g" id="nReset" title="Sunucuda bekleyen tüm eski bildirimleri iptal edip güncel olanları yeniden kurar">Bekleyenleri sıfırla</button></div></div>
+      <div class="nf-c"><div class="nf-ct"><span class="nf-ci">☀️</span><div><b>Sabah özeti</b><small>Telefona, her sabah</small></div></div>
+        <p class="tag">Hava, görevler, etkinlikler, süren projeler, atasözü ve motivasyon cümlesi. Telefon bildirimi açıkken çalışır.</p>
+        <div class="opt"><span>Her sabah gönder</span><input type="checkbox" id="dyOn"></div>
+        <div class="opt"><span>Saat</span><input type="time" id="dyAt"></div>
+        <div class="row" style="margin-top:6px"><button class="btn g" id="dyTest">Özeti şimdi gönder</button></div></div>
+    </div>
+  </div>
+  <div class="box"><h3>Kurallar</h3><p class="tag" style="margin:-4px 0 6px">Açtığın her kural yaklaşan bildirimler listesine hemen yansır.</p><div id="nfRules"></div></div>
+  <div class="box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Yaklaşan bildirimler</h3><span class="tag" id="nfUpSum"></span></div><div id="nfUp"></div></div>
+  <div class="box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Son gösterilenler</h3><button class="btn g" id="nfLogClr">Temizle</button></div><p class="tag" style="margin:4px 0 6px">Bu cihazda, uygulama açıkken çıkan bildirimler.</p><div id="nfLog"></div></div>
+</section>
 <section id="ayar">
   <h2>Ayarlar</h2>
   <div class="box"><h3>Genel durum</h3><div class="stat" id="stSum"></div></div>
@@ -882,15 +935,7 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
   <div class="box"><h3>Konum (hava durumu)</h3>
     <div class="row"><input type="text" id="cSehir" placeholder="Şehir adı"><button class="btn" id="cBul">Şehri bul</button><button class="btn g" id="cKonum">Konumumu kullan</button></div>
     <p class="tag" id="cDurum" style="margin-top:8px"></p></div>
-  <div class="box"><h3>Telefon bildirimleri (uygulama kapalıyken)</h3>
-    <p class="sub" style="margin:0 0 10px">Telefona ücretsiz ntfy uygulamasını kur, aşağıdaki konu adına abone ol. Anımsatıcısı olan görevler ve hatırlatması açık etkinlikler önümüzdeki 3 gün için zamanlanır. Bir öğeyi silince, tamamlayınca veya değiştirince bekleyen bildirimi de iptal edilir. Bu ayarlar Gist bağlıysa diğer cihazlarla eşitlenir.</p>
-    <label class="f" for="nConu">Konu adı (tahmin edilmesi zor olsun, bir şifre gibi davranır)</label>
-    <input type="text" id="nConu" style="width:100%">
-    <div class="row" style="margin-top:10px"><button class="btn" id="nAc">Kaydet ve aç</button><button class="btn g" id="nKapat">Kapat</button><button class="btn g" id="nTest">Test gönder</button><button class="btn g" id="nReset" title="Sunucuda bekleyen tüm eski bildirimleri iptal edip güncel olanları yeniden kurar">Bekleyen bildirimleri sıfırla</button><button class="btn g" id="bildirimIzin">Tarayıcı bildirimi izni</button></div>
-    <div class="opt" style="margin-top:12px"><span>Her sabah günün özeti<small>Hava, görevler, devam eden projeler, etkinlikler, atasözü ve motivasyon. Yapay zeka destekli; sonraki 3 gün için zamanlanır</small></span><input type="checkbox" id="dyOn"></div>
-    <div class="opt"><span>Özet saati</span><input type="time" id="dyAt"></div>
-    <div class="row" style="margin-top:8px"><button class="btn g" id="dyTest">Özeti şimdi gönder</button></div>
-    <p class="tag" id="nDurum" style="margin-top:8px"></p></div>
+  <div class="box"><h3>Bildirimler</h3><p class="sub" style="margin:0 0 10px">Telefon bildirimleri (ntfy), sabah özeti, tarayıcı bildirim izni ve hatırlatma kuralları artık ayrı <b>Bildirimler</b> sekmesinde.</p><button class="btn" id="nfGoBtn" type="button">Bildirimler'i aç</button></div>
   <div class="box"><h3>Piyasalar ve akaryakıt</h3>
     <p class="sub" style="margin:0 0 10px">Dolar, euro ve gram altın otomatik gelir. Akaryakıt fiyatı otomatik alınamazsa buraya elle yazabilirsin (TL/litre).</p>
     <div class="row"><input type="text" inputmode="decimal" id="fyB" placeholder="Benzin"><input type="text" inputmode="decimal" id="fyM" placeholder="Motorin"><input type="text" inputmode="decimal" id="fyL" placeholder="LPG"></div>
@@ -1729,12 +1774,20 @@ $("#hSrc").addEventListener("click",async e=>{
     bad.forEach(x=>{x.c.feeds=x.c.feeds.filter(u=>u!==x.u);delete feedStat[x.u];localStorage.removeItem("n2:"+x.u)});feedStatSave();db.newsU=Date.now();save(true);toast(bad.length+" kaynak silindi. Yeni adresleri yukarıdan ekleyebilirsin.");haberler(true)}
 });
 /* haber kategorilerini bir kez yeni düzene geçir: Son Dakika, Dünya, Spor, Ekonomi, Sanayi, Kültür-Sanat, Teknoloji, Adana Sanayi.
-   Eski kategori ve adresler silinir. newsU "şimdi" değil eski değerin bir fazlası yapılır; böylece başka cihazda
-   bu geçişten sonra eklenen adresler eşitlemede kaybolmaz. */
+   Kullanıcının kendi eklediği bir RSS adresi varsa HİÇBİR şey silinmez; yalnızca eksik kategoriler sona eklenir.
+   Eski kategoriler yalnızca içlerinde sadece eski varsayılan adresler varsa kaldırılır. */
 (function(){
   if(localStorage.getItem("newsCats2"))return;localStorage.setItem("newsCats2","1");
+  const OLD_DEF=["https://feeds.bbci.co.uk/turkce/rss.xml","https://rss.dw.com/rdf/rss-tur-all","https://www.aa.com.tr/tr/rss/default?cat=spor","https://www.aa.com.tr/tr/rss/default?cat=ekonomi","https://feeds.bbci.co.uk/sport/rss.xml"];
   const names=db.news.map(c=>c.name);
   if(names.length===NEWS_CATS.length&&NEWS_CATS.every((n,i)=>names[i]===n))return;
+  const custom=db.news.some(c=>(c.feeds||[]).some(u=>!OLD_DEF.includes(u)));
+  if(custom){
+    const have=new Set(db.news.map(c=>c.name.toLocaleLowerCase("tr")));let add=0;
+    NEWS_CATS.forEach(n=>{if(!have.has(n.toLocaleLowerCase("tr"))){db.news.push({name:n,feeds:[]});add++}});
+    if(add){db.newsU=(db.newsU||0)+1;setTimeout(()=>save(true),3000)}
+    return;
+  }
   db.news=NEWS_CATS.map(name=>({name,feeds:[]}));db.newsU=(db.newsU||0)+1;newsView="Özet";
   Object.keys(localStorage).filter(k=>k.startsWith("n2:")||k.startsWith("n:")).forEach(k=>localStorage.removeItem(k));
   feedStat={};feedStatSave();localStorage.setItem("newsFix1","1");
@@ -2094,6 +2147,7 @@ function renderSection(t,force){
   else if(t==="gorev"){if(!$("#gpdf").hidden)gpRender();else renderTodo(force)}
   else if(t==="takvim"){drawCal();drawCalEvents()}
   else if(t==="proje")renderProj();
+  else if(t==="bildirim"){if(typeof nfRender==="function")nfRender()}
   else if(t==="ayar"){uiForm();dailyForm();if(typeof trRender==="function")trRender();if(typeof bkUi==="function")bkUi();if(typeof pinForm==="function")pinForm();if(typeof ntfyForm==="function")ntfyForm()}
 }
 function render(){
@@ -2193,6 +2247,78 @@ function fill(){$("#aKey").value=db.settings.gemini;$("#aModel").value=db.settin
 $("#aKaydet").onclick=()=>{db.settings.gemini=$("#aKey").value.trim();db.settings.model=normalizeGeminiModel($("#aModel").value);save(true);gStat();toast("Kaydedildi.")};
 $("#bildirimIzin").onclick=async()=>{if(!("Notification" in window))return toast("Tarayıcı bildirim desteklemiyor.");toast((await Notification.requestPermission())==="granted"?"Tarayıcı bildirimi açık.":"İzin verilmedi.")};
 
+/* ===== Bildirim kuralları: tek motor. Sayfa içi uyarılar (check), telefon (ntfy) ve "Yaklaşan bildirimler" listesi
+   hepsi nfPlan() çıktısını kullanır. Kurallar db.settings.nf içinde; Gist ile cihazlar arasında eşitlenir. ===== */
+const NF_DEF={taskRem:{on:true,before:0},taskDue:{on:false,at:"09:00",star:false},taskLate:{on:false,at:"18:00"},myday:{on:false,at:"20:00"},
+  evRem:{on:true,def:10},evStart:{on:false},evDay:{on:false,at:"08:00"},evEve:{on:false,at:"20:30"},
+  projDue:{on:false,days:3,at:"09:00"},habit:{on:false,at:"21:00"},water:{on:false,every:2,from:"10:00",to:"18:00"},focus:{on:false,min:50},
+  quiet:{on:false,from:"23:00",to:"07:30",evOk:true},prio:{on:true},mute:{}};
+function nfGet(){const s=db.settings.nf||(db.settings.nf={});Object.keys(NF_DEF).forEach(k=>{if(k==="mute"){if(!s.mute||typeof s.mute!=="object")s.mute={}}else s[k]=Object.assign({},NF_DEF[k],s[k]||{})});return s}
+const NF_RULES=[
+  {g:"Görevler",id:"taskRem",t:"Görev anımsatıcısı",d:"Görevde kurduğun anımsatıcı saatinde uyarır. İstersen saatinden önce de haber verir.",p:[["before","sel","Ayrıca önceden",[[0,"Hayır"],[5,"5 dk önce"],[10,"10 dk önce"],[15,"15 dk önce"],[30,"30 dk önce"],[60,"1 saat önce"],[120,"2 saat önce"]]]]},
+  {g:"Görevler",id:"taskDue",t:"Bugün bitecek görevler",d:"Bitiş tarihi o güne düşen açık görevleri (tekrarlar dahil) seçtiğin saatte tek bildirimde toplar.",p:[["at","time","Saat"],["star","chk","Yalnızca önemliler"]]},
+  {g:"Görevler",id:"taskLate",t:"Geciken görevler",d:"Bitiş tarihi geçmiş görevin varsa her gün seçtiğin saatte hatırlatır.",p:[["at","time","Saat"]]},
+  {g:"Görevler",id:"myday",t:"Günüm kontrolü",d:"Günüm listende tamamlanmamış görev kaldıysa akşam hatırlatır.",p:[["at","time","Saat"]]},
+  {g:"Etkinlikler",id:"evRem",t:"Etkinlik hatırlatması",d:"Her etkinliğin kendi hatırlatma süresinde uyarır. Yeni etkinliklerde seçili gelecek süreyi de buradan belirle.",p:[["def","sel","Yeni etkinlikte",null]]},
+  {g:"Etkinlikler",id:"evStart",t:"Etkinlik başlarken",d:"Saatli etkinlik başladığı anda ikinci bir bildirim gönderir."},
+  {g:"Etkinlikler",id:"evDay",t:"Günün programı",d:"Etkinlik olan günlerde, seçtiğin saatte o günün etkinlik listesini gönderir.",p:[["at","time","Saat"]]},
+  {g:"Etkinlikler",id:"evEve",t:"Bir gün önceden",d:"Ertesi gün etkinliğin varsa akşamdan haber verir.",p:[["at","time","Saat"]]},
+  {g:"Projeler",id:"projDue",t:"Proje bitişi yaklaşıyor",d:"Tamamlanmamış projelerin bitişine seçtiğin süre kala her gün hatırlatır; bitiş günü dahil.",p:[["days","sel","Kala",[[1,"1 gün"],[2,"2 gün"],[3,"3 gün"],[5,"5 gün"],[7,"1 hafta"]]],["at","time","Saat"]]},
+  {g:"Alışkanlık ve sağlık",id:"habit",t:"Alışkanlık hatırlatması",d:"O gün işaretlemediğin alışkanlıkları seçtiğin saatte hatırlatır. Hepsini yaptıysan bildirim gelmez.",p:[["at","time","Saat"]]},
+  {g:"Alışkanlık ve sağlık",id:"water",t:"Su içme",d:"Seçtiğin saatler arasında düzenli aralıklarla su içmeyi hatırlatır.",p:[["every","sel","Sıklık",[[1,"Her saat"],[2,"2 saatte bir"],[3,"3 saatte bir"]]],["from","time","Başlangıç"],["to","time","Bitiş"]]},
+  {g:"Alışkanlık ve sağlık",id:"focus",t:"Mola hatırlatması",d:"Paneldeki odak sayacı çalışırken belirlediğin sürede bir kısa mola önerir. Yalnızca uygulama açıkken çalışır.",p:[["min","sel","Her",[[25,"25 dk"],[50,"50 dk"],[90,"90 dk"]]]],local:true},
+  {g:"Sessiz saatler ve öncelik",id:"quiet",t:"Rahatsız etme",d:"Bu saatler arasına düşen bildirimler sessiz saat bitince gönderilir.",p:[["from","time","Başlangıç"],["to","time","Bitiş"],["evOk","chk","Etkinlik hatırlatmaları yine de zamanında gelsin"]]},
+  {g:"Sessiz saatler ve öncelik",id:"prio",t:"Önemli görevler öne çıksın",d:"Yıldızlı görevlerin ve geciken görevlerin telefon bildirimi yüksek öncelikle gelir (ntfy'de sesli ve belirgin)."}
+];
+const NF_ICO={a:"⏰",b:"⏳",e:"📅",es:"▶️",td:"✅",tl:"⚠️",md:"☀",ed:"🗓",ee:"🌙",pd:"🏗",hb:"🌱",w:"💧"};
+const NF_TAG={a:"alarm_clock",b:"hourglass_flowing_sand",e:"calendar",es:"arrow_forward",td:"white_check_mark",tl:"warning",md:"sunny",ed:"spiral_calendar",ee:"crescent_moon",pd:"building_construction",hb:"seedling",w:"droplet"};
+const NT_TITLES=["Anımsatıcı","Yaklaşıyor","Etkinlik","Başlıyor","Bugün bitecek görevler","Geciken görevler","Günüm","Günün programı","Yarın","Proje bitişi","Alışkanlıklar","Su içme zamanı"];
+const nfHM=s=>{const[h,m]=String(s||"0:0").split(":").map(Number);return(h||0)*60+(m||0)};
+const nfAt=(k,hm)=>{const d=new Date(k+"T00:00");d.setMinutes(nfHM(hm));return d.getTime()};
+const nfT=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const nfList=(arr,f,n)=>arr.slice(0,n||6).map(x=>"• "+f(x)).join("\n")+(arr.length>(n||6)?`\n+${arr.length-(n||6)} daha`:"");
+/* sessiz saat: bildirim sessiz aralığa düşerse aralığın bitişine kaydırılır */
+function nfQuiet(at,kind,N){
+  const q=N.quiet;if(!q.on)return{at,shift:false};if(q.evOk&&(kind==="e"||kind==="es"))return{at,shift:false};
+  const f=nfHM(q.from),t=nfHM(q.to);if(f===t)return{at,shift:false};
+  const d=new Date(at),m=d.getHours()*60+d.getMinutes(),inQ=f<t?(m>=f&&m<t):(m>=f||m<t);
+  if(!inQ)return{at,shift:false};
+  const e=new Date(d);e.setHours(0,0,0,0);if(f>t&&m>=f)e.setDate(e.getDate()+1);e.setMinutes(t);return{at:e.getTime(),shift:true};
+}
+function nfPlan(from,to){
+  const N=nfGet(),out=[],td=todayS();
+  const add=(kind,k,at,title,msg,ref,star)=>{const q=nfQuiet(at,kind,N);if(q.at<from||q.at>to)return;out.push({kind,k,at:q.at,orig:at,shift:q.shift,title,msg,ref,star:!!star,ico:NF_ICO[kind]||"🔔",muted:!!N.mute[k]})};
+  const days=[];{const d=new Date(from);d.setHours(0,0,0,0);d.setDate(d.getDate()-1);while(d.getTime()<=to){days.push(iso(d));d.setDate(d.getDate()+1)}}
+  if(N.taskRem.on)db.tasks.forEach(t=>{if(!t.rem||t.done)return;const at=new Date(t.rem).getTime();if(!at)return;
+    add("a","a-"+t.id,at,"Anımsatıcı",t.title,{t:t.id},t.star);
+    if(+N.taskRem.before>0)add("b","b-"+t.id,at-N.taskRem.before*6e4,"Yaklaşıyor · "+N.taskRem.before+" dk",t.title+" · "+t.rem.slice(11,16),{t:t.id},t.star)});
+  if(N.evRem.on||N.evStart.on)db.events.forEach(e=>{if(!e.date)return;const st=new Date(e.date+"T"+(e.time||"09:00")).getTime(),m=e.title+(e.time?" · "+e.time:"")+(e.loc?" · "+e.loc:"");
+    if(N.evRem.on&&e.remind)add("e","e-"+e.id,st-e.remind*6e4,"Etkinlik",m,{e:e.id});
+    if(N.evStart.on&&e.time)add("es","es-"+e.id,st,"Başlıyor",m,{e:e.id})});
+  days.forEach(k=>{
+    if(N.taskDue.on){const seen=new Set(),l=itemsFor(k).filter(x=>x.ty==="t"&&!x.t.done&&(x.t.due===k||x.ghost)&&(!N.taskDue.star||x.t.star)&&!seen.has(x.id)&&seen.add(x.id)).map(x=>x.t);
+      if(l.length)add("td","td-"+k,nfAt(k,N.taskDue.at),`Bugün bitecek görevler (${l.length})`,nfList(l,t=>(t.star?"★ ":"")+t.title),null,l.some(t=>t.star))}
+    if(N.taskLate.on){const l=db.tasks.filter(t=>!t.done&&t.due&&t.due<k).sort((a,b)=>a.due.localeCompare(b.due));
+      if(l.length)add("tl","tl-"+k,nfAt(k,N.taskLate.at),`Geciken görevler (${l.length})`,nfList(l,t=>t.title+" · "+fD(t.due)),null,true)}
+    if(N.myday.on&&k===td){const l=db.tasks.filter(t=>!t.done&&t.myday===k);if(l.length)add("md","md-"+k,nfAt(k,N.myday.at),`Günüm: ${l.length} görev kaldı`,nfList(l,t=>t.title))}
+    if(N.evDay.on){const l=db.events.filter(e=>e.date===k).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+      if(l.length)add("ed","ed-"+k,nfAt(k,N.evDay.at),`Günün programı (${l.length} etkinlik)`,nfList(l,e=>(e.time||"Tüm gün")+"  "+e.title))}
+    if(N.evEve.on){const k2=(()=>{const d=new Date(k+"T00:00");d.setDate(d.getDate()+1);return iso(d)})(),l=db.events.filter(e=>e.date===k2).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+      if(l.length)add("ee","ee-"+k,nfAt(k,N.evEve.at),`Yarın ${l.length} etkinlik var`,nfList(l,e=>(e.time||"Tüm gün")+"  "+e.title))}
+    if(N.projDue.on){const kd=dN(k),l=db.projects.filter(q=>!q.done&&q.end&&dN(q.end)!=null).map(q=>({q,d:dN(q.end)-kd})).filter(x=>x.d>=0&&x.d<=+N.projDue.days).sort((a,b)=>a.d-b.d);
+      if(l.length)add("pd","pd-"+k,nfAt(k,N.projDue.at),`Proje bitişi yaklaşıyor (${l.length})`,nfList(l,x=>(x.q.client?x.q.client+" · ":"")+(x.q.name||"Proje")+" · "+(x.d===0?"bugün bitiyor":x.d+" gün kaldı")+" · %"+(x.q.prog||0)),null,l.some(x=>x.d<=1))}
+    if(N.habit.on){const l=(db.habits||[]).filter(h=>!(h.days||[]).includes(k));if(l.length)add("hb","hb-"+k,nfAt(k,N.habit.at),"Alışkanlıklar",(l.length===(db.habits||[]).length?"Bugün henüz işaretlenmedi: ":"Kalan: ")+l.map(h=>h.name).join(", "))}
+    if(N.water.on){const a=nfHM(N.water.from),b=nfHM(N.water.to),st=Math.max(1,+N.water.every)*60;for(let m=a;m<=b;m+=st){const hm=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");add("w","w-"+k+"-"+hm.replace(":",""),nfAt(k,hm),"Su içme zamanı","Bir bardak su iç 💧")}}
+  });
+  return out.sort((a,b)=>a.at-b.at);
+}
+/* ntfy'ye gidecekler (yerel kurallar ve sessize alınanlar hariç) */
+function ntItems(){
+  const now=Date.now(),N=nfGet(),out=new Map();
+  nfPlan(now+2e4,now+71*36e5).forEach(x=>{if(x.muted)return;const pr=N.prio.on&&(x.star||x.kind==="tl")?4:3;
+    out.set(x.k,{title:x.title,msg:x.msg,at:x.at,pr,tags:NF_TAG[x.kind]||"bell",h:ntHash(x.title+"|"+x.msg+"|"+x.at+"|"+pr)})});
+  return out;
+}
 /* ntfy: sayfa kapalıyken telefona zamanlanmış bildirim
    Her öğe sabit bir kimlikle (sequence id) kurulur: a-<görev>, e-<etkinlik>, gunluk-<tarih>.
    Aynı kimlikle yeniden gönderilen mesaj eskisinin yerini alır; silinen/tamamlanan öğenin mesajı sunucudan iptal edilir.
@@ -2202,7 +2328,7 @@ const NT="https://ntfy.sh/";
 const ntTopic=()=>encodeURIComponent(db.settings.ntfy||"");
 const ntHash=x=>{let h=5381;x=String(x);for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return h};
 async function ntfy(o){
-  const q=new URLSearchParams();if(o.title)q.set("title",o.title);if(o.tags)q.set("tags",[].concat(o.tags).join(","));if(o.delay)q.set("delay",o.delay);if(o.click)q.set("click",o.click);
+  const q=new URLSearchParams();if(o.title)q.set("title",o.title);if(o.tags)q.set("tags",[].concat(o.tags).join(","));if(o.delay)q.set("delay",o.delay);if(o.click)q.set("click",o.click);if(o.pr&&o.pr!==3)q.set("priority",String(o.pr));
   return fetch(NT+ntTopic()+(o.seq?"/"+encodeURIComponent(o.seq):"")+"?"+q,{method:"POST",body:o.message||""});
 }
 async function ntDel(seq){
@@ -2211,17 +2337,10 @@ async function ntDel(seq){
   try{const r=await fetch(u+"/delete");return r.ok}catch(e){return false}
 }
 const ntRegGet=()=>{try{return JSON.parse(localStorage.getItem("ntReg")||"{}")||{}}catch(e){return{}}};
-function ntItems(){
-  const now=Date.now(),max=now+71*36e5,out=new Map();
-  db.tasks.forEach(t=>{if(!t.rem||t.done)return;const at=new Date(t.rem).getTime();if(at>now+2e4&&at<max)out.set("a-"+t.id,{title:"Anımsatıcı",msg:t.title,at})});
-  db.events.forEach(e=>{if(!e.date||!e.remind)return;const at=new Date(e.date+"T"+(e.time||"09:00")).getTime()-e.remind*6e4;if(at>now+2e4&&at<max)out.set("e-"+e.id,{title:"Etkinlik",msg:e.title+(e.time?" · "+e.time:"")+(e.loc?" · "+e.loc:""),at})});
-  out.forEach(v=>v.h=ntHash(v.title+"|"+v.msg+"|"+v.at));
-  return out;
-}
 const cfgTouch=()=>{db.cfgU=Date.now()};
 function ntfyForm(){
   const a=document.activeElement;if(a&&a.id==="nConu")return;
-  $("#nConu").value=db.settings.ntfy||"";$("#nDurum").textContent=db.settings.ntfyOn?"Telefon bildirimleri açık. Konu: "+db.settings.ntfy:"Telefon bildirimleri kapalı.";
+  $("#nConu").value=db.settings.ntfy||"";$("#nDurum").textContent=db.settings.ntfyOn?"Açık · konu: "+db.settings.ntfy:"Kapalı";
 }
 $("#nAc").onclick=async()=>{const v=$("#nConu").value.trim();if(v.length<8)return toast("Konu adı en az 8 karakter olsun.");
   const old=db.settings.ntfy;if(old&&old!==v&&db.settings.ntfyOn){await ntfyCleanup(new Map(),true);localStorage.removeItem("ntReg");localStorage.removeItem("dailyPushed")}
@@ -2249,7 +2368,7 @@ async function ntfyCleanup(want,all){
       if(m.event&&m.event!=="message")continue;
       if(!m.id||!(m.time*1000>now+5e3))continue;
       const seq=m.sequence_id||"",title=m.title||"",isDaily=seq.startsWith("gunluk-")||title.startsWith("☀️ Günün özeti");
-      const ours=isDaily||title==="Anımsatıcı"||title==="Etkinlik"||/^[ae]-/.test(seq);if(!ours)continue;
+      const ours=isDaily||NT_TITLES.some(x=>title.startsWith(x))||/^(a|b|e|es|td|tl|md|ed|ee|pd|hb|w)-/.test(seq);if(!ours)continue;
       let keep=false;
       if(!all){keep=isDaily?(db.settings.dailyOn!==false&&dailyAt.has(m.time)):valid.has(title+"|"+(m.message||"")+"|"+m.time)}
       if(!keep){if(await ntDel(seq||m.id))n++}
@@ -2268,7 +2387,7 @@ async function pushSync(force){
     for(const [k,r] of Object.entries(reg)){if(!want.has(k)){if(r.at>now)await ntDel(k);delete reg[k]}}
     for(const [k,w] of want){
       if(reg[k]&&reg[k].h===w.h)continue;
-      try{const r=await ntfy({seq:k,title:w.title,message:w.msg,delay:String(Math.floor(w.at/1000)),click:/^https?:/.test(location.href)?location.href.split("#")[0]:""});if(r.ok)reg[k]={h:w.h,at:w.at}}catch(e){break}
+      try{const r=await ntfy({seq:k,title:w.title,message:w.msg,delay:String(Math.floor(w.at/1000)),tags:w.tags,pr:w.pr,click:/^https?:/.test(location.href)?location.href.split("#")[0]:""});if(r.ok)reg[k]={h:w.h,at:w.at}}catch(e){break}
     }
     lsSet("ntReg",JSON.stringify(reg));
     if(force||now-ntLastClean>6e5){ntLastClean=now;await ntfyCleanup(want,false)}
@@ -2277,16 +2396,21 @@ async function pushSync(force){
 
 /* sayfa açıkken uyarılar */
 const notified=(()=>{try{return JSON.parse(localStorage.getItem("notified2")||"{}")||{}}catch(e){return{}}})();
+function nfLogGet(){try{return JSON.parse(localStorage.getItem("nfLog")||"[]")||[]}catch(e){return[]}}
 async function alertNow(id,title,body){
   if(notified[id])return;notified[id]=Date.now();
   Object.keys(notified).forEach(k=>{if(notified[k]<Date.now()-3*864e5)delete notified[k]});lsSet("notified2",JSON.stringify(notified));
-  toast(title+": "+body);
+  const one=String(body||"").replace(/\n+/g," · ");
+  toast(title+": "+one);
+  const lg=nfLogGet();lg.unshift({t:Date.now(),title,body:String(body||"")});lsSet("nfLog",JSON.stringify(lg.slice(0,40)));
+  if($("#bildirim.on"))nfDrawLog();
   if("Notification" in window&&Notification.permission==="granted"){try{const r=await navigator.serviceWorker.ready;r.showNotification(title,{body,icon:"icon-192.png",tag:id})}catch(e){try{new Notification(title,{body})}catch(x){}}}
 }
+/* sayfa açıkken: zamanı son 1 saat içinde gelmiş ve sessize alınmamış bildirimler gösterilir */
 function check(){
   const now=Date.now();
-  db.tasks.forEach(t=>{if(t.rem&&!t.done){const d=new Date(t.rem)-now;if(d<=0&&d>-36e5)alertNow("t"+t.id+t.rem,"Anımsatıcı",t.title)}});
-  db.events.forEach(e=>{if(!e.remind)return;const d=new Date(e.date+"T"+(e.time||"09:00"))-now;if(d>0&&d<=e.remind*6e4)alertNow("e"+e.id+e.date+(e.time||""),"Etkinlik yaklaşıyor",e.title+(e.time?" · "+e.time:""))});
+  nfPlan(now-36e5,now).forEach(x=>{if(!x.muted)alertNow(x.k+"@"+x.at,x.title,x.msg)});
+  const N=nfGet();if(N.focus.on){const f=fget();if(f.run){const sec=(now-f.run)/1000,step=Math.max(5,+N.focus.min)*60,n=Math.floor(sec/step);if(n>=1)alertNow("fb-"+f.run+"-"+n,"Mola zamanı",Math.round(sec/60)+" dakikadır odaklanıyorsun. 5 dakika ara ver, su iç, gözlerini dinlendir.")}}
 }
 setInterval(check,30000);setInterval(()=>pushSync(),36e5);
 
@@ -2308,7 +2432,7 @@ function stamp(){
   localStorage.setItem("od_snap",JSON.stringify(snap));localStorage.setItem("od_snapc",JSON.stringify(snapC));
 }
 function snapshot(){snap={};snapC={};COLS.forEach(c=>db[c].forEach(x=>{snap[x.id]=sig(x);snapC[x.id]=c}));localStorage.setItem("od_snap",JSON.stringify(snap));localStorage.setItem("od_snapc",JSON.stringify(snapC))}
-const cfgOf=d=>d.cfg||(d.settings?{ntfy:d.settings.ntfy||"",ntfyOn:!!d.settings.ntfyOn,dailyOn:d.settings.dailyOn!==false,dailyAt:d.settings.dailyAt||"07:45"}:null);
+const cfgOf=d=>d.cfg||(d.settings?{ntfy:d.settings.ntfy||"",ntfyOn:!!d.settings.ntfyOn,dailyOn:d.settings.dailyOn!==false,dailyAt:d.settings.dailyAt||"07:45",nf:d.settings.nf||null}:null);
 const strip=d=>({tasks:d.tasks||[],events:d.events||[],notes:d.notes||[],lists:d.lists||[],projects:d.projects||[],habits:d.habits||[],formulas:d.formulas||[],calcs:d.calcs||[],etables:d.etables||[],news:d.news,newsU:d.newsU||0,del:d.del||{},cfg:cfgOf(d),cfgU:d.cfgU||0});
 function merge(a,b){
   const o={...a},del={...(a.del||{})};
@@ -3080,6 +3204,7 @@ const PLT={
   haber:{n:"Haberler",c:()=>$("#haber"),b:c=>[["hcat","Kategoriler",c.querySelector(":scope>.box"),12],["hlist","Haber listesi",$("#hListe"),12]]},
   ai:{n:"Yapay zeka",c:()=>$("#ai"),b:c=>[["chat","Sohbet",$("#at-chat"),12],["smart","Akıllı asistan",$("#at-smart"),12],["gem","Google Gemini",$("#at-gem"),12]]},
   muh:{n:"Mühendislik",c:()=>$("#muh"),b:c=>[["form","Formül kitaplığı",$("#muhF"),12],["rare","Az kullandığım formüller",$("#muhR"),12],["calc","Kayıtlı hesaplar",$("#muhC"),6],["tab","Tablolar",$("#muhT"),6]]},
+  bildirim:{n:"Bildirimler",c:()=>$("#bildirim"),b:c=>{const x=[...c.querySelectorAll(":scope>.box")];return[["chan","Kanallar",x[0],12],["rules","Kurallar",x[1],12],["up","Yaklaşan bildirimler",x[2],8],["log","Son gösterilenler",x[3],4]]}},
   ayar:{n:"Ayarlar",c:()=>$("#ayar"),b:c=>{const a=[...c.querySelectorAll(":scope>.box")];a.forEach((e,i)=>{if(e.dataset.ob==null)e.dataset.ob=i});a.sort((x,y)=>x.dataset.ob-y.dataset.ob);return a.map((e,i)=>{const h=((e.querySelector("h3")||{}).textContent||"Blok "+(i+1)).trim();return[plSlug(h)||"b"+i,h.slice(0,30),e,12]})}}
 };
 const PLSTEP=[3,4,6,8,9,12],PLH=[0,220,340,480,680];
@@ -3209,7 +3334,7 @@ function nwRender(){
 }
 function openNew(kind,o){
   o=o||{};const date=o.date||sel||todayS(),d=new Date(date+"T00:00");
-  nw={kind,title:"",note:"",start:todayS(),due:date,rem:(kind==="task"&&o.time)?date+"T"+o.time:"",rep:"",list:"tasks",person:"",star:false,my:false,steps:"",rdays:[d.getDay()],rtime:"",rint:1,date,time:o.time||"",end:"",loc:"",remind:10};
+  nw={kind,title:"",note:"",start:todayS(),due:date,rem:(kind==="task"&&o.time)?date+"T"+o.time:"",rep:"",list:"tasks",person:"",star:false,my:false,steps:"",rdays:[d.getDay()],rtime:"",rint:1,date,time:o.time||"",end:"",loc:"",remind:nfGet().evRem.def};
   nwRender();nwEl.hidden=false;const i=$("#nwTitle");if(i)i.focus();
 }
 function nwClose(){nw=null;nwEl.hidden=true}
@@ -4006,6 +4131,67 @@ document.addEventListener("click",e=>{const t=e.target;if(t.closest("input,selec
 function tdRdSync(){$$("#tdRdBox [data-tdrd]").forEach(b=>{const on=tdRd.has(+b.dataset.tdrd);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tdrd]");if(!b)return;const x=+b.dataset.tdrd;tdRd.has(x)?tdRd.delete(x):tdRd.add(x);tdRdSync()});
 document.addEventListener("change",e=>{if(e.target.id!=="tdRep")return;const c=e.target.value==="custom",bx=$("#tdRdBox");if(bx)bx.hidden=!c;if(c&&!tdRd.size){const d=$("#tdDue").value||todayS();tdRd.add(new Date(d+"T00:00").getDay())}tdRdSync()});
+
+/* ===== Bildirimler sekmesi arayüzü ===== */
+function nfChanDraw(){
+  const p=!("Notification" in window)?"unsupported":Notification.permission;
+  const el=$("#nfBrSt");if(el)el.textContent={granted:"Açık · sistem bildirimi izni verildi",denied:"Sistem bildirimi engellendi (tarayıcı ayarlarından açılır)",default:"Yalnızca ekran uyarısı · sistem bildirimi için izin ver",unsupported:"Bu tarayıcı sistem bildirimini desteklemiyor"}[p];
+  const b=$("#bildirimIzin");if(b)b.hidden=p!=="default";
+  if(typeof ntfyForm==="function")ntfyForm();
+  if(typeof dailyForm==="function")dailyForm();
+}
+function nfRulesDraw(){
+  const N=nfGet(),box=$("#nfRules");if(!box)return;const a=document.activeElement;if(a&&box.contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.type!=="checkbox")return;
+  let g0="",h="";
+  NF_RULES.forEach(r=>{
+    if(r.g!==g0){if(g0)h+="</div>";h+=`<div class="nf-g"><div class="nf-gh">${esc(r.g)}</div>`;g0=r.g}
+    const v=N[r.id],on=!!v.on;
+    const ps=(r.p||[]).map(([k,ty,lab,opts])=>{
+      if(ty==="time")return `<label class="nf-p">${esc(lab)}<input type="time" data-nfp="${r.id}.${k}" value="${esc(v[k])}" ${on?"":"disabled"}></label>`;
+      if(ty==="chk")return `<label class="nf-p nf-pc"><input type="checkbox" data-nfp="${r.id}.${k}" ${v[k]?"checked":""} ${on?"":"disabled"}>${esc(lab)}</label>`;
+      const o=opts||NWREM.filter(x=>x[0]>0);return `<label class="nf-p">${esc(lab)}<select data-nfp="${r.id}.${k}" ${on?"":"disabled"}>${o.map(([x,l])=>`<option value="${x}" ${+v[k]===+x?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`}).join("");
+    h+=`<div class="nf-r ${on?"on":""}"><label class="tgl" title="${on?"Kapat":"Aç"}"><input type="checkbox" data-nfon="${r.id}" ${on?"checked":""}><i></i></label><div class="nf-rt"><b>${esc(r.t)}${r.local?' <span class="nf-loc">yalnızca bu cihaz</span>':""}</b><small>${esc(r.d)}</small>${ps?`<div class="nf-ps">${ps}</div>`:""}</div></div>`;
+  });
+  box.innerHTML=h+"</div>";
+}
+function nfDayLab(ms){const k=iso(new Date(ms)),t=todayS();if(k===t)return"Bugün";if(k===addD(1))return"Yarın";return new Date(ms).toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"})}
+function nfUpDraw(){
+  const box=$("#nfUp");if(!box)return;const now=Date.now(),L=nfPlan(now,now+72*36e5),ph=db.settings.ntfyOn&&db.settings.ntfy;
+  const act=L.filter(x=>!x.muted).length;
+  $("#nfUpSum").textContent=`72 saatte ${act} bildirim${L.length-act?" · "+(L.length-act)+" sessizde":""} · telefon ${ph?"açık":"kapalı"}`;
+  if(!L.length){box.innerHTML='<div class="empty">Önümüzdeki 72 saatte bildirim yok. Kuralları açarak ya da görevlere anımsatıcı ekleyerek bildirim planlayabilirsin.</div>';return}
+  let d0="",h="";
+  L.forEach(x=>{const dl=nfDayLab(x.at);if(dl!==d0){h+=`<div class="nf-day">${esc(dl)}</div>`;d0=dl}
+    const ref=x.ref?(x.ref.t?`data-topen="${x.ref.t}"`:`data-eopen="${x.ref.e}"`):"";
+    h+=`<div class="nf-u ${x.muted?"mu":""}"><b class="nf-ut">${nfT(x.at)}</b><span class="nf-ui">${x.ico}</span><div class="nf-ub" ${ref}><b>${esc(x.title)}</b><small>${esc(x.msg.replace(/\n/g," "))}</small>${x.shift?`<small class="nf-sh">🌙 Sessiz saat nedeniyle ${nfT(x.orig)} yerine</small>`:""}</div><span class="nf-chs">${x.muted?'<span class="tag">sessizde</span>':`<span title="Bu cihaz">🔔</span>${ph?'<span title="Telefon (ntfy)">📱</span>':""}`}</span><button class="btn g nf-mb" data-nfmute="${esc(x.k)}" data-at="${x.at}">${x.muted?"Aç":"Sustur"}</button></div>`});
+  box.innerHTML=h;
+}
+function nfDrawLog(){
+  const box=$("#nfLog");if(!box)return;const L=nfLogGet();
+  box.innerHTML=L.length?L.slice(0,20).map(x=>`<div class="nf-l"><small>${new Date(x.t).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small><div><b>${esc(x.title)}</b><span>${esc(String(x.body||"").replace(/\n/g," · "))}</span></div></div>`).join(""):'<div class="empty">Henüz bildirim gösterilmedi.</div>';
+}
+function nfRender(){nfChanDraw();nfRulesDraw();nfUpDraw();nfDrawLog()}
+function nfChanged(){cfgTouch();save(true);schedPush(1200,true);nfUpDraw();nfEvDefault()}
+$("#nfRules").addEventListener("change",e=>{
+  const N=nfGet(),t=e.target;
+  if(t.dataset.nfon){N[t.dataset.nfon].on=t.checked;nfRulesDraw();nfChanged();return}
+  if(t.dataset.nfp){const[r,k]=t.dataset.nfp.split(".");N[r][k]=t.type==="checkbox"?t.checked:t.type==="time"?(t.value||NF_DEF[r][k]):(isNaN(+t.value)?t.value:+t.value);nfChanged()}
+});
+$("#bildirim").addEventListener("click",e=>{
+  const m=e.target.closest("[data-nfmute]");
+  if(m){const N=nfGet(),k=m.dataset.nfmute;if(N.mute[k])delete N.mute[k];else N.mute[k]=+m.dataset.at||Date.now();
+    Object.keys(N.mute).forEach(x=>{if(N.mute[x]<Date.now()-864e5)delete N.mute[x]});nfChanged();return}
+  const t=e.target.closest("[data-topen]");if(t){openTask(t.dataset.topen);return}
+  const v=e.target.closest("[data-eopen]");if(v){openEvent(v.dataset.eopen);return}
+  if(e.target.id==="nfLogClr"){localStorage.removeItem("nfLog");nfDrawLog()}
+  if(e.target.id==="nfBrTest"){const k="test-"+Date.now();alertNow(k,"Asistan","Bu cihazda bildirimler çalışıyor.")}
+});
+$("#nfGoBtn").onclick=()=>go("bildirim");
+/* yeni etkinliklerde varsayılan hatırlatma */
+function nfEvDefault(){const d=nfGet().evRem.def,s=$("#eHat");if(!s)return;if(![...s.options].some(o=>+o.value===+d))s.add(new Option(NWREM.find(x=>x[0]===+d)?.[1]||d+" dk önce",d));s.value=String(d)}
+nfEvDefault();
+setInterval(()=>{if($("#bildirim.on")&&!document.hidden)nfUpDraw()},60000);
+GS_CMD.push({t:"Bildirimler",k:"bildirim hatırlatma ntfy",fn:()=>go("bildirim")});
 
 /* ===== giriş ekranı: 4 haneli PIN =====
    PIN bu cihazda özetlenmiş (SHA-256) olarak saklanır, eşitlenmez. Bu basit bir ekran kilididir; verileri şifrelemez. */
