@@ -663,6 +663,18 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
 @media(max-width:720px){.lk-cards{grid-template-columns:1fr}.lk-pad{grid-template-columns:repeat(3,62px)}.lk-pad button{width:62px;height:62px}}
 @media(prefers-reduced-motion:reduce){.lk-dots.shake{animation:none}}
 @media(min-width:721px) and (max-height:960px){.lk-wrap{gap:12px;padding-top:24px}.lk-clock time{font-size:84px}.lk-clock span{margin-top:6px}.lk-pad{grid-template-columns:repeat(3,58px);gap:9px}.lk-pad button{width:58px;height:58px;font-size:21px}.lk-note textarea{min-height:76px}}
+.gp-sec{font-weight:700;font-size:1.05em;margin:1.1em 0 .4em;padding-top:.4em;border-top:2px solid #333;break-after:avoid}
+.gp-vb{color:var(--ink)}
+/* panel kartı yardım düğmesi ve açıklama penceresi */
+.w-help{position:absolute;top:11px;right:11px;z-index:4;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;background:transparent;color:var(--d-mute,var(--mute));font:700 11px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;opacity:.6;transition:opacity .15s,color .15s}
+.w-help:hover,.w-help:focus-visible{opacity:1;color:var(--d-blue,var(--acc))}
+#dash.edit .w-help,.dw.off .w-help{display:none}
+.dw .d-ch .d-lnk{white-space:nowrap;flex:none}
+.dw .d-ch,.dw>.d-card>h3:first-child,.dw .d-ph{padding-right:26px}
+#whPop{position:fixed;z-index:120;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:12px 14px;font-size:13px;line-height:1.5;max-height:min(70vh,520px);overflow:auto}
+#whPop .wh-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:15px}
+#whPop .wh-s{margin-top:8px}#whPop .wh-s small{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600}
+#whPop .wh-s p{margin:2px 0 0}#whPop .wh-t p{color:var(--acc)}
 </style>
 <style id="uiStyle"></style>
 <style id="pgStyle"></style>
@@ -741,6 +753,7 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
       <h3>PDF çıktı</h3><p class="sdesc">Görevleri listelere ayrılmış, A4 sayfaya sığacak şekilde hazırlar. Yalnızca aşağıdaki önizlemedeki görev sayfası yazdırılır. Kağıt boyutunu (A4/A5) ve yönü seç, "PDF olarak kaydet" düğmesine bas; açılan pencerede hedef olarak <b>PDF olarak kaydet</b>'i seç, kağıt boyutunun aynı olduğundan emin ol.</p>
       <div class="row"><input type="text" id="gpTitle" placeholder="Başlık" style="max-width:260px"><label class="tag">Kapsam <select id="gpScope"><option value="">Tümü</option><option value="myday">Günüm</option><option value="important">Önemli</option><option value="planned">Planlanmış</option></select></label><label class="tag">Gruplama <select id="gpGroup"><option value="list">Listeye göre</option><option value="person">Kişiye göre</option><option value="none">Gruplama yok (tek liste)</option></select></label><label class="tag">Kişi <select id="gpPer"></select></label></div>
       <div class="row" id="gpLists"></div>
+      <div class="row" id="gpViewBar" hidden><span class="tag gp-vb" id="gpViewTxt"></span><button class="btn g" id="gpViewOff" type="button">Filtrelerle özelleştir</button></div>
       <div class="row"><label class="tag"><input type="checkbox" id="gpDone"> Tamamlananları dahil et</label><label class="tag"><input type="checkbox" id="gpSteps"> Adımları göster</label><label class="tag"><input type="checkbox" id="gpNotes"> Notları göster</label></div>
       <div class="row"><label class="tag">Kağıt <select id="gpPaper"><option value="A4">A4</option><option value="A5">A5</option></select></label><label class="tag">Yön <select id="gpOrient"><option value="p">Dikey</option><option value="l">Yatay</option></select></label><label class="tag">Sütun <select id="gpCols"><option value="1">Tek sütun</option><option value="2">İki sütun</option></select></label><label class="tag">Yazı <select id="gpFs"><option value="9">Küçük</option><option value="11">Orta</option><option value="13">Büyük</option></select></label><label class="tag"><input type="checkbox" id="gpFit"> Tek sayfaya sığdır</label><label class="tag"><input type="checkbox" id="gpBrk"> Her liste ayrı sayfada</label></div>
       <div class="row"><button class="btn" id="gpPrint">PDF olarak kaydet / Yazdır</button><span class="tag" id="gpNote"></span></div>
@@ -907,7 +920,8 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY="kisisel-asistan-v2";
-const defNews=[{name:"Genel",feeds:["https://feeds.bbci.co.uk/turkce/rss.xml","https://rss.dw.com/rdf/rss-tur-all"]},{name:"Spor",feeds:[]},{name:"Ekonomi",feeds:[]}];
+const NEWS_CATS=["Son Dakika","Dünya","Spor","Ekonomi","Sanayi","Kültür-Sanat","Teknoloji","Adana Sanayi"];
+const defNews=NEWS_CATS.map(name=>({name,feeds:[]}));
 const mk=()=>({tasks:[],events:[],notes:[],lists:[],projects:[],habits:[],formulas:[],calcs:[],etables:[],news:structuredClone(defNews),newsU:0,del:{},pushed:{},settings:{gemini:"",model:"gemini-3.5-flash-lite",city:null,ntfy:"asistan-"+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6),ntfyOn:false,ghTok:"",ghId:""}});
 function norm(j){const d=mk();const o=Object.assign(d,j||{});o.settings=Object.assign(d.settings,(j||{}).settings||{});return o}
 let db;try{db=norm(JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){db=mk()}
@@ -1027,7 +1041,24 @@ const personListId=name=>PERSON_LIST_PREFIX+encodeURIComponent((name||"").trim()
 const personFromList=id=>id.startsWith(PERSON_LIST_PREFIX)?decodeURIComponent(id.slice(PERSON_LIST_PREFIX.length)):null;
 const isPersonList=id=>id.startsWith(PERSON_LIST_PREFIX);
 const personTaskLists=()=>[...new Set(db.tasks.filter(t=>!t.done&&(t.person||"").trim()).map(t=>(t.person||"").trim()))].sort((a,b)=>a.localeCompare(b,"tr")).map(name=>[personListId(name),name+" - TO DO","👤"]);
-const inList=(t,l)=>l==="myday"?t.myday===todayS():l==="important"?!!t.star:l==="planned"?!!t.due:l==="all"?true:isPersonList(l)?(t.person||"").trim()===personFromList(l):(t.list||"tasks")===l;
+/* görevin listesi: var olmayan bir listeye (silinmiş liste, eski kişi listesi kimliği) bağlı görev "Görevler"de sayılır */
+const tlOf=t=>{const l=t.list||"tasks";return l==="tasks"||db.lists.some(x=>x.id===l)?l:"tasks"};
+const inList=(t,l)=>l==="myday"?t.myday===todayS():l==="important"?!!t.star:l==="planned"?!!t.due:l==="all"?true:isPersonList(l)?(t.person||"").trim()===personFromList(l):tlOf(t)===l;
+/* Görevler sayfasındaki bir görünümün görevleri: ekranda ve PDF'te aynı süzme, sıralama ve gruplama kullanılır */
+function viewData(list,person,sort){
+  const pf=t=>!person||(person==="__none"?!t.person:t.person===person);
+  const all=db.tasks.filter(t=>inList(t,list)&&pf(t));
+  const open=all.filter(t=>!t.done),done=all.filter(t=>t.done).sort((x,y)=>(y.doneAt||0)-(x.doneAt||0));
+  open.sort(sort?sortFn(sort):list==="planned"?(x,y)=>x.due.localeCompare(y.due)||(y.star?1:0)-(x.star?1:0):(x,y)=>(y.created||0)-(x.created||0));
+  if(sort)done.sort(sortFn(sort));
+  return{open,done};
+}
+function viewGroups(arr,list,group){
+  if(list!=="all"||group==="none")return[{key:"",label:"",byP:false,items:arr}];
+  const byP=group==="person",kf=byP?t=>t.person||"":tlOf,keys=[...new Set(arr.map(kf))];
+  if(byP)keys.sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,"tr"));else{const o=["tasks",...db.lists.map(l=>l.id)];keys.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}
+  return keys.map(k=>({key:k,byP,label:byP?(k?k:"Kişi atanmamış"):listName(k),items:arr.filter(t=>kf(t)===k)}));
+}
 const listName=id=>{const f=TL.find(x=>x[0]===id);if(f)return f[1];if(isPersonList(id))return (personFromList(id)||"")+" - TO DO";return (db.lists.find(x=>x.id===id)||{name:"Görevler"}).name};
 const cnt=l=>db.tasks.filter(t=>!t.done&&inList(t,l)).length;
 let mdSel=null,mdEv=null;
@@ -1142,16 +1173,10 @@ function renderTodo(force){
   const keep=$("#tdNew")?{n:$("#tdNew").value,s:$("#tdStart").value,d:$("#tdDue").value,r:$("#tdRep").value,p:$("#tdPeople").value,l:$("#nlName").value,f:a&&a.id}:null;
   const own=db.lists.find(x=>x.id===tdList),ppl=people();
   if(tdPerson&&tdPerson!=="__none"&&!ppl.includes(tdPerson)){tdPerson="";saveV()}
-  const pf=t=>!tdPerson||(tdPerson==="__none"?!t.person:t.person===tdPerson);
-  const all=db.tasks.filter(t=>inList(t,tdList)&&pf(t));
-  const open=all.filter(t=>!t.done),done=all.filter(t=>t.done).sort((x,y)=>(y.doneAt||0)-(x.doneAt||0));
-  open.sort(tdSort?sortFn(tdSort):tdList==="planned"?(x,y)=>x.due.localeCompare(y.due)||(y.star?1:0)-(x.star?1:0):(x,y)=>(y.created||0)-(x.created||0));
-  if(tdSort)done.sort(sortFn(tdSort));
+  const {open,done}=viewData(tdList,tdPerson,tdSort);
   const grouper=arr=>{
     if(tdList!=="all"||tdGroup==="none")return arr.map(tdRow).join("");
-    const byP=tdGroup==="person",kf=byP?t=>t.person||"":t=>t.list||"tasks",keys=[...new Set(arr.map(kf))];
-    if(byP)keys.sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,"tr"));else{const o=["tasks",...db.lists.map(l=>l.id)];keys.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}
-    return keys.map(k=>{const g=arr.filter(t=>kf(t)===k);return `<div class="gh"${byP?"":` data-glist="${k}"`}>${byP?(k?"👤 "+esc(k):"Kişi atanmamış"):esc(listName(k))}<span class="tag">${g.length}</span></div>`+g.map(tdRow).join("")}).join("");
+    return viewGroups(arr,tdList,tdGroup).map(g=>`<div class="gh"${g.byP?"":` data-glist="${g.key}"`}>${g.byP?(g.key?"👤 "+esc(g.key):"Kişi atanmamış"):esc(g.label)}<span class="tag">${g.items.length}</span></div>`+g.items.map(tdRow).join("")).join("");
   };
   const tbar=`<div class="tbar">${ppl.length?`<label>👤 Kişi<select id="tdPer" aria-label="Kişiye göre filtrele"><option value="">Tüm kişiler</option><option value="__none" ${tdPerson==="__none"?"selected":""}>Kişi atanmamış</option>${ppl.map(x=>`<option value="${esc(x)}" ${tdPerson===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`:""}<label>⇅ Sırala<select id="tdSort" aria-label="Sırala">${SORTS.map(([k,v])=>`<option value="${k}" ${tdSort===k?"selected":""}>${v}</option>`).join("")}</select></label>${tdList==="all"?`<label>☰ Grupla<select id="tdGrp" aria-label="Grupla">${[["list","Listeye göre"],["person","Kişiye göre"],["none","Gruplama yok"]].map(([k,v])=>`<option value="${k}" ${tdGroup===k?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${tdPerson?'<button class="x" data-pclear>✕ Filtreyi temizle</button>':""}<button class="btn g" type="button" data-multi-toggle>${tdMulti?"✓ Seçim modundan çık":"☑ Çoklu seç"}</button><button class="btn g" type="button" id="tdPdf" title="Bu görünümün PDF'ini al">⎙ PDF</button><span class="tag dghint">⠿ Görevi sürükleyip bir listeye bırak (telefonda basılı tut)</span></div>`;
   const btn=x=>`<button class="${tdList===x[0]?"on":""}" data-list="${x[0]}"><span>${x[2]}</span>${esc(x[1])}<span class="cnt">${cnt(x[0])||""}</span></button>`;
@@ -1703,6 +1728,18 @@ $("#hSrc").addEventListener("click",async e=>{
     if(!confirm("Şu kaynaklar silinsin mi?\n\n"+bad.map(x=>x.c.name+": "+x.u).join("\n")))return;
     bad.forEach(x=>{x.c.feeds=x.c.feeds.filter(u=>u!==x.u);delete feedStat[x.u];localStorage.removeItem("n2:"+x.u)});feedStatSave();db.newsU=Date.now();save(true);toast(bad.length+" kaynak silindi. Yeni adresleri yukarıdan ekleyebilirsin.");haberler(true)}
 });
+/* haber kategorilerini bir kez yeni düzene geçir: Son Dakika, Dünya, Spor, Ekonomi, Sanayi, Kültür-Sanat, Teknoloji, Adana Sanayi.
+   Eski kategori ve adresler silinir. newsU "şimdi" değil eski değerin bir fazlası yapılır; böylece başka cihazda
+   bu geçişten sonra eklenen adresler eşitlemede kaybolmaz. */
+(function(){
+  if(localStorage.getItem("newsCats2"))return;localStorage.setItem("newsCats2","1");
+  const names=db.news.map(c=>c.name);
+  if(names.length===NEWS_CATS.length&&NEWS_CATS.every((n,i)=>names[i]===n))return;
+  db.news=NEWS_CATS.map(name=>({name,feeds:[]}));db.newsU=(db.newsU||0)+1;newsView="Özet";
+  Object.keys(localStorage).filter(k=>k.startsWith("n2:")||k.startsWith("n:")).forEach(k=>localStorage.removeItem(k));
+  feedStat={};feedStatSave();localStorage.setItem("newsFix1","1");
+  setTimeout(()=>save(true),3000);
+})();
 /* bilinen sorunlu varsayılan kaynakları bir kez kaldır: AA'nın kategori akışları kategori filtresini uygulamıyor ve geç güncelleniyor; BBC Sport İngilizce */
 (function(){
   if(localStorage.getItem("newsFix1"))return;localStorage.setItem("newsFix1","1");
@@ -1906,13 +1943,14 @@ $("#proje").addEventListener("keydown",e=>{if(e.key==="Escape")pClose();if(e.key
 let gp=Object.assign({title:"Görev Listesi",off:[],person:"",done:false,steps:true,notes:false,fit:true,brk:false,cols:1,orient:"p",fs:11,group:"list",paper:"A4",smart:""},(()=>{try{return JSON.parse(localStorage.getItem("gpdf")||"{}")}catch(e){return{}}})());
 const gpSave=()=>localStorage.setItem("gpdf",JSON.stringify(gp));
 function gpBuild(){
+  if(gp.view)return gpBuildView(gp.view);
   const td=todayS(),ids=["tasks",...db.lists.map(l=>l.id)];
-  const ts=db.tasks.filter(t=>(gp.done||!t.done)&&!gp.off.includes(t.list||"tasks")&&(!gp.smart||inList(t,gp.smart))&&(!gp.person||(gp.person==="__none"?!t.person:t.person===gp.person)));
+  const ts=db.tasks.filter(t=>(gp.done||!t.done)&&!gp.off.includes(tlOf(t))&&(!gp.smart||inList(t,gp.smart))&&(!gp.person||(gp.person==="__none"?!t.person:t.person===gp.person)));
   const byP=gp.group==="person",flat=gp.group==="none";
-  const keys=flat?(ts.length?["*"]:[]):byP?[...new Set(ts.map(t=>t.person||""))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,"tr")):ids.filter(id=>ts.some(t=>(t.list||"tasks")===id));
+  const keys=flat?(ts.length?["*"]:[]):byP?[...new Set(ts.map(t=>t.person||""))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,"tr")):ids.filter(id=>ts.some(t=>tlOf(t)===id));
   const srt=(a,b)=>(a.done?1:0)-(b.done?1:0)||(a.due||"9").localeCompare(b.due||"9")||(b.star?1:0)-(a.star?1:0);
   const groups=keys.map(k=>{
-    const g=ts.filter(t=>flat||(byP?(t.person||"")===k:(t.list||"tasks")===k)).sort(srt),o=g.filter(t=>!t.done).length;
+    const g=ts.filter(t=>flat||(byP?(t.person||"")===k:tlOf(t)===k)).sort(srt),o=g.filter(t=>!t.done).length;
     const rows=g.map(t=>{const late=!t.done&&t.due&&t.due<td;
       const stp=gp.steps&&(t.steps||[]).length?(t.steps).map(x=>`<div class="gp-st">${x.done?"✓":"○"} ${esc(x.t)}</div>`).join(""):"";
       const nt=gp.notes&&t.note?`<div class="nt2">${esc(t.note.slice(0,220))}</div>`:"";
@@ -1923,11 +1961,31 @@ function gpBuild(){
   if(gp.person)parts.push(gp.person==="__none"?"Kişi atanmamış":"Kişi: "+gp.person);
   return `<h1>${esc(gp.title||"Görev Listesi")}</h1><div class="gp-meta">${parts.map(esc).join(" · ")}</div><div class="gp-cols${gp.brk?" gp-brk":""}" style="column-count:${gp.cols}">${groups||'<div class="gp-empty">Seçilen filtrelerle eşleşen görev yok.</div>'}</div>`;
 }
+/* Görevler sayfasında görülen görünümün birebir PDF'i (aynı görevler, sıra, gruplar; tamamlananlar bölümü açıksa onlar da) */
+function gpRowHTML(t,cols,td){
+  const late=!t.done&&t.due&&t.due<td;
+  const stp=gp.steps&&(t.steps||[]).length?t.steps.map(x=>`<div class="gp-st">${x.done?"✓":"○"} ${esc(x.t)}</div>`).join(""):"";
+  const nt=gp.notes&&t.note?`<div class="nt2">${esc(t.note.slice(0,220))}</div>`:"";
+  return `<tr class="${t.done?"dn":""}"><td class="bx">${t.done?"☑":"☐"}</td><td class="tt">${t.star?"★ ":""}${esc(t.title)}${stp}${nt}</td>${cols.map(c=>`<td class="pe">${esc(c==="list"?listName(tlOf(t)):(t.person||""))}</td>`).join("")}<td class="du ${late?"late":""}">${t.due?fD(t.due):""}${t.repeat?" ↻":""}</td></tr>`;
+}
+function gpBuildView(v){
+  const td=todayS(),{open,done}=viewData(v.list,v.person,v.sort),grouped=v.list==="all"&&v.group!=="none";
+  const cols=grouped?(v.group==="person"?["list"]:["person"]):["list","person"],TH={list:"Liste",person:"Kişi"};
+  const table=(title,items,extra)=>`<div class="gp-g"><div class="gh2"><b>${esc(title)}</b><span>${extra}</span></div><table><thead><tr><th></th><th>Görev</th>${cols.map(c=>`<th>${TH[c]}</th>`).join("")}<th>Bitiş</th></tr></thead><tbody>${items.map(t=>gpRowHTML(t,cols,td)).join("")}</tbody></table></div>`;
+  const sect=(arr,suffix)=>viewGroups(arr,v.list,v.group).map(g=>table((g.label||listName(v.list))+(suffix||""),g.items,g.items.length+" görev")).join("");
+  let body=sect(open,"");
+  if(v.done&&done.length)body+=`<div class="gp-sec">Tamamlanan görevler</div>`+sect(done," · tamamlanan");
+  const parts=[new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"}),open.length+" açık görev"+(v.done&&done.length?" · "+done.length+" tamamlanan":"")];
+  if(v.person)parts.push(v.person==="__none"?"Kişi atanmamış":"Kişi: "+v.person);
+  return `<h1>${esc(gp.title||listName(v.list))}</h1><div class="gp-meta">${parts.map(esc).join(" · ")}</div><div class="gp-cols${gp.brk?" gp-brk":""}" style="column-count:${gp.cols}">${body||'<div class="gp-empty">Bu görünümde görev yok.</div>'}</div>`;
+}
 function gpRender(){
   const pg=$("#gpPage");if(!pg||$("#gpdf").hidden)return;
   const ppl=people();if(gp.person&&gp.person!=="__none"&&!ppl.includes(gp.person))gp.person="";
   $("#gpPer").innerHTML=`<option value="">Tüm kişiler</option><option value="__none">Kişi atanmamış</option>`+ppl.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");$("#gpPer").value=gp.person;
   $("#gpLists").innerHTML=`<span class="tag">Listeler:</span><button class="chip ${gp.off.length?"":"on"}" data-glall title="Tüm listeleri seç / kaldır">∞ Tümü</button>`+["tasks",...db.lists.map(l=>l.id)].map(id=>`<button class="chip ${gp.off.includes(id)?"":"on"}" data-gl="${id}">${esc(listName(id))}</button>`).join("");
+  $("#gpViewBar").hidden=!gp.view;$("#gpLists").hidden=!!gp.view;["gpScope","gpGroup","gpPer","gpDone"].forEach(id=>{const el=$("#"+id);if(el)el.closest("label").style.display=gp.view?"none":""});
+  if(gp.view)$("#gpViewTxt").textContent=`Görevler › ${listName(gp.view.list)} görünümü ekrandaki gibi alınıyor${gp.view.group&&gp.view.list==="all"?" ("+({list:"listeye göre",person:"kişiye göre",none:"gruplamasız"}[gp.view.group])+")":""}${gp.view.person?" · kişi: "+(gp.view.person==="__none"?"atanmamış":gp.view.person):""}${gp.view.done?" · tamamlananlar dahil":""}.`;
   $("#gpTitle").value=gp.title;$("#gpGroup").value=gp.group;$("#gpScope").value=gp.smart||"";$("#gpDone").checked=gp.done;$("#gpSteps").checked=gp.steps;$("#gpNotes").checked=gp.notes;$("#gpFit").checked=gp.fit;$("#gpBrk").checked=gp.brk;$("#gpOrient").value=gp.orient;$("#gpCols").value=gp.cols;$("#gpFs").value=gp.fs;$("#gpPaper").value=gp.paper||"A4";
   const P=gpPaper(),pw=P.cw,avail=P.ch*96/25.4-6;
   pg.style.width=pw+"mm";pg.innerHTML=gpBuild();
@@ -1962,6 +2020,7 @@ $("#gpdf").addEventListener("change",e=>{const i=e.target.id;
   else if(i==="gpDone")gpSet("done",e.target.checked);else if(i==="gpSteps")gpSet("steps",e.target.checked);else if(i==="gpNotes")gpSet("notes",e.target.checked);else if(i==="gpFit")gpSet("fit",e.target.checked);else if(i==="gpBrk")gpSet("brk",e.target.checked);
   else if(i==="gpOrient")gpSet("orient",e.target.value);else if(i==="gpPaper")gpSet("paper",e.target.value);else if(i==="gpCols")gpSet("cols",+e.target.value);else if(i==="gpFs")gpSet("fs",+e.target.value)});
 $("#gpdf").addEventListener("click",e=>{
+  if(e.target.id==="gpViewOff"){gp.view=null;gpSave();gpRender();return}
   if(e.target.closest("[data-glall]")){gp.off=gp.off.length?[]:cxLists().map(x=>x[0]);gpSave();gpRender();return}
   const b=e.target.closest("[data-gl]");if(b){const id=b.dataset.gl;gp.off=gp.off.includes(id)?gp.off.filter(x=>x!==id):[...gp.off,id];gpSave();gpRender();return}
   if(e.target.id==="gpPrint")gpPrintNow()});
@@ -2012,7 +2071,7 @@ function drawPanel(){
   const dn=dc.reduce((a,b)=>a+b,0),due=open.filter(t=>t.due&&t.due<iso(we)).length,mx=Math.max(1,...dc),ti=(n.getDay()+6)%7;
   $("#dAct").innerHTML=`<div class="d-ch"><h3>Haftalık aktivite</h3></div><div class="d-pct">${dn+due?Math.round(100*dn/(dn+due)):0}%</div><div class="d-bars">${dc.map((c,i)=>`<div class="d-bar ${i===ti?"td":""}"><div class="d-fill" style="height:${c/mx*100}%"></div><b>${c}</b><small>${["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"][i]}</small></div>`).join("")}</div>`;
   /* listeler */
-  const ls=[["tasks","Görevler"],...db.lists.map(l=>[l.id,l.name])].map(([id,nm])=>[nm,open.filter(t=>(t.list||"tasks")===id).length]).filter(x=>x[1]),tot=ls.reduce((a,x)=>a+x[1],0),COL=["#e5342c","#2fd07b","#f5a623","#3b6cff","#b46bff","#26c6da"];
+  const ls=[["tasks","Görevler"],...db.lists.map(l=>[l.id,l.name])].map(([id,nm])=>[nm,open.filter(t=>tlOf(t)===id).length]).filter(x=>x[1]),tot=ls.reduce((a,x)=>a+x[1],0),COL=["#e5342c","#2fd07b","#f5a623","#3b6cff","#b46bff","#26c6da"];
   let a=0;const grad=tot?ls.map((x,i)=>{const s0=a;a+=x[1]/tot*100;return `${COL[i%6]} ${s0}% ${a}%`}).join(","):"var(--d-line) 0 100%";
   $("#dLists").innerHTML=`<div class="d-ch"><h3>Açık görevler (listelere göre)</h3></div><div class="d-lw"><div class="d-donut" style="background:conic-gradient(${grad})"><div><b>${ls.length}</b><small>liste</small></div></div><div class="d-leg">${ls.map((x,i)=>`<div><i style="background:${COL[i%6]}"></i><span>${esc(x[0])}</span>${Math.round(100*x[1]/tot)}%</div>`).join("")||'<span class="empty">Açık görev yok.</span>'}</div></div>`;
   /* anımsatıcılar */
@@ -2391,7 +2450,7 @@ $("#ayar").addEventListener("click",e=>{
   else if(b=e.target.closest("[data-un]"))uiSet("navm",b.dataset.un);
   else if(b=e.target.closest("[data-ut]")){const t=b.dataset.ut;uiSet("hide",ui.hide.includes(t)?ui.hide.filter(x=>x!==t):[...ui.hide,t]);if(ui.hide.includes(ui.start))uiSet("start","panel")}
   else if(e.target.id==="uiReset"){ui=Object.assign({},UIDEF);uiSave();applyUI();uiForm();toast("Arayüz varsayılana döndü.")}
-  else if(e.target.id==="uiPdfReset"){localStorage.removeItem("gpdf");Object.assign(gp,{title:"Görev Listesi",off:[],person:"",done:false,steps:true,notes:false,fit:true,brk:false,cols:1,orient:"p",fs:11,group:"list",paper:"A4",smart:""});gpRender();toast("PDF ayarları sıfırlandı.")}
+  else if(e.target.id==="uiPdfReset"){localStorage.removeItem("gpdf");Object.assign(gp,{title:"Görev Listesi",off:[],person:"",done:false,steps:true,notes:false,fit:true,brk:false,cols:1,orient:"p",fs:11,group:"list",paper:"A4",smart:"",view:null});gpRender();toast("PDF ayarları sıfırlandı.")}
 });
 $("#ayar").addEventListener("change",e=>{const i=e.target.id;
   if(i==="uiFs")uiSet("fs",+e.target.value);else if(i==="uiDen")uiSet("den",e.target.value);else if(i==="uiRad")uiSet("rad",+e.target.value);
@@ -2459,12 +2518,13 @@ const cxLists=()=>[["tasks","Görevler"],...db.lists.map(l=>[l.id,l.name])];
 function cxOpenPdf(only){
   go("gorev");
   if(only)gp.off=cxLists().map(x=>x[0]).filter(x=>x!==only);else gp.off=[];
-  gp.group="list";gp.smart="";gp.person="";gp.title=only?listName(only):"Tüm görevler";gpSave();
+  gp.group="list";gp.smart="";gp.person="";gp.view=null;gp.title=only?listName(only):"Tüm görevler";gpSave();
   const b=$('#gTabs [data-gt="pdf"]');if(b)b.click();
 }
 /* Görevler'deki açık görünümün (Tümü, Günüm, kişi listesi, liste…) PDF'ini hazırlar */
 function tdOpenPdf(){
   const ids=cxLists().map(x=>x[0]);gp.smart="";gp.person=tdPerson||"";gp.off=[];gp.group="list";
+  gp.view={list:tdList,person:tdPerson||"",sort:tdSort||"",group:tdGroup,done:!!tdDone};
   if(tdList==="all"){gp.group=tdGroup;gp.title="Tüm görevler"}
   else if(["myday","important","planned"].includes(tdList)){gp.smart=tdList;gp.group="none";gp.title=listName(tdList)}
   else if(isPersonList(tdList)){gp.person=personFromList(tdList);gp.title=listName(tdList)}
@@ -2930,6 +2990,64 @@ $("#dwGap").onchange=e=>{dl.gap=+e.target.value;dlSave()};
 $("#dwOpen").onclick=()=>dwSetEdit(true);
 $("#dwReset").onclick=()=>{if(confirm("Panel düzeni varsayılana dönsün mü?")){dl=dlDefault();dlSave();toast("Panel düzeni sıfırlandı.")}};
 dwInit();
+/* ===== panel kartları için "?" açıklama penceresi ===== */
+const WHELP={
+  sum:["Bugünün planını tek kartta toplar: hava, etkinlikler, bugünkü görevler, anımsatıcılar, gecikenler, yaklaşan ve süren projeler.","Görevler: bitiş tarihi bugün olan, Günüm'e eklenen ya da tekrarı bugüne düşen açık görevler. Gecikenler: bitiş tarihi geçmiş, tamamlanmamış görevler. Projeler: bitişine 0–3 gün kalanlar ve bugünü kapsayanlar. Odak görevi: ilk yıldızlı görev, yoksa listedeki ilk görev.","Telefona giden sabah özeti de bu kartla aynı veriden hazırlanır."],
+  tom:["Yarın için aynı özeti gösterir: hava tahmini, etkinlikler, görevler, anımsatıcılar ve projeler.","Bitiş tarihi ya da anımsatıcısı yarına düşen görevler, tekrar eden görevlerin yarınki tekrarları ve takvimdeki yarınki etkinlikler toplanır. Gecikenler bugünün tarihine göre hesaplanır.","Akşam bakıp yarını hazırlamak için kullan."],
+  focus:["Bugün odaklanarak çalıştığın süreyi ölçer.","▶ ile başlar, ❚❚ ile durur; süreler toplanır. \"Kalan\", günlük 6 saatlik hedeften bugün çalıştığın süre düşülerek bulunur. Sayaç gece yarısı sıfırlanır ve bu cihazda tutulur. Üstte bugünkü görevlerin ilki hatırlatma olarak yazar; sayaç göreve bağlı değildir.","Sayfayı kapatsan da çalışmaya devam eder."],
+  tasks:["Bugün yapman gereken açık görevler.","Günüm'e eklenen ya da bitiş tarihi bugün veya daha önce olan, tamamlanmamış görevler. Başlıktaki sayı toplamdır; kartta ilk 3'ü görünür.","Daireye basınca görev tamamlanır, satıra basınca ayrıntısı açılır."],
+  meet:["Takvimdeki etkinliklerin günlük ya da haftalık listesi.","Gün: seçilen günün etkinlikleri saat sırasıyla. Hafta: seçilen tarihin Pazartesi'den başlayan haftası. Yalnızca etkinlikler sayılır, görevler burada yok.","Tarih kutusu ve ‹ › ile başka güne ya da haftaya geç."],
+  act:["Bu hafta her gün kaç görev tamamladığını ve haftalık tamamlama oranını gösterir.","Çubuklar: Pazartesi–Pazar her gün işaretlediğin görev sayısı. Yüzde = bu hafta tamamlanan ÷ (bu hafta tamamlanan + bitiş tarihi hafta sonuna kadar olup hâlâ açık olan görevler). Tekrar eden görevler tamamlanınca sonraki tarihe geçtiği için buraya sayılmaz.","Yüzde düşükse haftanın kalanında gecikenlere öncelik ver."],
+  plan:["Görev ve etkinliklerini seçtiğin aralıktaki günlere yerleştirir.","Bugün / Hafta (Pazartesi'den) / Ay (bugünden 30 gün). Görevler bitiş ya da anımsatıcı tarihine göre güne düşer; tekrar eden görevlerin gelecek tekrarları \"Tekrar\" etiketiyle görünür. Etiketler: Önemli = yıldızlı, Tamamlandı, Etkinlik.","Filtre ile yalnızca görevleri, etkinlikleri ya da önemlileri göster."],
+  lists:["Açık görevlerin listelere dağılımı.","Her listedeki tamamlanmamış görev sayısı, tüm açık görevlere bölünerek yüzde bulunur. Kişi listeleri ayrı sayılmaz; görev bulunduğu listede sayılır. Ortadaki sayı açık görevi olan liste sayısıdır.","Bir liste çok büyüdüyse işleri bölmeyi düşün."],
+  rem:["Saati henüz gelmemiş en yakın 3 anımsatıcı.","Anımsatıcı zamanı şimdiden sonra olan, tamamlanmamış görevler zamana göre sıralanır. Etiket: yıldızlıysa Önemli, değilse tarih (Bugün, Yarın…).","Zamanı gelince sayfa açıksa uyarı çıkar; ntfy açıksa telefona da bildirim gider."],
+  mkt:["Dolar, Euro, gram altın ve akaryakıt fiyatları.","Kurlar open.er-api.com'dan (yedek: frankfurter). Gram altın = ons altın ÷ 31,1035 × dolar kuru; uluslararası fiyattan hesaplanır, kuyumcu fiyatından farklı olabilir. Akaryakıt seçili şehre göre Opet'ten, alınamazsa elle girdiğin fiyattan. Veriler 30 dakika saklanır; değişim oku önceki günün kaydına göredir.","Yenile ile hemen güncelleyebilirsin."],
+  weather:["Seçili şehrin anlık hava durumu ve birkaç günlük tahmini.","Open-Meteo'dan anlık sıcaklık, hissedilen sıcaklık, rüzgar, günlük en düşük/en yüksek ve yağış olasılığı alınır. 30 dakikada bir yenilenir.","Şehri Ayarlar › Konum bölümünden değiştir."],
+  news:["Haber kategorilerinden en yeni başlıklar.","Haberler sekmesindeki her kategorinin RSS kaynaklarından okunur, yeniden eskiye sıralanır, her kategoriden ilk 2 haber gösterilir. Haberler 10 dakika saklanır, panel 15 dakikada bir yeniler.","Haber gelmiyorsa Haberler › Kaynaklar ve durum bölümünden kaynakları test et."],
+  wclock:["Altı şehrin yerel saati.","Cihazının saatine ve her şehrin saat dilimine göre hesaplanır; yaz saati uygulaması otomatik dikkate alınır.","Yurt dışı toplantılarını planlarken kullan."],
+  wprog:["Günün, haftanın, ayın ve yılın ne kadarının geçtiğini gösterir.","Geçen süre ÷ toplam süre. Hafta Pazartesi başlar. Altta yılın kaçıncı günü olduğu ve kalan gün yazar.","Zamanın akışını görmek için küçük bir hatırlatıcı."],
+  wqnote:["Aklına geleni hemen yazabileceğin not alanı.","Yazdıkça otomatik kaydedilir. Giriş ekranındaki Hızlı not ile aynı nottur; yalnızca bu cihazda saklanır. \"Not olarak kaydet\" Notlar'a yeni bir sayfa ekler.","Kalıcı olması gerekenleri Notlar'a kaydet."],
+  whabit:["Alışkanlıklarını günlük takip eder.","Her alışkanlık için son 7 gün nokta olarak görünür. Seri: bugünden geriye (bugün işaretlenmediyse dünden) kesintisiz yapılan gün sayısı. Başlıktaki sayı: bugün yapılan ÷ toplam alışkanlık.","Daireye basarak bugünü işaretle."],
+  wwater:["Gün içinde içtiğin suyu sayar.","Her ＋ bir bardak = 250 ml. Hedef bardak sayısına göre doluluk gösterilir; sayaç her gün sıfırlanır ve bu cihazda tutulur.","Günlük hedefi kart üzerinden değiştirebilirsin."],
+  wcount:["Önemli tarihlere kaç gün kaldığını gösterir.","Bugünün başından hedef tarihe kadar tam gün sayılır; tarih geçtiyse \"… gün önce\" yazar. Yakın olan üstte.","Teslim, tatil, sınav gibi tarihleri ekle."],
+  wmini:["Ay görünümünde küçük takvim.","İşaretli günlerde görev veya etkinlik var. Bugün vurgulanır. ‹ › ile ay değiştirilir.","Bir güne basınca Takvim o günde açılır."],
+  wprio:["Öncelik vermen gereken görevler.","Yıldızlı ya da bitiş tarihi geçmiş açık görevler. Önce gecikenler, sonra bitiş tarihine göre sıralanır; ilk 6 tanesi gösterilir.","Daireye basarak tamamla."],
+  wmatrix:["Görevlerini önem ve aciliyete göre dört kutuya ayırır (Eisenhower matrisi).","Önemli = yıldızlı. Acil = bitiş tarihi en geç 2 gün sonra (gecikenler dahil). Hemen yap: önemli ve acil · Planla: önemli · Hızlı hallet: acil · Sonra: diğerleri.","Önce \"Hemen yap\" kutusunu boşalt."],
+  wunit:["Birim dönüştürücü: uzunluk, alan, hacim, kütle, kuvvet, basınç, tork, güç, enerji, sıcaklık ve hız.","Girdiğin değer seçili birimden temel birime, oradan kategorinin tüm birimlerine çevrilir. Sıcaklık doğrusal olmayan formülle çevrilir.","Ondalık için virgül ya da nokta kullanabilirsin."],
+  wcalc:["Butonlu hesap makinesi; fare ve klavyeyle çalışır.","Dört işlem, parantez, üs (xʸ), karekök, kare, 1/x ve %. Yüzde: toplama ve çıkarmada önceki sayının yüzdesidir (200 + 10% = 220), tek başına ÷100. Son işlemler altta listelenir; birine basınca sonucu kullanır.","Kart seçiliyken klavye: Enter =, Esc C, Backspace sil, Delete CE, Ctrl+C sonucu kopyala. Alt+H büyük pencere açar."],
+  wlinks:["Sık kullandığın sitelere hızlı erişim.","Eklediğin bağlantılar bu cihazda saklanır ve yeni sekmede açılır.","Ad ve adres yazıp ekle; × ile sil."],
+  wrecent:["Notlar'daki son notların kısa görünümü.","Not listesindeki ilk 5 not, başlık ve içeriğinin ilk kısmıyla gösterilir.","Nota basınca Notlar'da açılır."],
+  wquote:["Her gün farklı bir Türk atasözü.","31 atasözlük yerel listeden yılın gününe göre seçilir; her gün değişir. Sabah bildirimindeki atasözü de bu listeden gelir.","↻ Başka ile sıradakine geç."],
+  wstreak:["Görev tamamlama alışkanlığını gösterir.","Seri: arka arkaya en az bir görev tamamladığın gün sayısı (bugün henüz yoksa dünden geriye sayılır). Altında bugün, bu hafta (Pazartesi'den), bu ay ve toplam tamamlanan görevler. Tekrar eden görevler tamamlanınca sonraki tarihe geçtiği için sayılmaz.","Seriyi bozmamak için her gün en az bir görevi bitir."],
+  wweek:["Haftanın kısa değerlendirme raporu.","\"Raporu hazırla\"ya basınca bu haftanın görev, etkinlik ve alışkanlık verileri toplanır. Gemini anahtarı varsa yapay zeka yorumlar ve öneri yazar; yoksa veriye dayalı özet hazırlanır. Son rapor bu cihazda saklanır.","Cuma akşamı ya da Pazar günü hazırlamak iyi olur."]
+};
+(function(){
+  $$("#dGrid>.dw").forEach(w=>{const id=w.dataset.w;if(!WHELP[id]||w.querySelector(":scope>.w-help"))return;
+    w.insertAdjacentHTML("beforeend",`<button class="w-help" type="button" data-whelp="${id}" aria-label="${esc(dwName(id))}: bu kart ne gösterir?" title="Bu kart ne gösterir?">?</button>`)});
+  const pop=document.createElement("div");pop.id="whPop";pop.setAttribute("role","dialog");pop.hidden=true;document.body.append(pop);
+  let cur=null;
+  const close=()=>{pop.hidden=true;cur=null};
+  const open=b=>{
+    const id=b.dataset.whelp,h=WHELP[id];if(!h)return;cur=id;
+    pop.setAttribute("aria-label",dwName(id));
+    pop.innerHTML=`<div class="wh-h"><b>${esc(dwName(id))}</b><button class="x" data-whx aria-label="Kapat">✕</button></div><div class="wh-s"><small>Ne gösterir</small><p>${esc(h[0])}</p></div><div class="wh-s"><small>Nasıl hesaplanır</small><p>${esc(h[1])}</p></div>${h[2]?`<div class="wh-s wh-t"><small>İpucu</small><p>${esc(h[2])}</p></div>`:""}`;
+    pop.hidden=false;
+    const r=b.getBoundingClientRect(),pw=Math.min(340,innerWidth-16),ph=pop.offsetHeight;
+    let left=Math.min(innerWidth-pw-8,Math.max(8,r.right-pw)),top=r.bottom+8;
+    if(top+ph>innerHeight-8)top=Math.max(8,r.top-ph-8);
+    pop.style.width=pw+"px";pop.style.left=left+"px";pop.style.top=top+"px";
+    pop.querySelector("[data-whx]").focus({preventScroll:true});
+  };
+  document.addEventListener("click",e=>{
+    const b=e.target.closest&&e.target.closest("[data-whelp]");
+    if(b){e.stopPropagation();if(cur===b.dataset.whelp&&!pop.hidden)close();else open(b);return}
+    if(e.target.closest&&e.target.closest("[data-whx]")){close();return}
+    if(!pop.hidden&&!pop.contains(e.target))close();
+  },true);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){close();e.stopPropagation()}},true);
+  addEventListener("scroll",()=>{if(!pop.hidden)close()},true);
+  addEventListener("resize",close);
+})();
 
 migrateTasks();fill();render();check();pushSync();dashExtras();sync();
 schedDaily(4000);
