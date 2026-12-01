@@ -698,12 +698,35 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
 .nf-u{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .nf-u.mu{opacity:.5}.nf-u.mu .nf-ub b{text-decoration:line-through}
 .nf-ut{font-variant-numeric:tabular-nums;width:44px;flex:none}.nf-ui{width:22px;text-align:center;flex:none}
-.nf-ub{flex:1;min-width:0;cursor:default}.nf-ub[data-topen],.nf-ub[data-eopen]{cursor:pointer}
+.nf-ub{flex:1;min-width:0;cursor:default}.nf-ub[data-topen],.nf-ub[data-eopen],.nf-ub[data-nfgo]{cursor:pointer}
 .nf-ub b{display:block;font-weight:600;font-size:14px}.nf-ub small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nf-ub .nf-sh{color:var(--warn)}
 .nf-chs{display:flex;gap:4px;flex:none;font-size:13px}.nf-mb{flex:none;padding:4px 10px;font-size:12.5px}
 .nf-l{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.nf-l small{color:var(--mute);width:96px;flex:none}.nf-l b{display:block}.nf-l span{color:var(--mute)}
 @media(max-width:720px){.nf-u{flex-wrap:wrap}.nf-chs{display:none}}
+/* talepler */
+.tq-chips{margin-bottom:8px}.tq-chips .chip b{font-weight:700;margin-left:2px}.tq-chips .chip.bad b{color:var(--bad)}.tq-chips .chip.warn b{color:var(--warn)}
+.tq-fil{margin-bottom:10px}.tq-fil input[type=search]{flex:1;min-width:200px}
+.tq-wrap{max-height:70vh}
+.tq-t{min-width:1100px}.tq-t th{cursor:pointer;white-space:nowrap;user-select:none}.tq-t th.tq-ck{cursor:default}
+.tq-t td{padding:6px 8px;vertical-align:top;font-size:13px}.tq-t td.num{text-align:right;font-variant-numeric:tabular-nums}
+.tq-t td.tq-w{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tq-t .tq-ck{width:30px;text-align:center}
+.tq-r{cursor:pointer}.tq-r:hover td{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.tq-r.late td.tq-tm{color:var(--bad);font-weight:600}.tq-r.near td.tq-tm{color:var(--warn);font-weight:600}
+.tq-r.late td:first-child{box-shadow:inset 3px 0 var(--bad)}.tq-r.near td:first-child{box-shadow:inset 3px 0 var(--warn)}
+.tq-r.done td{color:var(--mute)}.tq-r.done td:nth-child(6){text-decoration:line-through}
+.tq-tm small{display:block;font-size:11px;font-weight:500}
+.tq-ds{font:inherit;font-size:12.5px;padding:2px 4px;border-radius:6px}
+.tq-ds.siparisverildi{color:#2a6bd6}.tq-ds.teslimalindi{color:#2e9d5b}.tq-ds.iptal{color:var(--mute)}
+.tq-bulk{margin:0 0 10px;padding:8px 10px;border:1px solid var(--acc);border-radius:10px;background:color-mix(in srgb,var(--acc) 7%,var(--panel))}
+.btn.danger{color:var(--bad)}
+.tq-prev{margin-top:12px;border:1px dashed var(--acc);border-radius:12px;padding:12px}
+.tq-pc{margin:8px 0}.tq-pill{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}.tq-pill.ok{border-color:#2e9d5b;color:#2e9d5b;font-weight:600}.tq-pill.warn{border-color:var(--warn);color:var(--warn)}
+#tqPasteBox textarea{width:100%;box-sizing:border-box;margin-top:10px;font:inherit}
+.tq-form{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;background:var(--bg)}
+.tq-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 12px;margin-top:8px}.tq-fg label.f{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mute)}
+.tq-fg input,.tq-fg select,.tq-fg textarea{font:inherit;color:var(--ink)}
 </style>
 <style id="uiStyle"></style>
 <style id="pgStyle"></style>
@@ -734,6 +757,7 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
   <button data-t="bildirim" title="Bildirimler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span class="nl2">Bildirimler</span></button>
   <div class="ng" aria-hidden="true">Çalışma</div>
   <button data-t="proje" title="Projeler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 7v8M12 7v5M16 7v10"/></svg><span class="nl2">Projeler</span></button>
+  <button data-t="talep" title="Talepler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg><span class="nl2">Talepler</span></button>
   <button data-t="notlar" title="Notlar"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span class="nl2">Notlar</span></button>
   <div class="ng" aria-hidden="true">Bilgi</div>
   <button data-t="haber" title="Haberler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12v14a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2z"/><path d="M16 9h3a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7.5 9h5M7.5 13h5M7.5 16h3"/></svg><span class="nl2">Haberler</span></button>
@@ -815,6 +839,28 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
   </div>
 </section>
 
+<section id="talep">
+  <h2>Talepler</h2><p class="sub">Atölye ve malzeme talepleri. Excel dosyasını içe aktar ya da satırları kopyalayıp yapıştır; listede aynısı olan satırlar atlanır, farklı olanlar eklenir.</p>
+  <div class="box">
+    <div class="row">
+      <button class="btn" id="tqNew" type="button">＋ Yeni talep</button>
+      <label class="btn g" for="tqFile" style="cursor:pointer">⇪ Excel'den içe aktar</label><input type="file" id="tqFile" accept=".xlsx,.csv,.txt" hidden>
+      <button class="btn g" id="tqPasteB" type="button">📋 Excel'den yapıştır</button>
+      <button class="btn g" id="tqTpl" type="button">⬇ Boş şablonu indir</button>
+      <button class="btn g" id="tqOut" type="button">⇩ Listeyi Excel'e aktar</button>
+    </div>
+    <p class="tag" style="margin:8px 0 0">Excel düzeni: <b>Talep tarihi · Talep no · Proje · Talep kategorisi · Malzeme adı · Birim · Miktar · Kalite/Marka · Açıklama · Termin tarihi</b> (isteğe bağlı: Durum). Başlık satırı ilk 15 satırın içinde herhangi bir yerde olabilir, sütun sırası önemli değil. Eski .xls dosyalarını önce Excel'de .xlsx olarak kaydet.</p>
+    <div id="tqPasteBox" hidden><textarea id="tqPasteT" rows="4" placeholder="Excel'de satırları seç, Ctrl+C ile kopyala, buraya tıklayıp Ctrl+V ile yapıştır. Başlık satırını da kopyalayabilirsin; başlık yoksa sütunlar şablon sırasında kabul edilir."></textarea></div>
+    <div id="tqPrev"></div>
+  </div>
+  <div class="box">
+    <div class="row tq-chips" id="tqChips"></div>
+    <div class="row tq-fil"><input type="search" id="tqQ" placeholder="Ara: malzeme, talep no, açıklama…" aria-label="Talep ara"><select id="tqFP" aria-label="Proje"></select><select id="tqFK" aria-label="Kategori"></select><span class="tag" id="tqCnt"></span></div>
+    <div id="tqForm"></div>
+    <div id="tqBulk" class="row tq-bulk" hidden></div>
+    <div class="pwrap tq-wrap"><table class="pt tq-t" id="tqTable" data-rz="tq"></table></div>
+  </div>
+</section>
 <section id="notlar">
   <h2>Notlar</h2><p class="sub">Liste notunda satırlar onay kutusuyla gelir ve işaretleyince üstü çizilir. Defter sayfası ise serbest yazı alanıdır: başlık, renk, vurgu, liste ve onay kutuları ekleyebilirsin.</p>
   <div class="nt">
@@ -967,7 +1013,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY="kisisel-asistan-v2";
 const NEWS_CATS=["Son Dakika","Dünya","Spor","Ekonomi","Sanayi","Kültür-Sanat","Teknoloji","Adana Sanayi"];
 const defNews=NEWS_CATS.map(name=>({name,feeds:[]}));
-const mk=()=>({tasks:[],events:[],notes:[],lists:[],projects:[],habits:[],formulas:[],calcs:[],etables:[],news:structuredClone(defNews),newsU:0,del:{},pushed:{},settings:{gemini:"",model:"gemini-3.5-flash-lite",city:null,ntfy:"asistan-"+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6),ntfyOn:false,ghTok:"",ghId:""}});
+const mk=()=>({tasks:[],events:[],notes:[],lists:[],projects:[],habits:[],formulas:[],calcs:[],etables:[],talep:[],news:structuredClone(defNews),newsU:0,del:{},pushed:{},settings:{gemini:"",model:"gemini-3.5-flash-lite",city:null,ntfy:"asistan-"+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6),ntfyOn:false,ghTok:"",ghId:""}});
 function norm(j){const d=mk();const o=Object.assign(d,j||{});o.settings=Object.assign(d.settings,(j||{}).settings||{});return o}
 let db;try{db=norm(JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){db=mk()}
 /* model adı: kullanıcının yazdığı model korunur; eski varsayılanlar yalnızca bir kez (ilk açılışta) yeni varsayılana taşınır */
@@ -2148,6 +2194,7 @@ function renderSection(t,force){
   else if(t==="takvim"){drawCal();drawCalEvents()}
   else if(t==="proje")renderProj();
   else if(t==="bildirim"){if(typeof nfRender==="function")nfRender()}
+  else if(t==="talep"){if(typeof tqRender==="function")tqRender()}
   else if(t==="ayar"){uiForm();dailyForm();if(typeof trRender==="function")trRender();if(typeof bkUi==="function")bkUi();if(typeof pinForm==="function")pinForm();if(typeof ntfyForm==="function")ntfyForm()}
 }
 function render(){
@@ -2252,6 +2299,7 @@ $("#bildirimIzin").onclick=async()=>{if(!("Notification" in window))return toast
 const NF_DEF={taskRem:{on:true,before:0},taskDue:{on:false,at:"09:00",star:false},taskLate:{on:false,at:"18:00"},myday:{on:false,at:"20:00"},
   evRem:{on:true,def:10},evStart:{on:false},evDay:{on:false,at:"08:00"},evEve:{on:false,at:"20:30"},
   projDue:{on:false,days:3,at:"09:00"},habit:{on:false,at:"21:00"},water:{on:false,every:2,from:"10:00",to:"18:00"},focus:{on:false,min:50},
+  tqLate:{on:false,at:"09:00"},tqNear:{on:false,days:3,at:"09:00"},
   quiet:{on:false,from:"23:00",to:"07:30",evOk:true},prio:{on:true},mute:{}};
 function nfGet(){const s=db.settings.nf||(db.settings.nf={});Object.keys(NF_DEF).forEach(k=>{if(k==="mute"){if(!s.mute||typeof s.mute!=="object")s.mute={}}else s[k]=Object.assign({},NF_DEF[k],s[k]||{})});return s}
 const NF_RULES=[
@@ -2264,15 +2312,17 @@ const NF_RULES=[
   {g:"Etkinlikler",id:"evDay",t:"Günün programı",d:"Etkinlik olan günlerde, seçtiğin saatte o günün etkinlik listesini gönderir.",p:[["at","time","Saat"]]},
   {g:"Etkinlikler",id:"evEve",t:"Bir gün önceden",d:"Ertesi gün etkinliğin varsa akşamdan haber verir.",p:[["at","time","Saat"]]},
   {g:"Projeler",id:"projDue",t:"Proje bitişi yaklaşıyor",d:"Tamamlanmamış projelerin bitişine seçtiğin süre kala her gün hatırlatır; bitiş günü dahil.",p:[["days","sel","Kala",[[1,"1 gün"],[2,"2 gün"],[3,"3 gün"],[5,"5 gün"],[7,"1 hafta"]]],["at","time","Saat"]]},
+  {g:"Talepler",id:"tqLate",t:"Termini geçen talepler",d:"Teslim alınmamış ve iptal edilmemiş, termin tarihi geçmiş talepler varsa her gün seçtiğin saatte listeler.",p:[["at","time","Saat"]]},
+  {g:"Talepler",id:"tqNear",t:"Termini yaklaşan talepler",d:"Termin tarihine seçtiğin süre kalan açık talepleri her gün hatırlatır; termin günü dahil.",p:[["days","sel","Kala",[[1,"1 gün"],[2,"2 gün"],[3,"3 gün"],[5,"5 gün"],[7,"1 hafta"]]],["at","time","Saat"]]},
   {g:"Alışkanlık ve sağlık",id:"habit",t:"Alışkanlık hatırlatması",d:"O gün işaretlemediğin alışkanlıkları seçtiğin saatte hatırlatır. Hepsini yaptıysan bildirim gelmez.",p:[["at","time","Saat"]]},
   {g:"Alışkanlık ve sağlık",id:"water",t:"Su içme",d:"Seçtiğin saatler arasında düzenli aralıklarla su içmeyi hatırlatır.",p:[["every","sel","Sıklık",[[1,"Her saat"],[2,"2 saatte bir"],[3,"3 saatte bir"]]],["from","time","Başlangıç"],["to","time","Bitiş"]]},
   {g:"Alışkanlık ve sağlık",id:"focus",t:"Mola hatırlatması",d:"Paneldeki odak sayacı çalışırken belirlediğin sürede bir kısa mola önerir. Yalnızca uygulama açıkken çalışır.",p:[["min","sel","Her",[[25,"25 dk"],[50,"50 dk"],[90,"90 dk"]]]],local:true},
   {g:"Sessiz saatler ve öncelik",id:"quiet",t:"Rahatsız etme",d:"Bu saatler arasına düşen bildirimler sessiz saat bitince gönderilir.",p:[["from","time","Başlangıç"],["to","time","Bitiş"],["evOk","chk","Etkinlik hatırlatmaları yine de zamanında gelsin"]]},
   {g:"Sessiz saatler ve öncelik",id:"prio",t:"Önemli görevler öne çıksın",d:"Yıldızlı görevlerin ve geciken görevlerin telefon bildirimi yüksek öncelikle gelir (ntfy'de sesli ve belirgin)."}
 ];
-const NF_ICO={a:"⏰",b:"⏳",e:"📅",es:"▶️",td:"✅",tl:"⚠️",md:"☀",ed:"🗓",ee:"🌙",pd:"🏗",hb:"🌱",w:"💧"};
-const NF_TAG={a:"alarm_clock",b:"hourglass_flowing_sand",e:"calendar",es:"arrow_forward",td:"white_check_mark",tl:"warning",md:"sunny",ed:"spiral_calendar",ee:"crescent_moon",pd:"building_construction",hb:"seedling",w:"droplet"};
-const NT_TITLES=["Anımsatıcı","Yaklaşıyor","Etkinlik","Başlıyor","Bugün bitecek görevler","Geciken görevler","Günüm","Günün programı","Yarın","Proje bitişi","Alışkanlıklar","Su içme zamanı"];
+const NF_ICO={ql:"📦",qn:"📦",a:"⏰",b:"⏳",e:"📅",es:"▶️",td:"✅",tl:"⚠️",md:"☀",ed:"🗓",ee:"🌙",pd:"🏗",hb:"🌱",w:"💧"};
+const NF_TAG={ql:"package",qn:"package",a:"alarm_clock",b:"hourglass_flowing_sand",e:"calendar",es:"arrow_forward",td:"white_check_mark",tl:"warning",md:"sunny",ed:"spiral_calendar",ee:"crescent_moon",pd:"building_construction",hb:"seedling",w:"droplet"};
+const NT_TITLES=["Anımsatıcı","Yaklaşıyor","Etkinlik","Başlıyor","Bugün bitecek görevler","Geciken görevler","Günüm","Günün programı","Yarın","Proje bitişi","Alışkanlıklar","Su içme zamanı","Termini geçen talepler","Termini yaklaşan talepler"];
 const nfHM=s=>{const[h,m]=String(s||"0:0").split(":").map(Number);return(h||0)*60+(m||0)};
 const nfAt=(k,hm)=>{const d=new Date(k+"T00:00");d.setMinutes(nfHM(hm));return d.getTime()};
 const nfT=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
@@ -2307,6 +2357,10 @@ function nfPlan(from,to){
       if(l.length)add("ee","ee-"+k,nfAt(k,N.evEve.at),`Yarın ${l.length} etkinlik var`,nfList(l,e=>(e.time||"Tüm gün")+"  "+e.title))}
     if(N.projDue.on){const kd=dN(k),l=db.projects.filter(q=>!q.done&&q.end&&dN(q.end)!=null).map(q=>({q,d:dN(q.end)-kd})).filter(x=>x.d>=0&&x.d<=+N.projDue.days).sort((a,b)=>a.d-b.d);
       if(l.length)add("pd","pd-"+k,nfAt(k,N.projDue.at),`Proje bitişi yaklaşıyor (${l.length})`,nfList(l,x=>(x.q.client?x.q.client+" · ":"")+(x.q.name||"Proje")+" · "+(x.d===0?"bugün bitiyor":x.d+" gün kaldı")+" · %"+(x.q.prog||0)),null,l.some(x=>x.d<=1))}
+    if(N.tqLate.on||N.tqNear.on){const kd=dN(k),open=(db.talep||[]).filter(r=>!TQ_DONE(r.durum)&&/^\d{4}-\d\d-\d\d$/.test(r.termin||"")).map(r=>({r,d:dN(r.termin)-kd})).sort((a,b)=>a.d-b.d);
+      const ln=x=>(x.r.malz||x.r.no||"Talep")+(x.r.miktar?" · "+tqMQ(x.r.miktar)+" "+(x.r.birim||""):"")+(x.r.proje?" · "+x.r.proje:"")+" · "+(x.d<0?(-x.d)+" gün gecikti":x.d===0?"termin bugün":x.d+" gün kaldı");
+      if(N.tqLate.on){const l=open.filter(x=>x.d<0);if(l.length)add("ql","ql-"+k,nfAt(k,N.tqLate.at),`Termini geçen talepler (${l.length})`,nfList(l,ln),{q:1},true)}
+      if(N.tqNear.on){const l=open.filter(x=>x.d>=0&&x.d<=+N.tqNear.days);if(l.length)add("qn","qn-"+k,nfAt(k,N.tqNear.at),`Termini yaklaşan talepler (${l.length})`,nfList(l,ln),{q:1},l.some(x=>x.d===0))}}
     if(N.habit.on){const l=(db.habits||[]).filter(h=>!(h.days||[]).includes(k));if(l.length)add("hb","hb-"+k,nfAt(k,N.habit.at),"Alışkanlıklar",(l.length===(db.habits||[]).length?"Bugün henüz işaretlenmedi: ":"Kalan: ")+l.map(h=>h.name).join(", "))}
     if(N.water.on){const a=nfHM(N.water.from),b=nfHM(N.water.to),st=Math.max(1,+N.water.every)*60;for(let m=a;m<=b;m+=st){const hm=String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");add("w","w-"+k+"-"+hm.replace(":",""),nfAt(k,hm),"Su içme zamanı","Bir bardak su iç 💧")}}
   });
@@ -2315,7 +2369,7 @@ function nfPlan(from,to){
 /* ntfy'ye gidecekler (yerel kurallar ve sessize alınanlar hariç) */
 function ntItems(){
   const now=Date.now(),N=nfGet(),out=new Map();
-  nfPlan(now+2e4,now+71*36e5).forEach(x=>{if(x.muted)return;const pr=N.prio.on&&(x.star||x.kind==="tl")?4:3;
+  nfPlan(now+2e4,now+71*36e5).forEach(x=>{if(x.muted)return;const pr=N.prio.on&&(x.star||x.kind==="tl"||x.kind==="ql")?4:3;
     out.set(x.k,{title:x.title,msg:x.msg,at:x.at,pr,tags:NF_TAG[x.kind]||"bell",h:ntHash(x.title+"|"+x.msg+"|"+x.at+"|"+pr)})});
   return out;
 }
@@ -2368,7 +2422,7 @@ async function ntfyCleanup(want,all){
       if(m.event&&m.event!=="message")continue;
       if(!m.id||!(m.time*1000>now+5e3))continue;
       const seq=m.sequence_id||"",title=m.title||"",isDaily=seq.startsWith("gunluk-")||title.startsWith("☀️ Günün özeti");
-      const ours=isDaily||NT_TITLES.some(x=>title.startsWith(x))||/^(a|b|e|es|td|tl|md|ed|ee|pd|hb|w)-/.test(seq);if(!ours)continue;
+      const ours=isDaily||NT_TITLES.some(x=>title.startsWith(x))||/^(a|b|e|es|td|tl|md|ed|ee|pd|hb|w|ql|qn)-/.test(seq);if(!ours)continue;
       let keep=false;
       if(!all){keep=isDaily?(db.settings.dailyOn!==false&&dailyAt.has(m.time)):valid.has(title+"|"+(m.message||"")+"|"+m.time)}
       if(!keep){if(await ntDel(seq||m.id))n++}
@@ -2420,7 +2474,7 @@ const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 let ss=jget("od_ss",{etag:"",dirty:false,last:""}),snap=jget("od_snap",{}),snapC=jget("od_snapc",{}),stAdded=0,syncing=false,st;
 const persistSS=()=>localStorage.setItem("od_ss",JSON.stringify(ss));
 const odStatus=t=>{const e=$("#odDurum");if(e)e.textContent=t};
-const COLS=["tasks","events","notes","lists","projects","habits","formulas","calcs","etables"],sig=x=>JSON.stringify({...x,u:0});
+const COLS=["tasks","events","notes","lists","projects","habits","formulas","calcs","etables","talep"],sig=x=>JSON.stringify({...x,u:0});
 var TRASH=[];try{TRASH=JSON.parse(localStorage.getItem("trash2")||"[]")}catch(e){}
 function trashSave(){try{localStorage.setItem("trash2",JSON.stringify(TRASH.slice(0,40)))}catch(e){try{TRASH=TRASH.slice(0,8);localStorage.setItem("trash2",JSON.stringify(TRASH))}catch(x){}}if(typeof trRender==="function")trRender()}
 function stamp(){
@@ -2433,7 +2487,7 @@ function stamp(){
 }
 function snapshot(){snap={};snapC={};COLS.forEach(c=>db[c].forEach(x=>{snap[x.id]=sig(x);snapC[x.id]=c}));localStorage.setItem("od_snap",JSON.stringify(snap));localStorage.setItem("od_snapc",JSON.stringify(snapC))}
 const cfgOf=d=>d.cfg||(d.settings?{ntfy:d.settings.ntfy||"",ntfyOn:!!d.settings.ntfyOn,dailyOn:d.settings.dailyOn!==false,dailyAt:d.settings.dailyAt||"07:45",nf:d.settings.nf||null}:null);
-const strip=d=>({tasks:d.tasks||[],events:d.events||[],notes:d.notes||[],lists:d.lists||[],projects:d.projects||[],habits:d.habits||[],formulas:d.formulas||[],calcs:d.calcs||[],etables:d.etables||[],news:d.news,newsU:d.newsU||0,del:d.del||{},cfg:cfgOf(d),cfgU:d.cfgU||0});
+const strip=d=>({tasks:d.tasks||[],events:d.events||[],notes:d.notes||[],lists:d.lists||[],projects:d.projects||[],habits:d.habits||[],formulas:d.formulas||[],calcs:d.calcs||[],etables:d.etables||[],talep:d.talep||[],news:d.news,newsU:d.newsU||0,del:d.del||{},cfg:cfgOf(d),cfgU:d.cfgU||0});
 function merge(a,b){
   const o={...a},del={...(a.del||{})};
   Object.entries(b.del||{}).forEach(([k,v])=>del[k]=Math.max(del[k]||0,v));
@@ -3204,6 +3258,7 @@ const PLT={
   haber:{n:"Haberler",c:()=>$("#haber"),b:c=>[["hcat","Kategoriler",c.querySelector(":scope>.box"),12],["hlist","Haber listesi",$("#hListe"),12]]},
   ai:{n:"Yapay zeka",c:()=>$("#ai"),b:c=>[["chat","Sohbet",$("#at-chat"),12],["smart","Akıllı asistan",$("#at-smart"),12],["gem","Google Gemini",$("#at-gem"),12]]},
   muh:{n:"Mühendislik",c:()=>$("#muh"),b:c=>[["form","Formül kitaplığı",$("#muhF"),12],["rare","Az kullandığım formüller",$("#muhR"),12],["calc","Kayıtlı hesaplar",$("#muhC"),6],["tab","Tablolar",$("#muhT"),6]]},
+  talep:{n:"Talepler",c:()=>$("#talep"),b:c=>{const x=[...c.querySelectorAll(":scope>.box")];return[["tqio","İçe aktar ve ekle",x[0],12],["tqlist","Talep listesi",x[1],12]]}},
   bildirim:{n:"Bildirimler",c:()=>$("#bildirim"),b:c=>{const x=[...c.querySelectorAll(":scope>.box")];return[["chan","Kanallar",x[0],12],["rules","Kurallar",x[1],12],["up","Yaklaşan bildirimler",x[2],8],["log","Son gösterilenler",x[3],4]]}},
   ayar:{n:"Ayarlar",c:()=>$("#ayar"),b:c=>{const a=[...c.querySelectorAll(":scope>.box")];a.forEach((e,i)=>{if(e.dataset.ob==null)e.dataset.ob=i});a.sort((x,y)=>x.dataset.ob-y.dataset.ob);return a.map((e,i)=>{const h=((e.querySelector("h3")||{}).textContent||"Blok "+(i+1)).trim();return[plSlug(h)||"b"+i,h.slice(0,30),e,12]})}}
 };
@@ -3627,9 +3682,9 @@ function trashRestore(list){let k=0;list.forEach(e=>{const arr=db[e.c];if(arr&&e
 function trashUndo(n){const k=trashRestore(TRASH.slice(0,n));save();reRenderActive();toast(k+" öğe geri yüklendi.")}
 function trRender(){
   const el=$("#trList");if(!el)return;
-  const L={tasks:"Görev",events:"Etkinlik",notes:"Not",lists:"Liste",projects:"Proje",habits:"Alışkanlık",formulas:"Formül",calcs:"Hesap",etables:"Tablo"};
+  const L={tasks:"Görev",events:"Etkinlik",notes:"Not",lists:"Liste",projects:"Proje",habits:"Alışkanlık",formulas:"Formül",calcs:"Hesap",etables:"Tablo",talep:"Talep"};
   const age=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+" dk önce":m<1440?Math.round(m/60)+" sa önce":Math.round(m/1440)+" gün önce"};
-  el.innerHTML=TRASH.slice(0,20).map((e,i)=>`<div class="tr-row"><span class="tag">${L[e.c]||e.c}</span><span class="t">${esc(e.item.title||e.item.name||e.item.client||"(adsız)")}</span><small>${age(e.t)}</small><button class="btn g" data-trr="${i}">Geri yükle</button></div>`).join("")||'<div class="empty">Silinen öğe yok.</div>';
+  el.innerHTML=TRASH.slice(0,20).map((e,i)=>`<div class="tr-row"><span class="tag">${L[e.c]||e.c}</span><span class="t">${esc(e.item.title||e.item.name||e.item.malz||e.item.client||"(adsız)")}</span><small>${age(e.t)}</small><button class="btn g" data-trr="${i}">Geri yükle</button></div>`).join("")||'<div class="empty">Silinen öğe yok.</div>';
 }
 $("#trList").addEventListener("click",e=>{const b=e.target.closest("[data-trr]");if(!b)return;const en=TRASH[+b.dataset.trr];if(!en)return;const k=trashRestore([en]);save();reRenderActive();toast(k?"Geri yüklendi.":"Öğe zaten var.")});
 $("#trClear").onclick=()=>{if(TRASH.length&&confirm("Silinenler kalıcı olarak temizlensin mi?")){TRASH=[];trashSave()}};
@@ -3679,6 +3734,7 @@ function gsFind(q){
   db.habits.forEach(h=>{if(hit(h.name))add("Alışkanlıklar","◉",h.name,"",()=>go("panel"))});
   db.formulas.forEach(f=>{if(hit([f.name,f.expr,f.note].join(" ")))add("Mühendislik","ƒ",f.name,f.expr,()=>{muhSel=f.id;go("muh")})});
   db.etables.forEach(t=>{if(hit((t.name||"")+" "+(t.cols||[]).join(" ")+" "+(t.rows||[]).flat().join(" ")))add("Mühendislik","▦",t.name,"tablo",()=>{etSel=t.id;go("muh")})});
+  (db.talep||[]).forEach(r=>{if(hit([r.malz,r.no,r.proje,r.kat,r.marka,r.acik].join(" ")))add("Talepler","📦",r.malz||r.no||"Talep",[r.no,r.proje,r.termin?"termin "+tqFD(r.termin):"",r.durum].filter(Boolean).join(" · "),()=>{go("talep");tqEdit=r.id;tqFormDraw()})});
   db.calcs.forEach(c=>{if(hit([c.name,c.note].join(" ")))add("Mühendislik","＝",c.name,wxN(c.res)+" "+(c.unit||""),()=>go("muh"))});
   return out;
 }
@@ -4132,6 +4188,241 @@ function tdRdSync(){$$("#tdRdBox [data-tdrd]").forEach(b=>{const on=tdRd.has(+b.
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tdrd]");if(!b)return;const x=+b.dataset.tdrd;tdRd.has(x)?tdRd.delete(x):tdRd.add(x);tdRdSync()});
 document.addEventListener("change",e=>{if(e.target.id!=="tdRep")return;const c=e.target.value==="custom",bx=$("#tdRdBox");if(bx)bx.hidden=!c;if(c&&!tdRd.size){const d=$("#tdDue").value||todayS();tdRd.add(new Date(d+"T00:00").getDay())}tdRdSync()});
 
+/* ===== TALEPLER ===== */
+const TQ_F=[["tarih","Talep tarihi","date"],["no","Talep no"],["proje","Proje"],["kat","Talep kategorisi"],["malz","Malzeme adı"],["birim","Birim"],["miktar","Miktar"],["marka","Kalite / Marka"],["acik","Açıklama"],["termin","Termin tarihi","date"]];
+const TQ_ST=["Açık","Sipariş verildi","Teslim alındı","İptal"];
+const TQ_DONE=s=>s==="Teslim alındı"||s==="İptal";
+const TQ_AL={tarih:["TALEPTARIHI","TARIH","TALEPTARIH"],no:["TALEPNO","TALEPNUMARASI","NO","TALEPNR"],proje:["PROJE","PROJEADI","PROJENO"],kat:["TALEPKATEGORISI","KATEGORI","TALEPKATEGORI"],malz:["MALZEMEADI","MALZEME","URUN","URUNADI","MALZEMEISMI"],birim:["BIRIM"],miktar:["MIKTAR","ADET"],marka:["KALITEMARKA","KALITE","MARKA","KALITEVEMARKA"],acik:["ACIKLAMA","NOT","NOTLAR"],termin:["TERMINTARIHI","TERMIN","TERMINTARIH"],durum:["DURUM"]};
+const tqHN=s=>String(s||"").toLocaleUpperCase("tr").replace(/İ/g,"I").replace(/Ş/g,"S").replace(/Ğ/g,"G").replace(/Ü/g,"U").replace(/Ö/g,"O").replace(/Ç/g,"C").replace(/[^A-Z0-9]/g,"");
+const tqFieldOf=h=>{const n=tqHN(h);if(!n)return null;for(const[k,a]of Object.entries(TQ_AL))if(a.includes(n))return k;return null};
+/* tarih: Excel seri sayısı, 01.12.2026, 1/12/2026, 2026-12-01 */
+function tqDate(v){
+  if(v==null||v==="")return"";if(typeof v==="number"||/^\d{5}(\.\d+)?$/.test(String(v).trim())){const n=+v;if(n>20000&&n<80000){const d=new Date(Date.UTC(1899,11,30)+Math.floor(n)*864e5);return d.toISOString().slice(0,10)}}
+  const s=String(v).trim();let m=s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
+  m=s.match(/^(\d{1,2})[-./](\d{1,2})[-./](\d{2,4})/);if(m){const y=m[3].length===2?"20"+m[3]:m[3];return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0")}
+  return s;
+}
+const tqTxt=v=>v==null?"":String(typeof v==="number"?(+v.toPrecision(12)):v).replace(/\s+/g," ").trim();
+const tqNum=v=>{const s=String(v||"").trim().replace(/\s/g,"");if(!s)return"";const x=/,\d{1,3}$/.test(s)&&!/\.\d{3},/.test(s)?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");return isFinite(+x)?String(+x):String(v).trim()};
+const tqKey=r=>TQ_F.map(([k])=>k==="miktar"?tqNum(r[k]):String(r[k]||"").toLocaleLowerCase("tr").replace(/\s+/g," ").trim()).join("|");
+const tqMk=o=>{const r={id:uid(),durum:"Açık"};TQ_F.forEach(([k,,t])=>{r[k]=t==="date"?tqDate(o[k]):k==="miktar"?tqNum(o[k]):tqTxt(o[k])});if(o.durum){const d=TQ_ST.find(x=>tqHN(x)===tqHN(o.durum));if(d)r.durum=d}return r};
+
+/* --- .xlsx okuyucu (kütüphanesiz): zip + XML --- */
+async function tqUnzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf),td=new TextDecoder();let e=u8.length-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error("Geçerli bir .xlsx dosyası değil");
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=new Map();
+  for(let i=0;i<n;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+    const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
+    const ln=dv.getUint16(lho+26,true),le=dv.getUint16(lho+28,true),st=lho+30+ln+le;out.set(name,{method,data:u8.subarray(st,st+cs)});
+  }
+  return out;
+}
+async function tqFileText(z,name){
+  const f=z.get(name);if(!f)return null;let d=f.data;
+  if(f.method===8){if(typeof DecompressionStream==="undefined")throw new Error("Tarayıcın .xlsx açmayı desteklemiyor; dosyayı CSV olarak kaydedip dene");d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())}
+  return new TextDecoder().decode(d);
+}
+async function tqReadXlsx(buf){
+  const z=await tqUnzip(buf),X=t=>new DOMParser().parseFromString(t,"application/xml");
+  const ssT=await tqFileText(z,"xl/sharedStrings.xml"),ss=ssT?[...X(ssT).getElementsByTagName("si")].map(si=>[...si.getElementsByTagName("t")].map(t=>t.textContent).join("")):[];
+  let path="xl/worksheets/sheet1.xml";
+  try{const wb=X(await tqFileText(z,"xl/workbook.xml")),sh=wb.getElementsByTagName("sheet")[0],rid=sh&&(sh.getAttribute("r:id")||sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id"));
+    const rel=X(await tqFileText(z,"xl/_rels/workbook.xml.rels"));[...rel.getElementsByTagName("Relationship")].forEach(r=>{if(r.getAttribute("Id")===rid){const t=r.getAttribute("Target").replace(/^\//,"");path=t.startsWith("xl/")?t:"xl/"+t}})}catch(e){}
+  const shT=await tqFileText(z,path)||await tqFileText(z,"xl/worksheets/sheet1.xml");if(!shT)throw new Error("Çalışma sayfası bulunamadı");
+  const col=r=>{let n=0;for(const ch of r.replace(/\d+/g,""))n=n*26+ch.charCodeAt(0)-64;return n-1};
+  const rows=[];
+  [...X(shT).getElementsByTagName("row")].forEach(rw=>{const ri=(+rw.getAttribute("r")||rows.length+1)-1,arr=[];
+    [...rw.getElementsByTagName("c")].forEach((c,ci)=>{const r=c.getAttribute("r"),t=c.getAttribute("t"),v=c.getElementsByTagName("v")[0];let val=null;
+      if(t==="s")val=v?ss[+v.textContent]:"";else if(t==="inlineStr")val=[...c.getElementsByTagName("t")].map(x=>x.textContent).join("");else if(t==="b")val=v&&v.textContent==="1"?"DOĞRU":"YANLIŞ";else if(t==="str"||t==="e")val=v?v.textContent:"";else val=v?+v.textContent:null;
+      arr[r?col(r):ci]=val});
+    rows[ri]=arr});
+  return Array.from(rows,r=>r||[]);
+}
+/* --- Excel'den kopyalanan metin (sekmeyle ayrılmış, tırnaklı hücreler desteklenir) / CSV --- */
+function tqParseDelim(text,sep){
+  const rows=[];let row=[],cur="",q=false;text=text.replace(/\r\n?/g,"\n");
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+    else if(ch==='"'&&cur==="")q=true;else if(ch===sep){row.push(cur);cur=""}else if(ch==="\n"){row.push(cur);rows.push(row);row=[];cur=""}else cur+=ch}
+  if(cur!==""||row.length){row.push(cur);rows.push(row)}
+  return rows;
+}
+/* satır dizisinden talepler: başlık satırını bulur, yoksa şablon sırasını kullanır */
+function tqFromRows(rows){
+  let hi=-1,best=0,map=null;
+  rows.slice(0,15).forEach((r,i)=>{const m={};let c=0;(r||[]).forEach((v,j)=>{const f=tqFieldOf(v);if(f&&m[f]==null){m[f]=j;c++}});if(c>best&&c>=3){best=c;hi=i;map=m}});
+  const unknown=[];
+  if(hi>=0)(rows[hi]||[]).forEach(v=>{if(String(v||"").trim()&&!tqFieldOf(v))unknown.push(String(v).trim())});
+  else{map={};TQ_F.forEach(([k],j)=>map[k]=j);map.durum=10}
+  const out=[];let empty=0;
+  rows.slice(hi+1).forEach(r=>{if(!r||!r.some(v=>String(v??"").trim()!=="")){empty++;return}
+    const o={};Object.entries(map).forEach(([k,j])=>o[k]=r[j]);
+    if(!TQ_F.some(([k])=>String(o[k]??"").trim()))return;out.push(tqMk(o))});
+  const missing=TQ_F.filter(([k])=>map[k]==null).map(([,l])=>l);
+  return{rows:out,header:hi>=0,unknown,missing};
+}
+let tqPending=null,tqUpdMode=false;
+function tqPreview(res,src){
+  const have=new Set((db.talep||[]).map(tqKey)),seen=new Set(),fresh=[],dup=[];
+  res.rows.forEach(r=>{const k=tqKey(r);if(have.has(k)||seen.has(k))dup.push(r);else{seen.add(k);fresh.push(r)}});
+  const byNo=new Map((db.talep||[]).filter(x=>x.no&&x.malz).map(x=>[(x.no+"|"+x.malz).toLocaleLowerCase("tr"),x]));
+  const changed=fresh.filter(r=>r.no&&r.malz&&byNo.has((r.no+"|"+r.malz).toLocaleLowerCase("tr")));
+  tqPending={fresh,changed};
+  const cols=TQ_F.map(([,l])=>`<th>${esc(l)}</th>`).join("");
+  $("#tqPrev").innerHTML=`<div class="tq-prev"><div class="row" style="justify-content:space-between"><b>${esc(src)}: ${res.rows.length} satır okundu</b><button class="x" data-tqx aria-label="Kapat">✕</button></div>
+    <div class="row tq-pc"><span class="tq-pill ok">${fresh.length} yeni (eklenecek)</span><span class="tq-pill">${dup.length} zaten listede (atlanacak)</span>${changed.length?`<span class="tq-pill warn">${changed.length} tanesi listede aynı talep no + malzemeyle var ama farklı</span>`:""}</div>
+    ${!res.header?'<p class="tag">Başlık satırı bulunamadı; sütunlar şablon sırasında kabul edildi.</p>':""}${res.missing.length&&res.header?`<p class="tag">Dosyada olmayan sütunlar (boş kalacak): ${esc(res.missing.join(", "))}</p>`:""}${res.unknown.length?`<p class="tag">Tanınmayan sütunlar (alınmadı): ${esc(res.unknown.join(", "))}</p>`:""}
+    ${changed.length?`<label class="tag"><input type="checkbox" id="tqUpd"> Farklı olanları yeni satır olarak ekleme, mevcut talebi güncelle</label>`:""}
+    ${fresh.length?`<div class="pwrap" style="max-height:260px"><table class="pt tq-t"><thead><tr>${cols}</tr></thead><tbody>${fresh.slice(0,30).map(r=>`<tr>${TQ_F.map(([k,,t])=>`<td>${esc(t==="date"?tqFD(r[k]):r[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${fresh.length>30?`<p class="tag">… ve ${fresh.length-30} satır daha</p>`:""}`:""}
+    <div class="row" style="margin-top:8px">${fresh.length?`<button class="btn" id="tqAdd">${fresh.length} talebi listeye ekle</button>`:""}<button class="btn g" data-tqx>Vazgeç</button></div></div>`;
+}
+function tqCommit(){
+  if(!tqPending)return;const upd=$("#tqUpd")&&$("#tqUpd").checked;let a=0,u=0;db.talep=db.talep||[];
+  const byNo=new Map(db.talep.filter(x=>x.no&&x.malz).map(x=>[(x.no+"|"+x.malz).toLocaleLowerCase("tr"),x]));
+  tqPending.fresh.forEach(r=>{const ex=upd&&r.no&&r.malz&&byNo.get((r.no+"|"+r.malz).toLocaleLowerCase("tr"));
+    if(ex){TQ_F.forEach(([k])=>{if(r[k]!=="")ex[k]=r[k]});u++}else{r.add=Date.now();db.talep.push(r);a++}});
+  tqPending=null;$("#tqPrev").innerHTML="";$("#tqPasteBox").hidden=true;$("#tqPasteT").value="";save();toast(a+" talep eklendi"+(u?", "+u+" talep güncellendi":"")+".");
+}
+const tqMQ=v=>/^-?\d+(\.\d+)?$/.test(String(v||""))?String(v).replace(".",","):(v||"");
+const tqFD=v=>/^\d{4}-\d\d-\d\d$/.test(v||"")?v.slice(8,10)+"."+v.slice(5,7)+"."+v.slice(0,4):(v||"");
+/* --- liste --- */
+let tqV=(()=>{try{return Object.assign({st:"aktif",q:"",p:"",k:"",sort:"termin",dir:1,near:3},JSON.parse(localStorage.getItem("tqView")||"{}"))}catch(e){return{st:"aktif",q:"",p:"",k:"",sort:"termin",dir:1,near:3}}})();
+const tqVS=()=>lsSet("tqView",JSON.stringify(tqV));
+let tqSel=new Set(),tqEdit=null;
+const tqDays=r=>r.termin&&/^\d{4}-\d\d-\d\d$/.test(r.termin)?dN(r.termin)-dN(todayS()):null;
+const tqState=r=>{if(TQ_DONE(r.durum))return"done";const d=tqDays(r);if(d==null)return"";if(d<0)return"late";if(d<=tqV.near)return"near";return""};
+const tqOpts=k=>[...new Set((db.talep||[]).map(r=>String(r[k]||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
+function tqFiltered(){
+  const q=gsN(tqV.q||"").trim().split(/\s+/).filter(Boolean);
+  return (db.talep||[]).filter(r=>{
+    const s=tqState(r);
+    if(tqV.st==="aktif"&&TQ_DONE(r.durum))return false;
+    if(tqV.st==="late"&&s!=="late")return false;if(tqV.st==="near"&&s!=="near")return false;
+    if(TQ_ST.includes(tqV.st)&&r.durum!==tqV.st)return false;
+    if(tqV.p&&r.proje!==tqV.p)return false;if(tqV.k&&r.kat!==tqV.k)return false;
+    if(q.length){const t=gsN(TQ_F.map(([k])=>r[k]).join(" ")+" "+r.durum);if(!q.every(x=>t.includes(x)))return false}
+    return true});
+}
+function tqSorted(arr){
+  const k=tqV.sort,d=tqV.dir,num=k==="miktar";
+  return arr.slice().sort((a,b)=>{
+    if(k==="termin"){const x=TQ_DONE(a.durum)-TQ_DONE(b.durum);if(x)return x}
+    let A=a[k]||"",B=b[k]||"";if(!A&&B)return 1;if(A&&!B)return -1;
+    const c=num?(+A||0)-(+B||0):String(A).localeCompare(String(B),"tr",{numeric:true});return c*d||(a.add||0)-(b.add||0)});
+}
+function tqRender(){
+  if(!$("#talep"))return;db.talep=db.talep||[];
+  const all=db.talep,act=all.filter(r=>!TQ_DONE(r.durum)),late=all.filter(r=>tqState(r)==="late"),near=all.filter(r=>tqState(r)==="near");
+  const ch=[["aktif","Aktif",act.length,""],["late","Termini geçen",late.length,"bad"],["near",`${tqV.near} gün içinde`,near.length,"warn"],["Sipariş verildi","Sipariş verildi",all.filter(r=>r.durum==="Sipariş verildi").length,""],["Teslim alındı","Teslim alındı",all.filter(r=>r.durum==="Teslim alındı").length,""],["İptal","İptal",all.filter(r=>r.durum==="İptal").length,""],["all","Tümü",all.length,""]];
+  $("#tqChips").innerHTML=ch.map(([k,l,n,c])=>`<button class="chip ${tqV.st===k?"on":""} ${c}" data-tqst="${esc(k)}">${esc(l)} <b>${n}</b></button>`).join("");
+  const sel=(id,k,lab)=>{const el=$("#"+id),o=tqOpts(k);if(tqV[id==="tqFP"?"p":"k"]&&!o.includes(tqV[id==="tqFP"?"p":"k"]))o.push(tqV[id==="tqFP"?"p":"k"]);el.innerHTML=`<option value="">${lab}</option>`+o.map(x=>`<option>${esc(x)}</option>`).join("");el.value=tqV[id==="tqFP"?"p":"k"]||""};
+  sel("tqFP","proje","Tüm projeler");sel("tqFK","kat","Tüm kategoriler");
+  if(document.activeElement!==$("#tqQ"))$("#tqQ").value=tqV.q||"";
+  const rows=tqSorted(tqFiltered());$("#tqCnt").textContent=rows.length+" talep";
+  tqSel.forEach(id=>{if(!all.some(r=>r.id===id))tqSel.delete(id)});
+  const ar=k=>tqV.sort===k?(tqV.dir>0?" ▲":" ▼"):"";
+  const head=`<thead><tr><th class="tq-ck"><input type="checkbox" data-tqall ${rows.length&&rows.every(r=>tqSel.has(r.id))?"checked":""} aria-label="Tümünü seç"></th>${TQ_F.map(([k,l])=>`<th data-tqsort="${k}">${esc(l)}${ar(k)}</th>`).join("")}<th data-tqsort="durum">Durum${ar("durum")}</th></tr></thead>`;
+  const body=rows.map(r=>{const s=tqState(r),d=tqDays(r);
+    const tm=r.termin?`${esc(tqFD(r.termin))}${s==="late"?`<small>${-d} gün gecikti</small>`:s==="near"?`<small>${d===0?"bugün":d+" gün kaldı"}</small>`:""}`:"";
+    return `<tr class="tq-r ${s}" data-tqid="${r.id}" data-rk="${r.id}"><td class="tq-ck"><input type="checkbox" data-tqck="${r.id}" ${tqSel.has(r.id)?"checked":""} aria-label="Seç"></td>${TQ_F.map(([k,,t])=>k==="termin"?`<td class="tq-tm">${tm}</td>`:`<td class="${k==="miktar"?"num":""}${k==="acik"||k==="malz"?" tq-w":""}" title="${esc(r[k])}">${esc(t==="date"?tqFD(r[k]):k==="miktar"?tqMQ(r[k]):r[k])}</td>`).join("")}<td><select data-tqdur="${r.id}" aria-label="Durum" class="tq-ds ${tqHN(r.durum).toLowerCase()}">${TQ_ST.map(x=>`<option ${x===r.durum?"selected":""}>${x}</option>`).join("")}</select></td></tr>`}).join("");
+  $("#tqTable").innerHTML=head+`<tbody>${body||`<tr><td colspan="12" class="empty">${all.length?"Bu filtreyle eşleşen talep yok.":"Henüz talep yok. Excel'den içe aktar, yapıştır ya da yeni talep ekle."}</td></tr>`}</tbody>`;
+  rzTable($("#tqTable"));
+  const b=$("#tqBulk");b.hidden=!tqSel.size;
+  if(tqSel.size)b.innerHTML=`<b>${tqSel.size} seçili</b><select id="tqBulkSt" aria-label="Durum değiştir"><option value="">Durumu değiştir…</option>${TQ_ST.map(x=>`<option>${x}</option>`).join("")}</select><button class="btn g" id="tqBulkOut">Seçilenleri Excel'e aktar</button><button class="btn g danger" id="tqBulkDel">Seçilenleri sil</button><button class="x" id="tqBulkClr">Seçimi kaldır</button>`;
+  tqFormDraw();
+}
+function tqFormDraw(){
+  const box=$("#tqForm");if(!tqEdit){box.innerHTML="";return}
+  const r=tqEdit==="new"?{id:"",durum:"Açık",tarih:todayS()}:(db.talep||[]).find(x=>x.id===tqEdit);if(!r){tqEdit=null;box.innerHTML="";return}
+  const dl=k=>`<datalist id="tqDL_${k}">${tqOpts(k).map(x=>`<option value="${esc(x)}">`).join("")}</datalist>`;
+  box.innerHTML=`<div class="tq-form"><div class="row" style="justify-content:space-between"><b>${tqEdit==="new"?"Yeni talep":"Talebi düzenle"}</b><button class="x" data-tqfx aria-label="Kapat">✕</button></div><div class="tq-fg">${TQ_F.map(([k,l,t])=>`<label class="f">${esc(l)}${t==="date"?`<input type="date" data-tqf="${k}" value="${esc(/^\d{4}-\d\d-\d\d$/.test(r[k]||"")?r[k]:"")}">`:k==="acik"?`<textarea data-tqf="${k}" rows="2">${esc(r[k]||"")}</textarea>`:`<input type="text" data-tqf="${k}" value="${esc(k==="miktar"?tqMQ(r[k]):r[k]||"")}" ${["proje","kat","birim","marka"].includes(k)?`list="tqDL_${k}"`:""} ${k==="miktar"?'inputmode="decimal"':""}>`}</label>`).join("")}<label class="f">Durum<select data-tqf="durum">${TQ_ST.map(x=>`<option ${x===r.durum?"selected":""}>${x}</option>`).join("")}</select></label></div>${["proje","kat","birim","marka"].map(dl).join("")}
+  <div class="row" style="margin-top:8px"><button class="btn" id="tqSave">${tqEdit==="new"?"Ekle":"Kaydet"}</button>${tqEdit!=="new"?'<button class="btn g" id="tqDup">Kopyala</button><button class="btn g danger" id="tqDel">Sil</button>':""}<button class="btn g" data-tqfx>Vazgeç</button></div></div>`;
+}
+/* --- .xlsx yazıcı (kütüphanesiz): sıkıştırmasız zip --- */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){
+  const te=new TextEncoder(),parts=[],cen=[];let off=0;
+  files.forEach(([name,str])=>{const nm=te.encode(name),d=te.encode(str),c=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);
+    const C=new DataView(new ArrayBuffer(46));C.setUint32(0,0x02014b50,true);C.setUint16(4,20,true);C.setUint16(6,20,true);C.setUint16(8,0x0800,true);C.setUint16(10,0,true);C.setUint16(12,0,true);C.setUint16(14,0x21,true);C.setUint32(16,c,true);C.setUint32(20,d.length,true);C.setUint32(24,d.length,true);C.setUint16(28,nm.length,true);C.setUint32(42,off,true);
+    cen.push(new Uint8Array(C.buffer),nm);off+=30+nm.length+d.length});
+  const cs=cen.reduce((a,b)=>a+b.length,0),E=new DataView(new ArrayBuffer(22));E.setUint32(0,0x06054b50,true);E.setUint16(8,files.length,true);E.setUint16(10,files.length,true);E.setUint32(12,cs,true);E.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(E.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+function xlsxBlob(head,rows,dateCols,widths,sheet){
+  const xe=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"");
+  const cn=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  const serial=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||"");return m?Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-Date.UTC(1899,11,30))/864e5):null};
+  const cell=(v,r,c,hdr)=>{const ref=cn(c)+r;if(hdr)return `<c r="${ref}" t="inlineStr" s="1"><is><t>${xe(v)}</t></is></c>`;if(v===""||v==null)return"";
+    if(dateCols.includes(c)){const n=serial(v);if(n!=null)return `<c r="${ref}" s="2"><v>${n}</v></c>`}
+    if(typeof v==="number"||(/^-?\d+(\.\d+)?$/.test(String(v))&&String(v).length<15&&!/^0\d/.test(String(v))))return `<c r="${ref}"><v>${v}</v></c>`;
+    return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`};
+  const sd=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData><row r="1">${head.map((h,c)=>cell(h,1,c,true)).join("")}</row>${rows.map((r,i)=>`<row r="${i+2}">${r.map((v,c)=>cell(v,i+2,c)).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${cn(head.length-1)}${rows.length+1}"/></worksheet>`;
+  return zipStore([
+    ["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xe(sheet||"Talepler")}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${xe(sheet||"Talepler")}'!$A$1:$${cn(head.length-1)}$${rows.length+1}</definedName></definedNames></workbook>`],
+    ["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ["xl/styles.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd.mm.yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDEBF7"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+    ["xl/worksheets/sheet1.xml",sd]
+  ]);
+}
+const TQ_HEAD=["TALEP TARİHİ","Talep No","PROJE","TALEP KATEGORİSİ","MALZEME ADI","BİRİM","MİKTAR","KALİTE MARKA","AÇIKLAMA","TERMİN TARİHİ"],TQ_W=[14,12,16,20,32,9,10,18,36,15];
+function tqDownload(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function tqExport(list,name){
+  const rows=list.map(r=>[...TQ_F.map(([k])=>k==="miktar"&&r[k]!==""&&isFinite(+r[k])?+r[k]:r[k]||""),r.durum||""]);
+  tqDownload(xlsxBlob([...TQ_HEAD,"DURUM"],rows,[0,9],[...TQ_W,16],"Talepler"),name);
+}
+/* --- olaylar --- */
+$("#tqNew").onclick=()=>{tqEdit="new";tqFormDraw();const f=$('#tqForm [data-tqf="malz"]');if(f)f.focus()};
+$("#tqTpl").onclick=()=>tqDownload(xlsxBlob(TQ_HEAD,[],[0,9],TQ_W,"Talepler"),"Talep_Sablonu.xlsx");
+$("#tqOut").onclick=()=>{const l=tqSorted(tqFiltered());if(!l.length)return toast("Aktarılacak talep yok.");tqExport(l,"Talepler_"+todayS()+".xlsx")};
+$("#tqPasteB").onclick=()=>{const b=$("#tqPasteBox");b.hidden=!b.hidden;if(!b.hidden)$("#tqPasteT").focus()};
+$("#tqPasteT").addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData).getData("text");if(!t)return;e.preventDefault();tqPasteText(t)});
+$("#tqPasteT").addEventListener("input",e=>{const t=e.target.value;if(t.includes("\t")||t.includes("\n"))tqPasteText(t)});
+function tqPasteText(t){const rows=tqParseDelim(t,t.includes("\t")?"\t":t.split("\n")[0].split(";").length>t.split("\n")[0].split(",").length?";":",");const res=tqFromRows(rows);if(!res.rows.length)return toast("Yapıştırılan metinde talep satırı bulunamadı.");tqPreview(res,"Yapıştırılan")}
+/* Talepler sekmesinde bir kutuya yazmıyorken Ctrl+V: doğrudan önizleme */
+document.addEventListener("paste",e=>{if(!$("#talep.on")||lkOn())return;const a=e.target;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;const t=(e.clipboardData||window.clipboardData).getData("text");if(t&&(t.includes("\t")||t.includes("\n"))){e.preventDefault();tqPasteText(t)}});
+$("#tqFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{let rows;if(/\.xlsx$/i.test(f.name))rows=await tqReadXlsx(await f.arrayBuffer());else if(/\.xls$/i.test(f.name))throw new Error("Eski .xls biçimi desteklenmiyor; Excel'de Farklı Kaydet › .xlsx yap");else{const t=await f.text();rows=tqParseDelim(t,t.includes("\t")?"\t":(t.split("\n")[0].split(";").length>t.split("\n")[0].split(",").length?";":","))}
+    const res=tqFromRows(rows);if(!res.rows.length)return toast("Dosyada talep satırı bulunamadı.");tqPreview(res,f.name)}
+  catch(x){toast("İçe aktarılamadı: "+(x.message||x))}};
+$("#talep").addEventListener("click",e=>{
+  const t=e.target;let x;
+  if(t.closest("[data-tqx]")){tqPending=null;$("#tqPrev").innerHTML="";return}
+  if(t.id==="tqAdd")return tqCommit();
+  if(x=t.closest("[data-tqst]")){tqV.st=x.dataset.tqst;tqVS();tqSel.clear();tqRender();return}
+  if(x=t.closest("[data-tqsort]")){if(t.closest(".col-rz"))return;const k=x.dataset.tqsort;tqV.dir=tqV.sort===k?-tqV.dir:1;tqV.sort=k;tqVS();tqRender();return}
+  if(t.closest("[data-tqfx]")){tqEdit=null;tqFormDraw();return}
+  if(t.id==="tqSave"){const isNew=tqEdit==="new",o={};$$("#tqForm [data-tqf]").forEach(i=>o[i.dataset.tqf]=i.value);
+    if(!TQ_F.some(([k])=>k!=="tarih"&&String(o[k]||"").trim()))return toast("En az malzeme adı ya da talep no yaz.");
+    const r=tqMk(o);r.durum=o.durum||"Açık";
+    if(isNew){r.add=Date.now();db.talep.push(r)}else{const ex=db.talep.find(y=>y.id===tqEdit);if(ex){TQ_F.forEach(([k])=>ex[k]=r[k]);if(ex.durum!==r.durum&&r.durum==="Teslim alındı")ex.teslim=todayS();ex.durum=r.durum}}
+    tqEdit=null;save();toast(isNew?"Talep eklendi.":"Talep kaydedildi.");return}
+  if(t.id==="tqDup"){const ex=db.talep.find(y=>y.id===tqEdit);if(ex){const c={...ex,id:uid(),add:Date.now(),durum:"Açık"};delete c.u;delete c.teslim;db.talep.push(c);tqEdit=c.id;save();toast("Talep kopyalandı; kopyayı düzenliyorsun.")}return}
+  if(t.id==="tqDel"){if(confirm("Bu talep silinsin mi?")){db.talep=db.talep.filter(y=>y.id!==tqEdit);tqEdit=null;save()}return}
+  if(t.id==="tqBulkDel"){if(confirm(tqSel.size+" talep silinsin mi? (Silinenler Ayarlar › Son silinenler'den geri alınabilir)")){db.talep=db.talep.filter(y=>!tqSel.has(y.id));tqSel.clear();save()}return}
+  if(t.id==="tqBulkOut"){tqExport(tqSorted(db.talep.filter(y=>tqSel.has(y.id))),"Talepler_secili_"+todayS()+".xlsx");return}
+  if(t.id==="tqBulkClr"){tqSel.clear();tqRender();return}
+  if(t.closest("input,select,button,a,textarea,.col-rz,.row-rz"))return;
+  if(x=t.closest("[data-tqid]")){tqEdit=x.dataset.tqid;tqFormDraw();$("#tqForm").scrollIntoView({block:"nearest",behavior:"smooth"})}
+});
+$("#talep").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.tqck){t.checked?tqSel.add(t.dataset.tqck):tqSel.delete(t.dataset.tqck);tqRender();return}
+  if(t.dataset.tqall!=null){const ids=tqFiltered().map(r=>r.id);if(t.checked)ids.forEach(i=>tqSel.add(i));else ids.forEach(i=>tqSel.delete(i));tqRender();return}
+  if(t.dataset.tqdur){const r=db.talep.find(y=>y.id===t.dataset.tqdur);if(r){if(t.value==="Teslim alındı"&&r.durum!==t.value)r.teslim=todayS();r.durum=t.value;save()}return}
+  if(t.id==="tqBulkSt"&&t.value){db.talep.forEach(r=>{if(tqSel.has(r.id)){if(t.value==="Teslim alındı"&&r.durum!==t.value)r.teslim=todayS();r.durum=t.value}});toast(tqSel.size+" talebin durumu: "+t.value);save();return}
+  if(t.id==="tqFP"){tqV.p=t.value;tqVS();tqRender()}else if(t.id==="tqFK"){tqV.k=t.value;tqVS();tqRender()}
+});
+$("#tqQ").addEventListener("input",e=>{tqV.q=e.target.value;tqVS();clearTimeout(tqQT);tqQT=setTimeout(tqRender,200)});var tqQT=0;
+GS_CMD.push({t:"Talepler",k:"talep talepler malzeme satın alma excel",fn:()=>go("talep")});
+
 /* ===== Bildirimler sekmesi arayüzü ===== */
 function nfChanDraw(){
   const p=!("Notification" in window)?"unsupported":Notification.permission;
@@ -4162,7 +4453,7 @@ function nfUpDraw(){
   if(!L.length){box.innerHTML='<div class="empty">Önümüzdeki 72 saatte bildirim yok. Kuralları açarak ya da görevlere anımsatıcı ekleyerek bildirim planlayabilirsin.</div>';return}
   let d0="",h="";
   L.forEach(x=>{const dl=nfDayLab(x.at);if(dl!==d0){h+=`<div class="nf-day">${esc(dl)}</div>`;d0=dl}
-    const ref=x.ref?(x.ref.t?`data-topen="${x.ref.t}"`:`data-eopen="${x.ref.e}"`):"";
+    const ref=x.ref?(x.ref.t?`data-topen="${x.ref.t}"`:x.ref.e?`data-eopen="${x.ref.e}"`:x.ref.q?'data-nfgo="talep"':""):"";
     h+=`<div class="nf-u ${x.muted?"mu":""}"><b class="nf-ut">${nfT(x.at)}</b><span class="nf-ui">${x.ico}</span><div class="nf-ub" ${ref}><b>${esc(x.title)}</b><small>${esc(x.msg.replace(/\n/g," "))}</small>${x.shift?`<small class="nf-sh">🌙 Sessiz saat nedeniyle ${nfT(x.orig)} yerine</small>`:""}</div><span class="nf-chs">${x.muted?'<span class="tag">sessizde</span>':`<span title="Bu cihaz">🔔</span>${ph?'<span title="Telefon (ntfy)">📱</span>':""}`}</span><button class="btn g nf-mb" data-nfmute="${esc(x.k)}" data-at="${x.at}">${x.muted?"Aç":"Sustur"}</button></div>`});
   box.innerHTML=h;
 }
@@ -4183,6 +4474,7 @@ $("#bildirim").addEventListener("click",e=>{
     Object.keys(N.mute).forEach(x=>{if(N.mute[x]<Date.now()-864e5)delete N.mute[x]});nfChanged();return}
   const t=e.target.closest("[data-topen]");if(t){openTask(t.dataset.topen);return}
   const v=e.target.closest("[data-eopen]");if(v){openEvent(v.dataset.eopen);return}
+  const g=e.target.closest("[data-nfgo]");if(g){if(g.dataset.nfgo==="talep"){tqV.st="aktif";tqVS()}go(g.dataset.nfgo);return}
   if(e.target.id==="nfLogClr"){localStorage.removeItem("nfLog");nfDrawLog()}
   if(e.target.id==="nfBrTest"){const k="test-"+Date.now();alertNow(k,"Asistan","Bu cihazda bildirimler çalışıyor.")}
 });
