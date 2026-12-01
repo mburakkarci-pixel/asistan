@@ -1,0 +1,19 @@
+# Kişisel Asistan - haber kaynakları için Netlify proxy kuralları.
+# Bu dosya index.html ile aynı klasörde, adı tam olarak _redirects (uzantısız) olmalı.
+# Uygulama /rssp/<kısaad>/... adresini önce dener; tarayıcı CORS engeline takılmadan haber alınır.
+/rssp/bbc/*  https://feeds.bbci.co.uk/:splat  200
+/rssp/dw/*  https://rss.dw.com/:splat  200
+/rssp/gnews/*  https://news.google.com/:splat  200
+/rssp/aa/*  https://www.aa.com.tr/:splat  200
+/rssp/trt/*  https://www.trthaber.com/:splat  200
+/rssp/ntv/*  https://www.ntv.com.tr/:splat  200
+/rssp/hurriyet/*  https://www.hurriyet.com.tr/:splat  200
+/rssp/sozcu/*  https://www.sozcu.com.tr/:splat  200
+/rssp/cnnturk/*  https://www.cnnturk.com/:splat  200
+/rssp/haberturk/*  https://www.haberturk.com/:splat  200
+/rssp/bloomberght/*  https://www.bloomberght.com/:splat  200
+/rssp/fotomac/*  https://www.fotomac.com.tr/:splat  200
+/rssp/sabah/*  https://www.sabah.com.tr/:splat  200
+/rssp/milliyet/*  https://www.milliyet.com.tr/:splat  200
+/rssp/donanimhaber/*  https://www.donanimhaber.com/:splat  200
+/rssp/webtekno/*  https://www.webtekno.com/:splat  200
