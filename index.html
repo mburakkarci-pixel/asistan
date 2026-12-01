@@ -3288,9 +3288,18 @@ const WHELP={
   addEventListener("resize",close);
 })();
 
-migrateTasks();fill();render();check();pushSync();dashExtras();sync();
-schedDaily(4000);
-if(ui.start&&ui.start!=="panel"&&!ui.hide.includes(ui.start))go(ui.start);
+addEventListener("error",e=>{if(window.__errShown)return;window.__errShown=1;console.error(e.error||e.message);try{toast("⚠ Beklenmeyen hata: "+(e.message||"bilinmiyor")+". Sayfayı yenilemeyi dene; sürerse bu mesajı ilet.")}catch(x){}});
+/* açılış: her adım ayrı korunur; bir adımdaki hata uygulamanın geri kalanını (saat, PIN, kartlar) durdurmaz.
+   Bildirim hesapları ve açılış sekmesi, sayfanın tüm kodu yüklendikten sonra çalışır. */
+function bootStep(name,fn){try{fn()}catch(e){console.error("Açılış adımı hata verdi: "+name,e);bootErr.push(name+": "+(e&&e.message||e))}}
+var bootErr=[];
+bootStep("veri",migrateTasks);bootStep("form",fill);bootStep("çizim",render);
+setTimeout(()=>{
+  bootStep("bildirim kontrolü",check);bootStep("telefon bildirimleri",()=>pushSync());bootStep("panel ekleri",dashExtras);bootStep("eşitleme",()=>sync());
+  schedDaily(4000);
+  bootStep("açılış sekmesi",()=>{if(ui.start&&ui.start!=="panel"&&!ui.hide.includes(ui.start))go(ui.start);else render()});
+  if(bootErr.length)toast("⚠ Açılışta sorun: "+bootErr.join(" · ")+" — uygulama çalışmaya devam ediyor.");
+},0);
 
 
 /* menü genişliğini fare ile ayarla */
@@ -4285,7 +4294,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="tdRep")return;const c=e
 /* ===== TALEPLER ===== */
 const TQ_F=[["tarih","Talep tarihi","date"],["no","Talep no"],["proje","Proje"],["kat","Talep kategorisi"],["malz","Malzeme adı"],["birim","Birim"],["miktar","Miktar"],["marka","Kalite / Marka"],["acik","Açıklama"],["termin","Termin tarihi","date"]];
 const TQ_ST=["Açık","Sipariş verildi","Teslim alındı","İptal"];
-const TQ_DONE=s=>s==="Teslim alındı"||s==="İptal";
+function TQ_DONE(s){return s==="Teslim alındı"||s==="İptal"}
 const TQ_AL={tarih:["TALEPTARIHI","TARIH","TALEPTARIH"],no:["TALEPNO","TALEPNUMARASI","NO","TALEPNR"],proje:["PROJE","PROJEADI","PROJENO"],kat:["TALEPKATEGORISI","KATEGORI","TALEPKATEGORI"],malz:["MALZEMEADI","MALZEME","URUN","URUNADI","MALZEMEISMI"],birim:["BIRIM"],miktar:["MIKTAR","ADET"],marka:["KALITEMARKA","KALITE","MARKA","KALITEVEMARKA"],acik:["ACIKLAMA","NOT","NOTLAR"],termin:["TERMINTARIHI","TERMIN","TERMINTARIH"],durum:["DURUM"]};
 const tqHN=s=>String(s||"").toLocaleUpperCase("tr").replace(/İ/g,"I").replace(/Ş/g,"S").replace(/Ğ/g,"G").replace(/Ü/g,"U").replace(/Ö/g,"O").replace(/Ç/g,"C").replace(/[^A-Z0-9]/g,"");
 const tqFieldOf=h=>{const n=tqHN(h);if(!n)return null;for(const[k,a]of Object.entries(TQ_AL))if(a.includes(n))return k;return null};
@@ -4380,7 +4389,7 @@ function tqCommit(){
     if(ex){TQ_F.forEach(([k])=>{if(r[k]!=="")ex[k]=r[k]});u++}else{r.add=Date.now();db.talep.push(r);a++}});
   tqPending=null;$("#tqPrev").innerHTML="";$("#tqPasteBox").hidden=true;$("#tqPasteT").value="";save();toast(a+" talep eklendi"+(u?", "+u+" talep güncellendi":"")+".");
 }
-const tqMQ=v=>/^-?\d+(\.\d+)?$/.test(String(v||""))?String(v).replace(".",","):(v||"");
+function tqMQ(v){return /^-?\d+(\.\d+)?$/.test(String(v||""))?String(v).replace(".",","):(v||"")}
 const tqFD=v=>/^\d{4}-\d\d-\d\d$/.test(v||"")?v.slice(8,10)+"."+v.slice(5,7)+"."+v.slice(0,4):(v||"");
 /* --- liste --- */
 let tqV=(()=>{try{return Object.assign({st:"aktif",q:"",p:"",k:"",sort:"termin",dir:1,near:3},JSON.parse(localStorage.getItem("tqView")||"{}"))}catch(e){return{st:"aktif",q:"",p:"",k:"",sort:"termin",dir:1,near:3}}})();
