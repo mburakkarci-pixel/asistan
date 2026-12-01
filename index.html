@@ -739,7 +739,7 @@ html.locked body>*:not(#lock):not(script){visibility:hidden}
   <div id="gpdf" hidden>
     <div class="box gp-ui">
       <h3>PDF çıktı</h3><p class="sdesc">Görevleri listelere ayrılmış, A4 sayfaya sığacak şekilde hazırlar. Yalnızca aşağıdaki önizlemedeki görev sayfası yazdırılır. Kağıt boyutunu (A4/A5) ve yönü seç, "PDF olarak kaydet" düğmesine bas; açılan pencerede hedef olarak <b>PDF olarak kaydet</b>'i seç, kağıt boyutunun aynı olduğundan emin ol.</p>
-      <div class="row"><input type="text" id="gpTitle" placeholder="Başlık" style="max-width:260px"><label class="tag">Gruplama <select id="gpGroup"><option value="list">Listeye göre</option><option value="person">Kişiye göre</option></select></label><label class="tag">Kişi <select id="gpPer"></select></label></div>
+      <div class="row"><input type="text" id="gpTitle" placeholder="Başlık" style="max-width:260px"><label class="tag">Kapsam <select id="gpScope"><option value="">Tümü</option><option value="myday">Günüm</option><option value="important">Önemli</option><option value="planned">Planlanmış</option></select></label><label class="tag">Gruplama <select id="gpGroup"><option value="list">Listeye göre</option><option value="person">Kişiye göre</option><option value="none">Gruplama yok (tek liste)</option></select></label><label class="tag">Kişi <select id="gpPer"></select></label></div>
       <div class="row" id="gpLists"></div>
       <div class="row"><label class="tag"><input type="checkbox" id="gpDone"> Tamamlananları dahil et</label><label class="tag"><input type="checkbox" id="gpSteps"> Adımları göster</label><label class="tag"><input type="checkbox" id="gpNotes"> Notları göster</label></div>
       <div class="row"><label class="tag">Kağıt <select id="gpPaper"><option value="A4">A4</option><option value="A5">A5</option></select></label><label class="tag">Yön <select id="gpOrient"><option value="p">Dikey</option><option value="l">Yatay</option></select></label><label class="tag">Sütun <select id="gpCols"><option value="1">Tek sütun</option><option value="2">İki sütun</option></select></label><label class="tag">Yazı <select id="gpFs"><option value="9">Küçük</option><option value="11">Orta</option><option value="13">Büyük</option></select></label><label class="tag"><input type="checkbox" id="gpFit"> Tek sayfaya sığdır</label><label class="tag"><input type="checkbox" id="gpBrk"> Her liste ayrı sayfada</label></div>
@@ -1153,7 +1153,7 @@ function renderTodo(force){
     if(byP)keys.sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,"tr"));else{const o=["tasks",...db.lists.map(l=>l.id)];keys.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}
     return keys.map(k=>{const g=arr.filter(t=>kf(t)===k);return `<div class="gh"${byP?"":` data-glist="${k}"`}>${byP?(k?"👤 "+esc(k):"Kişi atanmamış"):esc(listName(k))}<span class="tag">${g.length}</span></div>`+g.map(tdRow).join("")}).join("");
   };
-  const tbar=`<div class="tbar">${ppl.length?`<label>👤 Kişi<select id="tdPer" aria-label="Kişiye göre filtrele"><option value="">Tüm kişiler</option><option value="__none" ${tdPerson==="__none"?"selected":""}>Kişi atanmamış</option>${ppl.map(x=>`<option value="${esc(x)}" ${tdPerson===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`:""}<label>⇅ Sırala<select id="tdSort" aria-label="Sırala">${SORTS.map(([k,v])=>`<option value="${k}" ${tdSort===k?"selected":""}>${v}</option>`).join("")}</select></label>${tdList==="all"?`<label>☰ Grupla<select id="tdGrp" aria-label="Grupla">${[["list","Listeye göre"],["person","Kişiye göre"],["none","Gruplama yok"]].map(([k,v])=>`<option value="${k}" ${tdGroup===k?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${tdPerson?'<button class="x" data-pclear>✕ Filtreyi temizle</button>':""}<button class="btn g" type="button" data-multi-toggle>${tdMulti?"✓ Seçim modundan çık":"☑ Çoklu seç"}</button><span class="tag dghint">⠿ Görevi sürükleyip bir listeye bırak (telefonda basılı tut)</span></div>`;
+  const tbar=`<div class="tbar">${ppl.length?`<label>👤 Kişi<select id="tdPer" aria-label="Kişiye göre filtrele"><option value="">Tüm kişiler</option><option value="__none" ${tdPerson==="__none"?"selected":""}>Kişi atanmamış</option>${ppl.map(x=>`<option value="${esc(x)}" ${tdPerson===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`:""}<label>⇅ Sırala<select id="tdSort" aria-label="Sırala">${SORTS.map(([k,v])=>`<option value="${k}" ${tdSort===k?"selected":""}>${v}</option>`).join("")}</select></label>${tdList==="all"?`<label>☰ Grupla<select id="tdGrp" aria-label="Grupla">${[["list","Listeye göre"],["person","Kişiye göre"],["none","Gruplama yok"]].map(([k,v])=>`<option value="${k}" ${tdGroup===k?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${tdPerson?'<button class="x" data-pclear>✕ Filtreyi temizle</button>':""}<button class="btn g" type="button" data-multi-toggle>${tdMulti?"✓ Seçim modundan çık":"☑ Çoklu seç"}</button><button class="btn g" type="button" id="tdPdf" title="Bu görünümün PDF'ini al">⎙ PDF</button><span class="tag dghint">⠿ Görevi sürükleyip bir listeye bırak (telefonda basılı tut)</span></div>`;
   const btn=x=>`<button class="${tdList===x[0]?"on":""}" data-list="${x[0]}"><span>${x[2]}</span>${esc(x[1])}<span class="cnt">${cnt(x[0])||""}</span></button>`;
   const side=tdOrdered().map(btn).join("")+'<div class="nl"><input type="text" id="nlName" placeholder="＋ Yeni liste" aria-label="Yeni liste"></div>';
   const td=todayS(),grp=t=>t.due<td?"Gecikmiş":t.due===td?"Bugün":t.due===addD(1)?"Yarın":t.due<=addD(6)?"Bu hafta":"Daha sonra";
@@ -1903,22 +1903,23 @@ $("#proje").addEventListener("input",e=>{if(e.target.id==="pPQ"){pQ=e.target.val
 $("#proje").addEventListener("keydown",e=>{if(e.key==="Escape")pClose();if(e.key==="Enter"&&(e.target.id==="pNN"||e.target.id==="pNC"))pAdd();if(e.key==="Enter"&&e.target.id==="pSubName")pSubAdd()});
 
 /* pdf çıktı */
-let gp=Object.assign({title:"Görev Listesi",off:[],person:"",done:false,steps:true,notes:false,fit:true,brk:false,cols:1,orient:"p",fs:11,group:"list",paper:"A4"},(()=>{try{return JSON.parse(localStorage.getItem("gpdf")||"{}")}catch(e){return{}}})());
+let gp=Object.assign({title:"Görev Listesi",off:[],person:"",done:false,steps:true,notes:false,fit:true,brk:false,cols:1,orient:"p",fs:11,group:"list",paper:"A4",smart:""},(()=>{try{return JSON.parse(localStorage.getItem("gpdf")||"{}")}catch(e){return{}}})());
 const gpSave=()=>localStorage.setItem("gpdf",JSON.stringify(gp));
 function gpBuild(){
   const td=todayS(),ids=["tasks",...db.lists.map(l=>l.id)];
-  const ts=db.tasks.filter(t=>(gp.done||!t.done)&&!gp.off.includes(t.list||"tasks")&&(!gp.person||(gp.person==="__none"?!t.person:t.person===gp.person)));
-  const byP=gp.group==="person";
-  const keys=byP?[...new Set(ts.map(t=>t.person||""))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,"tr")):ids.filter(id=>ts.some(t=>(t.list||"tasks")===id));
+  const ts=db.tasks.filter(t=>(gp.done||!t.done)&&!gp.off.includes(t.list||"tasks")&&(!gp.smart||inList(t,gp.smart))&&(!gp.person||(gp.person==="__none"?!t.person:t.person===gp.person)));
+  const byP=gp.group==="person",flat=gp.group==="none";
+  const keys=flat?(ts.length?["*"]:[]):byP?[...new Set(ts.map(t=>t.person||""))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,"tr")):ids.filter(id=>ts.some(t=>(t.list||"tasks")===id));
   const srt=(a,b)=>(a.done?1:0)-(b.done?1:0)||(a.due||"9").localeCompare(b.due||"9")||(b.star?1:0)-(a.star?1:0);
   const groups=keys.map(k=>{
-    const g=ts.filter(t=>byP?(t.person||"")===k:(t.list||"tasks")===k).sort(srt),o=g.filter(t=>!t.done).length;
+    const g=ts.filter(t=>flat||(byP?(t.person||"")===k:(t.list||"tasks")===k)).sort(srt),o=g.filter(t=>!t.done).length;
     const rows=g.map(t=>{const late=!t.done&&t.due&&t.due<td;
       const stp=gp.steps&&(t.steps||[]).length?(t.steps).map(x=>`<div class="gp-st">${x.done?"✓":"○"} ${esc(x.t)}</div>`).join(""):"";
       const nt=gp.notes&&t.note?`<div class="nt2">${esc(t.note.slice(0,220))}</div>`:"";
-      return `<tr class="${t.done?"dn":""}"><td class="bx">${t.done?"☑":"☐"}</td><td class="tt">${t.star?"★ ":""}${esc(t.title)}${stp}${nt}</td><td class="pe">${esc(byP?listName(t.list||"tasks"):(t.person||""))}</td><td class="du ${late?"late":""}">${t.due?fD(t.due):""}${t.repeat?" ↻":""}</td></tr>`}).join("");
-    return `<div class="gp-g"><div class="gh2"><b>${byP?(k?esc(k):"Kişi atanmamış"):esc(listName(k))}</b><span>${o} açık${g.length-o?" · "+(g.length-o)+" tamamlandı":""}</span></div><table><thead><tr><th></th><th>Görev</th><th>${byP?"Liste":"Kişi"}</th><th>Bitiş</th></tr></thead><tbody>${rows}</tbody></table></div>`}).join("");
+      return `<tr class="${t.done?"dn":""}"><td class="bx">${t.done?"☑":"☐"}</td><td class="tt">${t.star?"★ ":""}${esc(t.title)}${stp}${nt}</td>${flat?`<td class="pe">${esc(listName(t.list||"tasks"))}</td>`:""}<td class="pe">${esc(byP?listName(t.list||"tasks"):(t.person||""))}</td><td class="du ${late?"late":""}">${t.due?fD(t.due):""}${t.repeat?" ↻":""}</td></tr>`}).join("");
+    return `<div class="gp-g"><div class="gh2"><b>${flat?(gp.smart?esc(listName(gp.smart)):"Tüm görevler"):byP?(k?esc(k):"Kişi atanmamış"):esc(listName(k))}</b><span>${o} açık${g.length-o?" · "+(g.length-o)+" tamamlandı":""}</span></div><table><thead><tr><th></th><th>Görev</th>${flat?"<th>Liste</th>":""}<th>${byP?"Liste":"Kişi"}</th><th>Bitiş</th></tr></thead><tbody>${rows}</tbody></table></div>`}).join("");
   const parts=[new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"}),ts.length+" görev"];
+  if(gp.smart)parts.push("Kapsam: "+listName(gp.smart));
   if(gp.person)parts.push(gp.person==="__none"?"Kişi atanmamış":"Kişi: "+gp.person);
   return `<h1>${esc(gp.title||"Görev Listesi")}</h1><div class="gp-meta">${parts.map(esc).join(" · ")}</div><div class="gp-cols${gp.brk?" gp-brk":""}" style="column-count:${gp.cols}">${groups||'<div class="gp-empty">Seçilen filtrelerle eşleşen görev yok.</div>'}</div>`;
 }
@@ -1926,8 +1927,8 @@ function gpRender(){
   const pg=$("#gpPage");if(!pg||$("#gpdf").hidden)return;
   const ppl=people();if(gp.person&&gp.person!=="__none"&&!ppl.includes(gp.person))gp.person="";
   $("#gpPer").innerHTML=`<option value="">Tüm kişiler</option><option value="__none">Kişi atanmamış</option>`+ppl.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");$("#gpPer").value=gp.person;
-  $("#gpLists").innerHTML=`<span class="tag">Listeler:</span>`+["tasks",...db.lists.map(l=>l.id)].map(id=>`<button class="chip ${gp.off.includes(id)?"":"on"}" data-gl="${id}">${esc(listName(id))}</button>`).join("");
-  $("#gpTitle").value=gp.title;$("#gpGroup").value=gp.group;$("#gpDone").checked=gp.done;$("#gpSteps").checked=gp.steps;$("#gpNotes").checked=gp.notes;$("#gpFit").checked=gp.fit;$("#gpBrk").checked=gp.brk;$("#gpOrient").value=gp.orient;$("#gpCols").value=gp.cols;$("#gpFs").value=gp.fs;$("#gpPaper").value=gp.paper||"A4";
+  $("#gpLists").innerHTML=`<span class="tag">Listeler:</span><button class="chip ${gp.off.length?"":"on"}" data-glall title="Tüm listeleri seç / kaldır">∞ Tümü</button>`+["tasks",...db.lists.map(l=>l.id)].map(id=>`<button class="chip ${gp.off.includes(id)?"":"on"}" data-gl="${id}">${esc(listName(id))}</button>`).join("");
+  $("#gpTitle").value=gp.title;$("#gpGroup").value=gp.group;$("#gpScope").value=gp.smart||"";$("#gpDone").checked=gp.done;$("#gpSteps").checked=gp.steps;$("#gpNotes").checked=gp.notes;$("#gpFit").checked=gp.fit;$("#gpBrk").checked=gp.brk;$("#gpOrient").value=gp.orient;$("#gpCols").value=gp.cols;$("#gpFs").value=gp.fs;$("#gpPaper").value=gp.paper||"A4";
   const P=gpPaper(),pw=P.cw,avail=P.ch*96/25.4-6;
   pg.style.width=pw+"mm";pg.innerHTML=gpBuild();
   let fs=+gp.fs;pg.style.fontSize=fs+"px";let fits=true,cc=+gp.cols;const fitOn=gp.fit&&!gp.brk;
@@ -1957,10 +1958,11 @@ function gpPrintNow(){
 $("#gTabs").onclick=e=>{const b=e.target.closest("[data-gt]");if(!b)return;$$("#gTabs .chip").forEach(c=>c.classList.toggle("on",c===b));$("#todo").hidden=b.dataset.gt!=="list";$("#gpdf").hidden=b.dataset.gt!=="pdf";if(b.dataset.gt==="pdf")gpRender();else renderTodo(true)};
 $("#gpdf").addEventListener("input",e=>{if(e.target.id==="gpTitle"){gp.title=e.target.value;gpSave();gpRender()}});
 $("#gpdf").addEventListener("change",e=>{const i=e.target.id;
-  if(i==="gpGroup")gpSet("group",e.target.value);else if(i==="gpPer")gpSet("person",e.target.value);
+  if(i==="gpGroup")gpSet("group",e.target.value);else if(i==="gpScope")gpSet("smart",e.target.value);else if(i==="gpPer")gpSet("person",e.target.value);
   else if(i==="gpDone")gpSet("done",e.target.checked);else if(i==="gpSteps")gpSet("steps",e.target.checked);else if(i==="gpNotes")gpSet("notes",e.target.checked);else if(i==="gpFit")gpSet("fit",e.target.checked);else if(i==="gpBrk")gpSet("brk",e.target.checked);
   else if(i==="gpOrient")gpSet("orient",e.target.value);else if(i==="gpPaper")gpSet("paper",e.target.value);else if(i==="gpCols")gpSet("cols",+e.target.value);else if(i==="gpFs")gpSet("fs",+e.target.value)});
 $("#gpdf").addEventListener("click",e=>{
+  if(e.target.closest("[data-glall]")){gp.off=gp.off.length?[]:cxLists().map(x=>x[0]);gpSave();gpRender();return}
   const b=e.target.closest("[data-gl]");if(b){const id=b.dataset.gl;gp.off=gp.off.includes(id)?gp.off.filter(x=>x!==id):[...gp.off,id];gpSave();gpRender();return}
   if(e.target.id==="gpPrint")gpPrintNow()});
 
@@ -2389,7 +2391,7 @@ $("#ayar").addEventListener("click",e=>{
   else if(b=e.target.closest("[data-un]"))uiSet("navm",b.dataset.un);
   else if(b=e.target.closest("[data-ut]")){const t=b.dataset.ut;uiSet("hide",ui.hide.includes(t)?ui.hide.filter(x=>x!==t):[...ui.hide,t]);if(ui.hide.includes(ui.start))uiSet("start","panel")}
   else if(e.target.id==="uiReset"){ui=Object.assign({},UIDEF);uiSave();applyUI();uiForm();toast("Arayüz varsayılana döndü.")}
-  else if(e.target.id==="uiPdfReset"){localStorage.removeItem("gpdf");Object.assign(gp,{title:"Görev Listesi",off:[],person:"",done:false,steps:true,notes:false,fit:true,brk:false,cols:1,orient:"p",fs:11,group:"list",paper:"A4"});gpRender();toast("PDF ayarları sıfırlandı.")}
+  else if(e.target.id==="uiPdfReset"){localStorage.removeItem("gpdf");Object.assign(gp,{title:"Görev Listesi",off:[],person:"",done:false,steps:true,notes:false,fit:true,brk:false,cols:1,orient:"p",fs:11,group:"list",paper:"A4",smart:""});gpRender();toast("PDF ayarları sıfırlandı.")}
 });
 $("#ayar").addEventListener("change",e=>{const i=e.target.id;
   if(i==="uiFs")uiSet("fs",+e.target.value);else if(i==="uiDen")uiSet("den",e.target.value);else if(i==="uiRad")uiSet("rad",+e.target.value);
@@ -2457,9 +2459,19 @@ const cxLists=()=>[["tasks","Görevler"],...db.lists.map(l=>[l.id,l.name])];
 function cxOpenPdf(only){
   go("gorev");
   if(only)gp.off=cxLists().map(x=>x[0]).filter(x=>x!==only);else gp.off=[];
-  gp.group="list";gpSave();
+  gp.group="list";gp.smart="";gp.person="";gp.title=only?listName(only):"Tüm görevler";gpSave();
   const b=$('#gTabs [data-gt="pdf"]');if(b)b.click();
 }
+/* Görevler'deki açık görünümün (Tümü, Günüm, kişi listesi, liste…) PDF'ini hazırlar */
+function tdOpenPdf(){
+  const ids=cxLists().map(x=>x[0]);gp.smart="";gp.person=tdPerson||"";gp.off=[];gp.group="list";
+  if(tdList==="all"){gp.group=tdGroup;gp.title="Tüm görevler"}
+  else if(["myday","important","planned"].includes(tdList)){gp.smart=tdList;gp.group="none";gp.title=listName(tdList)}
+  else if(isPersonList(tdList)){gp.person=personFromList(tdList);gp.title=listName(tdList)}
+  else{gp.off=ids.filter(x=>x!==tdList);gp.title=listName(tdList)}
+  gpSave();const b=$('#gTabs [data-gt="pdf"]');if(b)b.click();
+}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tdPdf"))tdOpenPdf()});
 function cxTaskMenu(id,inModal){
   const t=cxTask(id);if(!t)return null;
   const td=todayS(),my=t.myday===td,cl=t.list||"tasks";
@@ -2509,11 +2521,11 @@ function cxDayMenu(k,h){
   ];
 }
 function cxListMenu(id){
-  const own=db.lists.find(x=>x.id===id),std=TL.some(x=>x[0]===id),pdfOk=id==="all"||id==="tasks"||!!own,items=[];
+  const own=db.lists.find(x=>x.id===id),std=TL.some(x=>x[0]===id),pdfOk=true,items=[];
   items.push({t:"Aç",i:"▸",fn:()=>{tdList=id;tdSel=null;go("gorev");renderTodo(true)}});
   if(own||id==="tasks")items.push({t:"Bu listeye görev ekle",i:"＋",fn:()=>{tdList=id;tdSel=null;go("gorev");renderTodo(true);const i=$("#tdNew");if(i)i.focus()}});
   if(own)items.push({t:"Yeniden adlandır",i:"✎",fn:()=>{const v=(prompt("Liste adı:",own.name)||"").trim();if(v){own.name=v;save()}}});
-  if(pdfOk)items.push({t:id==="all"?"Tüm listeleri PDF olarak al":"Bu listeyi PDF olarak al",i:"⎙",fn:()=>cxOpenPdf(id==="all"?null:id)});
+  if(pdfOk)items.push({t:id==="all"?"Tümü'nün PDF'ini al":"Bu listenin PDF'ini al",i:"⎙",fn:()=>{const k=tdList;tdList=id;tdOpenPdf();tdList=k}});
   if(own){items.push("-",{t:"Listeyi sil",i:"🗑",danger:true,fn:()=>delList(id)})}
   return items;
 }
