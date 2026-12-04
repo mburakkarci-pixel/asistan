@@ -859,6 +859,117 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
 .lk-inb small{display:block;margin-top:6px;opacity:.6;font-size:12px}
 #lkInbN{font-weight:500;letter-spacing:0;text-transform:none;opacity:.9}
 @media(min-width:721px) and (max-height:960px){.lk-inb small{display:none}.lk-inr input{padding:8px 12px}.lk-inb h3{margin-bottom:6px}}
+/* ===== Kanban ===== */
+.pas-tag{font-size:11.5px;font-weight:600;color:var(--mute);border:1px dashed var(--line);border-radius:99px;padding:0 7px}
+.tr.pas{opacity:.62}.tr.pas .tt{font-style:italic}
+.kb-head .sub{margin-bottom:12px}
+.kb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.kb-bar input[type=search]{flex:1 1 220px;min-width:160px;font:inherit}.kb-bar select{font:inherit;max-width:220px}
+.kb-chk{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;white-space:nowrap}
+.kb-board{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;align-items:start;overflow-x:auto;padding-bottom:8px}
+.kb-col{background:color-mix(in srgb,var(--panel) 70%,var(--bg));border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0;display:flex;flex-direction:column;gap:8px;transition:border-color .12s,background .12s}
+.kb-col{--kc:#7a8794}
+.kb-chs{flex:1 1 0;min-width:0}.kb-ch .kb-plus{margin-left:0;flex:none}.kb-ch b{cursor:text;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kb-ch .kb-n,.kb-ch .kb-cm{flex:none}
+.kb-cm{all:unset;cursor:pointer;color:var(--mute);font-weight:700;padding:0 6px;border-radius:6px;line-height:22px}.kb-cm:hover{background:var(--bg);color:var(--ink)}
+.kb-newcol{font:inherit;cursor:pointer;border:2px dashed var(--line);border-radius:14px;background:transparent;color:var(--mute);min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.kb-newcol b{font-size:24px;line-height:1}.kb-newcol:hover{border-color:var(--acc);color:var(--acc)}
+.kb-col{border-top:4px solid var(--kc)}
+.kb-col.over{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 10%,var(--panel))}
+.kb-ch{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;padding:2px 4px}.kb-hint{color:var(--mute);font-size:12px;padding:0 4px;margin-top:-6px}.kb-ch b{font-size:15px;color:var(--kc)}.kb-ch small{flex-basis:100%;color:var(--mute);font-size:12px}
+.kb-n{background:var(--kc);color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:0 8px;line-height:20px}
+.kb-add{font:inherit;font-size:13.5px;width:100%;box-sizing:border-box;border:1px dashed var(--line);background:transparent;border-radius:10px;padding:7px 10px;color:var(--ink)}
+.kb-add:focus{border-style:solid;border-color:var(--kc);background:var(--panel);outline:0}
+.kb-list{display:flex;flex-direction:column;gap:8px;min-height:60px}
+.kb-empty{color:var(--mute);font-size:13px;text-align:center;padding:14px 6px;border:1px dashed var(--line);border-radius:10px}
+.kb-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--pc,var(--line));border-radius:10px;padding:9px 10px;cursor:pointer;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px rgba(0,0,0,.05);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.kb-card:hover{border-color:color-mix(in srgb,var(--kc) 50%,var(--line));border-left-color:var(--pc,var(--kc))}
+.kb-card:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.kb-card.late{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 40%,transparent)}
+.kb-card.drag{opacity:.45;transform:rotate(1.5deg)}
+.kb-card.pas{opacity:.6}.kb-card.dn .kb-tt{text-decoration:line-through;color:var(--mute)}
+.kb-ct{display:flex;gap:6px;align-items:flex-start}.kb-tt{flex:1;min-width:0;font-weight:600;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.kb-star{color:#e5a100}
+.kb-mn{all:unset;cursor:pointer;color:var(--mute);font-weight:700;padding:0 6px;border-radius:6px;line-height:20px}.kb-mn:hover{background:var(--bg);color:var(--ink)}
+.kb-m{display:flex;flex-wrap:wrap;gap:5px}
+.kb-pj{font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;background:color-mix(in srgb,var(--pc) 16%,transparent);color:color-mix(in srgb,var(--pc) 75%,var(--ink));max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kb-ps{font-size:12px;display:inline-flex;align-items:center;gap:3px;background:var(--bg);border-radius:6px;padding:1px 7px}.kb-ps .pa{transform:scale(.85)}
+.kb-d{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:12px;color:var(--mute);align-items:center}.kb-d .od{color:var(--bad);font-weight:600}.kb-d .tdy{color:var(--acc);font-weight:600}
+.kb-ls{font-weight:500}
+.kb-pr{height:5px;background:var(--bg);border-radius:9px;overflow:hidden}.kb-pr i{display:block;height:100%;background:var(--kc)}.kb-prn{font-size:11px;color:var(--mute);margin-top:-3px}
+@media(max-width:720px){.kb-board{grid-auto-flow:column;grid-auto-columns:82vw;grid-template-columns:none!important;scroll-snap-type:x mandatory}.kb-col,.kb-newcol{scroll-snap-align:start}.kb-head{flex-wrap:wrap}}
+.kb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.kb-head .row{margin-top:4px}
+.kb-plus{all:unset;cursor:pointer;margin-left:auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:var(--kc);font-weight:700;border:1px solid color-mix(in srgb,var(--kc) 40%,var(--line))}
+.kb-plus:hover{background:var(--kc);color:#fff}.kb-plus:focus-visible{outline:2px solid var(--acc)}
+.dmore{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}.dmore .btn{padding:5px 12px;font-size:13px}
+.kb-age{white-space:nowrap}.kb-age.a1{color:var(--mute)}.kb-age.a2{color:#c77700;font-weight:600}.kb-age.a3{color:var(--bad);font-weight:700}
+.kb-card.age-a2{background:color-mix(in srgb,#d98a00 6%,var(--panel))}
+.kb-card.age-a3{opacity:.72;background:color-mix(in srgb,var(--bad) 6%,var(--panel));border-style:dashed}.kb-card.age-a3:hover{opacity:1}
+.kb-cl{all:unset;cursor:pointer;color:var(--mute);padding:0 5px;border-radius:6px;line-height:22px;flex:none;font-size:13px}.kb-cl:hover{background:var(--bg);color:var(--ink)}
+.kb-colx{padding:6px 4px;align-self:stretch;min-height:240px}
+.kb-xb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;height:100%;padding:4px 0;box-sizing:border-box}
+.kb-xb:focus-visible{outline:2px solid var(--acc)}
+.kb-xt{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;color:var(--kc);white-space:nowrap;font-size:14px}
+.kb-more{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:2px}
+.kb-more button{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:4px 9px}
+.kb-more button:hover{border-color:var(--kc);color:var(--kc)}.kb-more small{color:var(--mute);margin-left:auto;font-size:12px}
+/* ===== Raporlar ===== */
+#rapor{--rp1:#257de0;--rp2:#f47230}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #rapor{--rp1:#338ced;--rp2:#e76624}}
+:root[data-theme=dark] #rapor{--rp1:#338ced;--rp2:#e76624}
+.rp-head .sub{margin-bottom:10px}#rpTabs{margin-bottom:12px}
+.rp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.rp-bar select{font:inherit;max-width:230px}.rp-bar .sp{flex:1}
+.rp-dl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.rp-dl input{font:inherit}
+.rp-rng{font-variant-numeric:tabular-nums}
+.rp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.rp-tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.rp-tile b{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.rp-tile span{font-size:13.5px;font-weight:600}.rp-tile small{font-size:12px;color:var(--mute)}
+.rp-tile.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}.rp-tile.bad b{color:var(--bad)}
+.rp-tile.warn{border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}.rp-tile.warn b{color:#c77700}
+.rp-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rp-box{margin-bottom:16px;min-width:0}.rp-bh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.rp-bh h3{margin:0;font-size:16px}.rp-bh small{color:var(--mute);font-size:12.5px}
+.rp-lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mute);margin-bottom:8px}.rp-lg span{display:inline-flex;align-items:center;gap:6px}.rp-lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.rp-cc{display:flex;flex-direction:column;gap:6px}
+.rp-plot{position:relative;height:170px;margin:16px 0 0 28px;border-bottom:1px solid var(--line)}
+.rp-gl{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}.rp-gl span{position:absolute;left:-28px;top:-8px;width:22px;text-align:right;font-size:11px;color:var(--mute)}
+.rp-gl:first-child{border-top:0}
+.rp-grps{position:absolute;inset:0;display:flex;align-items:flex-end;gap:4px;padding:0 2px}
+.rp-grp{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%;cursor:default;border-radius:4px}.rp-grp:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.rp-grp i{display:block;flex:0 1 22px;min-width:3px;border-radius:4px 4px 0 0;position:relative;min-height:0}
+.rp-grp i em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink);padding-bottom:2px}
+.rp-xl{display:flex;gap:4px;margin-left:28px;padding:0 2px}.rp-xl span{flex:1;text-align:center;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden}
+.rp-hb{display:flex;flex-direction:column;gap:7px}
+.rp-hr{display:grid;grid-template-columns:minmax(90px,34%) 1fr;gap:10px;align-items:center;font-size:13.5px;border-radius:6px;padding:1px 2px}.rp-hr:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.rp-hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.rp-ht{display:flex;align-items:center;gap:8px;min-width:0}.rp-hs{flex:1;display:flex;gap:2px;height:14px;min-width:0}.rp-hs i{display:block;height:100%;min-width:3px}.rp-hs i:last-child{border-radius:0 4px 4px 0}
+.rp-ht b{font-variant-numeric:tabular-nums;font-size:13px;min-width:24px;text-align:right}.rp-ht b small{color:var(--mute);font-weight:500}
+.rp-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.rp-empty{color:var(--mute);font-size:14px;padding:10px 0}
+.rp-tw{overflow-x:auto}.rp-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.rp-t th{text-align:left;font-weight:600;color:var(--mute);font-size:12px;border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+.rp-t td{border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);padding:7px 8px;vertical-align:middle}
+.rp-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rp-t tr[data-rpt],.rp-t tr[data-rpq],.rp-t tr[data-rpp]{cursor:pointer}.rp-t tbody tr:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.rp-bad{color:var(--bad)}.rp-ok{color:#2e9d5b;font-weight:600}
+.rp-more{display:flex;gap:10px;align-items:center;margin-top:8px}.rp-more .btn{padding:5px 12px;font-size:13px}
+.rp-pl{display:flex;flex-direction:column;gap:8px}.rp-pr{display:grid;grid-template-columns:minmax(100px,38%) 1fr auto;gap:10px;align-items:center;font-size:13.5px;cursor:pointer;border-radius:6px;padding:2px}.rp-pr:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.rp-pn{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-bul{position:relative;display:block;height:14px;background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:4px;min-width:90px}
+.rp-bul i{position:absolute;left:0;top:0;bottom:0;background:var(--rp1);border-radius:4px}
+.rp-bul b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.rp-bul em{position:absolute;right:4px;top:-1px;font-style:normal;font-size:11px;font-weight:600;color:var(--ink);text-shadow:0 0 3px var(--panel)}
+.rp-st{font-size:12.5px;font-weight:600;white-space:nowrap}.rp-st.ok{color:#2e9d5b}.rp-st.warn{color:#c77700}.rp-st.bad{color:var(--bad)}.rp-st.done{color:var(--mute)}
+.rp-chips{display:flex;flex-wrap:wrap;gap:6px}
+#rpTip{position:fixed;z-index:90;display:none;pointer-events:none;background:var(--ink);color:var(--panel);font-size:12.5px;padding:6px 9px;border-radius:7px;max-width:320px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media(max-width:900px){.rp-g2{grid-template-columns:1fr}}
+#rpPrintRoot{display:none}
+@media print{
+ body.rp-printing{display:block!important;background:#fff!important;color:#111!important;margin:0!important;min-height:0!important;--panel:#fff;--bg:#fff;--ink:#111;--mute:#555;--line:#ccc;--rp1:#257de0;--rp2:#f47230}
+ body.rp-printing>*:not(#rpPrintRoot){display:none!important}
+ body.rp-printing #rpPrintRoot{display:block!important;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #rpPrintRoot .rp-ph{border-bottom:2px solid #111;margin-bottom:10px;padding-bottom:6px}#rpPrintRoot .rp-ph h1{font-size:18pt;margin:0}
+ #rpPrintRoot .rp-box,#rpPrintRoot .rp-tile{break-inside:avoid;border:1px solid #ccc;box-shadow:none}
+ #rpPrintRoot .rp-g2{grid-template-columns:1fr 1fr}
+ #rpPrintRoot .rp-tiles{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 <style id="uiStyle"></style>
 <style id="pgStyle"></style>
@@ -888,6 +999,7 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
   <button data-t="panel" class="on" title="Panel"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="nl2">Panel</span></button>
   <div class="ng" data-ng="is" role="button" tabindex="0" aria-expanded="true">İş</div>
   <button data-t="gorev" title="Görevler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8 5.7-5.8"/></svg><span class="nl2">Görevler</span></button>
+  <button data-t="kanban" title="Kanban"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M9 3.5v17M15 3.5v17"/><rect x="4.8" y="6" width="2.6" height="5" rx=".6"/><rect x="10.7" y="6" width="2.6" height="8" rx=".6"/><rect x="16.6" y="6" width="2.6" height="3.5" rx=".6"/></svg><span class="nl2">Kanban</span></button>
   <button data-t="proje" title="Projeler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 7v8M12 7v5M16 7v10"/></svg><span class="nl2">Projeler</span></button>
   <button data-t="talep" title="Talepler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg><span class="nl2">Talepler</span></button>
   <button data-t="hedef" title="Hedefler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l7-7M16 5h3v3"/></svg><span class="nl2">Hedefler</span></button>
@@ -895,6 +1007,7 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
   <div class="ng" data-ng="plan" role="button" tabindex="0" aria-expanded="true">Plan</div>
   <button data-t="takvim" title="Takvim"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span class="nl2">Takvim</span></button>
   <button data-t="bildirim" title="Bildirimler"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span class="nl2">Bildirimler</span></button>
+  <button data-t="rapor" title="Raporlar"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3" height="5" rx=".6"/><rect x="12" y="8" width="3" height="9" rx=".6"/><rect x="17" y="5" width="3" height="12" rx=".6"/></svg><span class="nl2">Raporlar</span></button>
   <div class="ng" data-ng="arac" role="button" tabindex="0" aria-expanded="true">Araçlar</div>
   <button data-t="muh" title="Mühendislik"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="nl2">Mühendislik</span></button>
   <button data-t="ai" title="Yapay zeka"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="nl2">Yapay zeka</span></button>
@@ -943,6 +1056,17 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
     <div class="bg-col"><div class="box" id="bgLate"></div><div class="box" id="bgToday"></div></div>
     <div class="bg-col"><div class="box" id="bgCal"></div><div class="box" id="bgPeople"></div><div class="box" id="bgNext"></div></div>
   </div>
+</section>
+<section id="kanban">
+  <div class="kb-head"><div><h2>Kanban</h2><p class="sub">Görevlerin durum panosu. Kartı sürükleyip başka sütuna bırak (telefonda basılı tutup sürükle) ya da ⋯ menüsünden taşı. Yeni görevler otomatik olarak "Başlamadı"ya düşer; Görevler sayfasının düzeni değişmez.</p></div><div class="row" style="gap:8px;flex:none"><button class="btn g" type="button" id="kbAddColH" title="Yeni sütun ekle (ör. Devam ediyor 2)">＋ Sütun ekle</button><button class="btn" type="button" id="kbNew" title="Ayrıntılı yeni görev (tarih, kişi, proje, adımlar…)">＋ Görev ekle</button></div></div>
+  <div class="kb-bar" id="kbBar"></div>
+  <div class="kb-board" id="kbBoard"></div>
+</section>
+<section id="rapor">
+  <div class="rp-head"><div><h2>Raporlar</h2><p class="sub">Görevler, talepler ve projeler üzerinden dönem raporları. Grafiklerin üzerine gelince ayrıntı görünür; satıra tıklayınca kayıt açılır.</p></div></div>
+  <div class="aitabs" id="rpTabs"><button class="chip" data-rpt-tab="ozet">Özet</button><button class="chip" data-rpt-tab="gorev">Görevler</button><button class="chip" data-rpt-tab="talep">Talepler</button><button class="chip" data-rpt-tab="proje">Projeler</button></div>
+  <div class="rp-bar" id="rpBar"></div>
+  <div id="rpBody"></div>
 </section>
 <section id="gorev">
   <div class="aitabs" id="gTabs"><button class="chip on" data-gt="list">Görevler</button><button class="chip" data-gt="pdf">PDF çıktı</button></div>
@@ -1281,11 +1405,11 @@ const TL=[["myday","Günüm","☀"],["important","Önemli","☆"],["planned","Pl
 const SMART=["myday","important","planned","all"];
 const REPS={"":"Tekrarlama","daily":"Her gün","weekdays":"Hafta içi her gün","weekly":"Her hafta","monthly":"Her ay","custom":"Özel…"};
 let tdRd=new Set();
-let tdList="myday",tdSel=null,tdDone=true,tdSug=false;
+let tdList="myday",tdSel=null,tdDone=true,tdSug=false,tdDLim=10;
 let tdMulti=false,tdSelected=new Set();
 let tdV={};try{tdV=JSON.parse(localStorage.getItem("tdView")||"{}")}catch(e){}
-let tdPerson=tdV.p||"",tdSort=tdV.s||"",tdGroup=tdV.g||"list";
-const saveV=()=>localStorage.setItem("tdView",JSON.stringify({p:tdPerson,s:tdSort,g:tdGroup}));
+let tdPerson=tdV.p||"",tdSort=tdV.s||"",tdGroup=tdV.g||"list",tdAct=["act","pas","all"].includes(tdV.a)?tdV.a:"act";
+const saveV=()=>localStorage.setItem("tdView",JSON.stringify({p:tdPerson,s:tdSort,g:tdGroup,a:tdAct}));
 const people=()=>[...new Set(db.tasks.map(t=>(t.person||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
 const pplList=()=>`<datalist id="ppl">${people().map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>`;
 const SORTS=[["","Varsayılan"],["star","Önem derecesi"],["due","Bitiş tarihi"],["alpha","Alfabetik"],["person","Kişi"],["created","Oluşturma tarihi"]];
@@ -1303,7 +1427,8 @@ const inList=(t,l)=>l==="myday"?t.myday===todayS():l==="important"?!!t.star:l===
 /* Görevler sayfasındaki bir görünümün görevleri: ekranda ve PDF'te aynı süzme, sıralama ve gruplama kullanılır */
 function viewData(list,person,sort){
   const pf=t=>!person||(person==="__none"?!t.person:t.person===person);
-  const all=db.tasks.filter(t=>inList(t,list)&&pf(t));
+  const af=t=>tdAct==="all"||(tdAct==="pas"?!!t.pas:!t.pas);
+  const all=db.tasks.filter(t=>inList(t,list)&&pf(t)&&af(t));
   const open=all.filter(t=>!t.done),done=all.filter(t=>t.done).sort((x,y)=>(y.doneAt||0)-(x.doneAt||0));
   open.sort(sort?sortFn(sort):list==="planned"?(x,y)=>x.due.localeCompare(y.due)||(y.star?1:0)-(x.star?1:0):(x,y)=>(y.created||0)-(x.created||0));
   if(sort)done.sort(sortFn(sort));
@@ -1316,7 +1441,7 @@ function viewGroups(arr,list,group){
   return keys.map(k=>({key:k,byP,label:byP?(k?k:"Kişi atanmamış"):listName(k),items:arr.filter(t=>kf(t)===k)}));
 }
 const listName=id=>{const f=TL.find(x=>x[0]===id);if(f)return f[1];if(isPersonList(id))return (personFromList(id)||"")+" - TO DO";return (db.lists.find(x=>x.id===id)||{name:"Görevler"}).name};
-const cnt=l=>db.tasks.filter(t=>!t.done&&inList(t,l)).length;
+const cnt=l=>db.tasks.filter(t=>!t.done&&!t.pas&&inList(t,l)).length;
 let mdSel=null,mdEv=null;
 const selT=()=>db.tasks.find(x=>x.id===(mdSel||tdSel)),selE=()=>db.events.find(x=>x.id===mdEv);
 const both=(ev,fn)=>{$("#todo").addEventListener(ev,fn);$("#tmodal").addEventListener(ev,fn)};
@@ -1387,8 +1512,34 @@ function toggleTask(id){
 function toggleTaskNow(id){
   const t=db.tasks.find(x=>x.id===id);if(!t)return;
   if(!t.done&&t.repeat){t.dlog=(t.dlog||[]).concat(Date.now()).slice(-40);advance(t);toast("Sonraki: "+dlabel(t.due))}else{t.done=!t.done;t.doneAt=t.done?Date.now():0}
+  t.ksAt=Date.now();
   save();
 }
+/* ===== Kanban durumu ve aktif/pasif =====
+   Kanban durumu görevin kendi alanında (ks) tutulur; tamamlandı = görevin "done" bilgisi. Yeni görevler ks olmadan "Başlamadı" sayılır. */
+/* sütunlar düzenlenebilir: Başlamadı (ilk) ve Tamamlandı (son) sabit; aradakiler eklenir, adlandırılır, renklenir, taşınır, silinir.
+   Ayar db.settings.kbCols içinde tutulur ve Gist ile cihazlar arasında eşitlenir. */
+const KB_DEF=[{id:"bas",n:"Başlamadı",c:"#7a8794"},{id:"dev",n:"Devam ediyor",c:"#2a6bd6"},{id:"ert",n:"Ertelendi",c:"#d98a00"},{id:"tam",n:"Tamamlandı",c:"#2e9d5b"}];
+function kbColsRaw(){
+  const a=db&&db.settings&&Array.isArray(db.settings.kbCols)?db.settings.kbCols.filter(x=>x&&x.id&&x.id!=="bas"&&x.id!=="tam"):null;
+  const mid=a||KB_DEF.slice(1,3),fx=k=>{const d=KB_DEF.find(x=>x.id===k),o=(db&&db.settings&&db.settings.kbFix||{})[k]||{};return{...d,...o,id:k}};
+  return[fx("bas"),...mid.map(x=>({id:String(x.id),n:String(x.n||"Sütun"),c:x.c||"#6b7a8a"})),fx("tam")];
+}
+function kbCols(){return kbColsRaw().map(x=>[x.id,x.n,x.c])}
+function kbSt(t){if(t.done)return"tam";const k=t.ks;return k&&k!=="bas"&&k!=="tam"&&kbColsRaw().some(c=>c.id===k)?k:"bas"}
+function kbMove(id,st,quiet){
+  const t=db.tasks.find(x=>x.id===id);if(!t||!kbCols().some(c=>c[0]===st))return;const cur=kbSt(t);if(cur===st)return;
+  if(st==="tam"){
+    if(t.repeat){t.ks="bas";toggleTaskNow(id);return}
+    t.done=true;t.doneAt=Date.now();
+  }else{if(t.done){t.done=false;t.doneAt=0}t.ks=st}
+  t.ksAt=Date.now();save();
+  if(quiet)return;
+  const n=(kbCols().find(c=>c[0]===st)||[])[1];
+  if(st==="ert"||/ertel/i.test(n||""))toastAct(`"${t.title}" ertelendi.`,"Bitişi 1 hafta ileri al",()=>{t.due=addD(7);if(t.repeat==="monthly")t.mday=+t.due.slice(8,10);save();toast("Yeni bitiş: "+dlabel(t.due))});
+  else toast(`"${t.title}" → ${n}`);
+}
+function tasPas(t,on){t.pas=!!on;save();toastAct(on?`"${t.title}" pasife alındı: bildirim göndermez, Bugün ve takvimde görünmez.`:`"${t.title}" yeniden aktif.`,"Geri al",()=>{t.pas=!on;save()})}
 const miniRow=t=>`<div class="item ${t.done?"done":""}"><button class="circ ${t.done?"on":""}" data-tc="${t.id}" aria-label="Tamamla"></button><span class="t">${esc(t.title)}</span>${t.due?`<span class="tag ${!t.done&&t.due<todayS()?"late":t.due===todayS()?"soon":""}">${dlabel(t.due)}</span>`:""}</div>`;
 const paBadge=n=>n?`<span class="pa" role="img" title="Atanan: ${esc(n)}" aria-label="Atanan: ${esc(n)}"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>`:"";
 var tdOrd=[];try{tdOrd=JSON.parse(localStorage.getItem("tdOrder")||"[]")}catch(e){}
@@ -1405,7 +1556,8 @@ function tdRow(t){
   if(t.start&&t.start>todayS())m.push(`<span>▶ ${dlabel(t.start)}</span>`);
   if(t.due)m.push(`<span class="${!t.done&&t.due<todayS()?"od":t.due===todayS()?"tdy":""}">▦ ${dlabel(t.due)}</span>`);
   if(t.rem)m.push("🔔");if(t.repeat)m.push(t.repeat==="custom"?"↻ "+esc(repSummary(t)):"↻");if(t.note)m.push("▤");
-  return `<div class="tr ${t.id===tdSel?"sel":""} ${t.done?"dn":""} ${tdMulti?"multi-mode":""} ${tdSelected.has(t.id)?"multi-selected":""}" data-open="${t.id}">${tdMulti?`<button type="button" class="task-pick ${tdSelected.has(t.id)?"on":""}" data-task-pick="${t.id}" aria-label="${tdSelected.has(t.id)?"Seçimi kaldır":"Görevi seç"}">${tdSelected.has(t.id)?"✓":""}</button>`:""}<button class="circ ${t.done?"on":""}" data-tc="${t.id}" aria-label="Tamamla"></button><div class="tb"><div class="tt">${pjBadge(t)}${esc(t.title)}</div>${m.length?`<div class="tm">${m.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</div>${paBadge(t.person)}<button class="st ${t.star?"on":""}" data-star="${t.id}" aria-label="Önemli">${t.star?"★":"☆"}</button></div>`;
+  if(t.pas)m.unshift('<span class="pas-tag">⏸ Pasif</span>');
+  return `<div class="tr ${t.id===tdSel?"sel":""} ${t.done?"dn":""} ${t.pas?"pas":""} ${tdMulti?"multi-mode":""} ${tdSelected.has(t.id)?"multi-selected":""}" data-open="${t.id}">${tdMulti?`<button type="button" class="task-pick ${tdSelected.has(t.id)?"on":""}" data-task-pick="${t.id}" aria-label="${tdSelected.has(t.id)?"Seçimi kaldır":"Görevi seç"}">${tdSelected.has(t.id)?"✓":""}</button>`:""}<button class="circ ${t.done?"on":""}" data-tc="${t.id}" aria-label="Tamamla"></button><div class="tb"><div class="tt">${pjBadge(t)}${esc(t.title)}</div>${m.length?`<div class="tm">${m.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</div>${paBadge(t.person)}<button class="st ${t.star?"on":""}" data-star="${t.id}" aria-label="Önemli">${t.star?"★":"☆"}</button></div>`;
 }
 function tdDetail(t,m){
   const steps=(t.steps||[]).map((x,i)=>`<div class="dr"><button class="circ ${x.done?"on":""}" data-sd="${i}" aria-label="Adım tamamlandı"></button><input type="text" class="sti ${x.done?"dn":""}" value="${esc(x.t)}" data-st="${i}"><button class="x" data-sx="${i}" aria-label="Adımı sil">×</button></div>`).join("");
@@ -1413,7 +1565,7 @@ function tdDetail(t,m){
   return `<div class="dtop"><button class="x" data-close>${m?"✕ Kapat":"‹ Listeye dön"}</button></div>
 <div class="dh"><button class="circ ${t.done?"on":""}" data-tc="${t.id}" aria-label="Tamamla"></button><input type="text" id="dTitle" value="${esc(t.title)}" ${t.done?'style="text-decoration:line-through"':""}><button class="st ${t.star?"on":""}" data-star="${t.id}" aria-label="Önemli">${t.star?"★":"☆"}</button></div>
 <div class="dc">${steps}<div class="dr"><span style="color:var(--acc)">＋</span><input type="text" class="sti" id="dStep" placeholder="Adım ekle"></div></div>
-<div class="dc"><button class="dr ${my?"on":""}" data-dmy>☀ ${my?"Günüm'e eklendi":"Günüm'e ekle"}</button></div>
+<div class="dc"><button class="dr ${my?"on":""}" data-dmy>☀ ${my?"Günüm'e eklendi":"Günüm'e ekle"}</button><button class="dr ${t.pas?"on":""}" data-dpas title="Pasif görev bildirim göndermez; Bugün, takvim ve panelde görünmez">${t.pas?"⏸ Pasif · aktif yapmak için tıkla":"⏸ Pasife al"}</button><label class="dr">▥ Kanban<select id="dKs">${kbCols().map(([k,n])=>`<option value="${k}" ${kbSt(t)===k?"selected":""}>${n}</option>`).join("")}</select></label></div>
 <div class="dc"><label class="dr">🔔 Anımsat<input type="datetime-local" id="dRem" value="${esc(t.rem||"")}"></label><label class="dr">▶ Başlangıç tarihi<input type="date" id="dStart" value="${esc(t.start||"")}"></label><label class="dr">▦ Bitiş tarihi<input type="date" id="dDue" value="${esc(t.due||"")}"></label><label class="dr">↻ Tekrarla<select id="dRep">${Object.entries(REPS).map(([k,v])=>`<option value="${k}" ${t.repeat===k?"selected":""}>${v}</option>`).join("")}</select></label></div>
 ${t.repeat==="custom"?customCard(t):""}
 <div class="dc"><label class="dr">👤 Kişi<input type="text" id="dPerson" list="ppl" placeholder="Ad Soyad" value="${esc(t.person||"")}" autocomplete="off"></label>${pplList()}<label class="dr">☰ Liste<select id="dList">${[TL[4],...db.lists.map(l=>[l.id,l.name])].map(x=>`<option value="${x[0]}" ${(t.list||"tasks")===x[0]?"selected":""}>${esc(x[1])}</option>`).join("")}</select></label>${(db.goals||[]).length||t.goal?`<label class="dr">◎ Hedef<select id="dGoal">${goalOpts(t.goal)}</select></label>`:""}</div>
@@ -1434,7 +1586,7 @@ function renderTodo(force){
     if(tdList!=="all"||tdGroup==="none")return arr.map(tdRow).join("");
     return viewGroups(arr,tdList,tdGroup).map(g=>`<div class="gh"${g.byP?"":` data-glist="${g.key}"`}>${g.byP?(g.key?"👤 "+esc(g.key):"Kişi atanmamış"):esc(g.label)}<span class="tag">${g.items.length}</span></div>`+g.items.map(tdRow).join("")).join("");
   };
-  const tbar=`<div class="tbar">${ppl.length?`<label>👤 Kişi<select id="tdPer" aria-label="Kişiye göre filtrele"><option value="">Tüm kişiler</option><option value="__none" ${tdPerson==="__none"?"selected":""}>Kişi atanmamış</option>${ppl.map(x=>`<option value="${esc(x)}" ${tdPerson===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`:""}<label>⇅ Sırala<select id="tdSort" aria-label="Sırala">${SORTS.map(([k,v])=>`<option value="${k}" ${tdSort===k?"selected":""}>${v}</option>`).join("")}</select></label>${tdList==="all"?`<label>☰ Grupla<select id="tdGrp" aria-label="Grupla">${[["list","Listeye göre"],["person","Kişiye göre"],["none","Gruplama yok"]].map(([k,v])=>`<option value="${k}" ${tdGroup===k?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${tdPerson?'<button class="x" data-pclear>✕ Filtreyi temizle</button>':""}<button class="btn g" type="button" data-multi-toggle>${tdMulti?"✓ Seçim modundan çık":"☑ Çoklu seç"}</button><button class="btn g" type="button" id="tdPdf" title="Bu görünümün PDF'ini al">⎙ PDF</button><span class="tag dghint">⠿ Görevi sürükleyip bir listeye bırak (telefonda basılı tut)</span></div>`;
+  const tbar=`<div class="tbar">${ppl.length?`<label>👤 Kişi<select id="tdPer" aria-label="Kişiye göre filtrele"><option value="">Tüm kişiler</option><option value="__none" ${tdPerson==="__none"?"selected":""}>Kişi atanmamış</option>${ppl.map(x=>`<option value="${esc(x)}" ${tdPerson===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`:""}<label title="Pasif görevler bildirim göndermez; Bugün, takvim, panel ve sayaçlarda görünmez">⏸ Aktif/Pasif<select id="tdAct" aria-label="Aktif / pasif"><option value="act" ${tdAct==="act"?"selected":""}>Aktif</option><option value="pas" ${tdAct==="pas"?"selected":""}>Pasif (${db.tasks.filter(x=>x.pas&&!x.done).length})</option><option value="all" ${tdAct==="all"?"selected":""}>Tümü</option></select></label><label>⇅ Sırala<select id="tdSort" aria-label="Sırala">${SORTS.map(([k,v])=>`<option value="${k}" ${tdSort===k?"selected":""}>${v}</option>`).join("")}</select></label>${tdList==="all"?`<label>☰ Grupla<select id="tdGrp" aria-label="Grupla">${[["list","Listeye göre"],["person","Kişiye göre"],["none","Gruplama yok"]].map(([k,v])=>`<option value="${k}" ${tdGroup===k?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${tdPerson?'<button class="x" data-pclear>✕ Filtreyi temizle</button>':""}<button class="btn g" type="button" data-multi-toggle>${tdMulti?"✓ Seçim modundan çık":"☑ Çoklu seç"}</button><button class="btn g" type="button" id="tdPdf" title="Bu görünümün PDF'ini al">⎙ PDF</button><span class="tag dghint">⠿ Görevi sürükleyip bir listeye bırak (telefonda basılı tut)</span></div>`;
   const btn=x=>`<button class="${tdList===x[0]?"on":""}" data-list="${x[0]}"><span>${x[2]}</span>${esc(x[1])}<span class="cnt">${cnt(x[0])||""}</span></button>`;
   const side=tdOrdered().map(btn).join("")+'<div class="nl"><input type="text" id="nlName" placeholder="＋ Yeni liste" aria-label="Yeni liste"></div>';
   const td=todayS(),grp=t=>t.due<td?"Gecikmiş":t.due===td?"Bugün":t.due===addD(1)?"Yarın":t.due<=addD(6)?"Bu hafta":"Daha sonra";
@@ -1442,11 +1594,11 @@ function renderTodo(force){
   if(tdList==="planned"){let g="";open.forEach(t=>{const k=grp(t);if(k!==g){g=k;body+=`<div class="gh">${k}</div>`}body+=tdRow(t)})}else body=grouper(open);
   if(!open.length&&!done.length)body='<div class="empty">'+(tdPerson?"Bu filtreyle eşleşen görev yok.":tdList==="myday"?"Bugün odaklanmak istediğin görevleri ekle.":"Henüz görev yok. Yukarıdan ekleyebilirsin.")+"</div>";
   let sug="";
-  if(tdList==="myday"){const sg=db.tasks.filter(t=>!t.done&&t.due&&t.due<=td&&t.myday!==td);
+  if(tdList==="myday"){const sg=db.tasks.filter(t=>!t.done&&!t.pas&&t.due&&t.due<=td&&t.myday!==td);
     if(sg.length)sug=`<button class="dh2" data-sugt>${tdSug?"▾":"▸"} Öneriler ${sg.length}</button>`+(tdSug?sg.map(t=>`<div class="tr"><div class="tb"><div class="tt">${esc(t.title)}</div><div class="tm"><span class="${t.due<td?"od":"tdy"}">▦ ${dlabel(t.due)}</span></div></div><button class="st" data-sug="${t.id}" title="Günüm'e ekle" aria-label="Günüm'e ekle">＋</button></div>`).join(""):"")}
   const head=own?`<input type="text" id="lTitle" class="lt2" value="${esc(own.name)}" aria-label="Liste adı">`:`<h2>${esc(listName(tdList))}</h2>`;
   const sub=tdList==="myday"?new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"}):"";
-  const dn=`<button class="dh2" data-dtoggle>${tdDone?"▾":"▸"} Tamamlanan görevler ${done.length}</button>`+(tdDone?(done.length?grouper(done):'<div class="tag" style="padding:4px 0 8px">Bu listede henüz tamamlanan görev yok. Bir görevi tamamlayınca buraya taşınır; tiki kaldırınca listeye döner.</div>'):"");
+  const dn=`<button class="dh2" data-dtoggle>${tdDone?"▾":"▸"} Tamamlanan görevler ${done.length}</button>`+(tdDone?(done.length?grouper(done.slice(0,tdDLim))+(done.length>10?`<div class="dmore">${done.length>tdDLim?`<button type="button" class="btn g" data-dmore="20">＋ ${Math.min(20,done.length-tdDLim)} tane daha göster</button><button type="button" class="btn g" data-dmore="all">Tümünü göster (${done.length})</button>`:""}${tdDLim>10?`<button type="button" class="btn g" data-dmore="less">▲ Kısalt</button>`:""}<span class="tag">${Math.min(tdDLim,done.length)} / ${done.length} gösteriliyor</span></div>`:""):'<div class="tag" style="padding:4px 0 8px">Bu listede henüz tamamlanan görev yok. Bir görevi tamamlayınca buraya taşınır; tiki kaldırınca listeye döner.</div>'):"");
   const sel=selT();
   box.className="todo"+(sel?" has-d":"");
   const bulk=tdMulti?`<div class="bulkbar"><span class="tag">${tdSelected.size} görev seçildi</span><button class="btn g" data-bulk-all>Tümünü seç</button><button class="btn g" data-bulk-clear>Seçimi temizle</button><button class="btn" data-bulk-edit ${tdSelected.size?"":"disabled"}>Toplu düzenle</button><button class="btn danger" data-bulk-delete ${tdSelected.size?"":"disabled"}>Toplu sil</button></div>`:"";
@@ -1497,7 +1649,7 @@ function bulkEditTasks(){
 
 both("click",e=>{
   if(e.target.closest("[data-tc]"))return;
-  const el=e.target.closest("[data-task-add],[data-task-pick],[data-multi-toggle],[data-bulk-all],[data-bulk-clear],[data-bulk-edit],[data-bulk-delete],[data-list],[data-star],[data-dmy],[data-sd],[data-sx],[data-tdel],[data-close],[data-dtoggle],[data-sugt],[data-sug],[data-ldel],[data-evdel],[data-rd],[data-open],[data-pclear]");if(!el)return;
+  const el=e.target.closest("[data-task-add],[data-task-pick],[data-multi-toggle],[data-bulk-all],[data-bulk-clear],[data-bulk-edit],[data-bulk-delete],[data-list],[data-star],[data-dmy],[data-dpas],[data-dmore],[data-sd],[data-sx],[data-tdel],[data-close],[data-dtoggle],[data-sugt],[data-sug],[data-ldel],[data-evdel],[data-rd],[data-open],[data-pclear]");if(!el)return;
   const D=el.dataset,t=selT();
   if(D.taskPick){tdSelected.has(D.taskPick)?tdSelected.delete(D.taskPick):tdSelected.add(D.taskPick);renderTodo(true)}
   else if(D.multiToggle!=null){tdMulti=!tdMulti;if(!tdMulti)tdSelected.clear();renderTodo(true)}
@@ -1511,6 +1663,7 @@ both("click",e=>{
   else if(D.star){const x=db.tasks.find(y=>y.id===D.star);x.star=!x.star;save()}
   else if(D.open){tdSel=D.open;renderTodo(true)}
   else if(D.dmy!=null&&t){t.myday=t.myday===todayS()?"":todayS();save()}
+  else if(D.dpas!=null&&t){tasPas(t,!t.pas)}
   else if(D.sd!=null&&t){t.steps[+D.sd].done=!t.steps[+D.sd].done;save()}
   else if(D.rd!=null&&t){const x=+D.rd,ds=t.rdays||[];if(ds.includes(x)){if(ds.length===1){toast("En az bir gün seçmelisin.");return}t.rdays=ds.filter(y=>y!==x)}else t.rdays=[...ds,x];fixCustom(t);save()}
   else if(D.sx!=null&&t){t.steps.splice(+D.sx,1);save()}
@@ -1518,6 +1671,7 @@ both("click",e=>{
   else if(D.evdel&&confirm("Bu etkinlik silinsin mi?")){db.events=db.events.filter(x=>x.id!==D.evdel);mdEv=null;save()}
   else if(D.close!=null){if(mdSel||mdEv)closeModal();else{tdSel=null;renderTodo(true)}}
   else if(D.dtoggle!=null){tdDone=!tdDone;renderTodo(true)}
+  else if(D.dmore!=null){tdDLim=D.dmore==="all"?1e9:D.dmore==="less"?10:tdDLim+20;renderTodo(true)}
   else if(D.sugt!=null){tdSug=!tdSug;renderTodo(true)}
   else if(D.sug){const x=db.tasks.find(y=>y.id===D.sug);x.myday=todayS();save()}
   else if(D.ldel!=null)delList(tdList);
@@ -1545,8 +1699,10 @@ both("change",e=>{
   if(id.startsWith("ev")){const ev=selE();if(!ev)return;if(id==="evDate"&&v)ev.date=v;else if(id==="evTime")ev.time=v;else if(id==="evEnd")ev.end=v;else if(id==="evRem")ev.remind=+v;else return;save();return}
   if(id==="tdPer"){tdPerson=v;saveV();renderTodo(true);return}
   if(id==="tdSort"){tdSort=v;saveV();renderTodo(true);return}
+  if(id==="tdAct"){tdAct=v;saveV();renderTodo(true);return}
   if(id==="tdGrp"){tdGroup=v;saveV();renderTodo(true);return}
   if(!t)return;
+  if(id==="dKs"){kbMove(t.id,v);return}
   if(id==="dPerson")t.person=v.trim().replace(/\s+/g," ");
   else if(id==="dRem")t.rem=v;
   else if(id==="dStart")t.start=v;
@@ -1576,11 +1732,11 @@ const remTxt=m=>m>=1440?"1 gün":m>=60?"1 saat":m+" dk";
 function itemsFor(k,spans){
   const out=[];
   db.events.filter(e=>e.date===k).forEach(e=>out.push({ty:"e",e,time:e.time||"",id:e.id}));
-  db.tasks.forEach(t=>{const rd=t.rem&&t.rem.slice(0,10);
+  db.tasks.forEach(t=>{if(t.pas)return;const rd=t.rem&&t.rem.slice(0,10);
     if(t.due===k)out.push({ty:"t",t,time:rd===k?t.rem.slice(11,16):"",id:t.id});
     else if(rd===k)out.push({ty:"t",t,time:t.rem.slice(11,16),rem:true,id:t.id});
     else if(spans&&!t.repeat&&t.start&&t.due&&t.start<t.due&&k>=t.start&&k<t.due)out.push({ty:"t",t,time:"",span:true,first:k===t.start,id:t.id})});
-  db.tasks.forEach(t=>{if(occursOn(t,k))out.push({ty:"t",t,time:t.repeat==="custom"?(t.rtime||""):(t.rem?t.rem.slice(11,16):""),ghost:true,id:t.id})});
+  db.tasks.forEach(t=>{if(!t.pas&&occursOn(t,k))out.push({ty:"t",t,time:t.repeat==="custom"?(t.rtime||""):(t.rem?t.rem.slice(11,16):""),ghost:true,id:t.id})});
   return out.sort((a,b)=>(a.time?0:1)-(b.time?0:1)||a.time.localeCompare(b.time)||((a.t&&a.t.done)?1:0)-((b.t&&b.t.done)?1:0));
 }
 function chip(it){
@@ -2312,7 +2468,7 @@ function meetHTML(){
 function evDur(e){if(e&&e.end&&e.time){const[a,b]=e.time.split(":").map(Number),[c,d]=e.end.split(":").map(Number),m=(c*60+d)-(a*60+b);if(m>=15)return Math.min(m,1440)}return 60}
 function drawPanel(){
   const dash=$("#dash");if(!dash)return;
-  const n=new Date(),k=iso(n),open=db.tasks.filter(t=>!t.done),th=effDark()?"dk":"lt";
+  const n=new Date(),k=iso(n),open=db.tasks.filter(t=>!t.done&&!t.pas),th=effDark()?"dk":"lt";
   dash.className="dash "+th;
   const today=open.filter(t=>t.myday===k||(t.due&&t.due<=k)),f=fget(),ft=today[0];
   $("#dFocus").innerHTML=`<h3>Odak sayacı</h3><p class="d-sub">${ft?esc(ft.title)+" · "+esc(listName(ft.list||"tasks")):"Bugün için görev yok"}</p><button class="d-play ${f.run?"on":""}" data-focus aria-label="${f.run?"Duraklat":"Başlat"}">${f.run?"❚❚":"▶"}</button><div class="d-two"><div><small>Bugün</small><b id="fToday"></b></div><div><small>Kalan (6 sa hedef)</small><b id="fLeft"></b></div></div>`;fTick();
@@ -2340,7 +2496,7 @@ function drawPanel(){
   let a=0;const grad=tot?ls.map((x,i)=>{const s0=a;a+=x[1]/tot*100;return `${COL[i%6]} ${s0}% ${a}%`}).join(","):"var(--d-line) 0 100%";
   $("#dLists").innerHTML=`<div class="d-ch"><h3>Açık görevler (listelere göre)</h3></div><div class="d-lw"><div class="d-donut" style="background:conic-gradient(${grad})"><div><b>${ls.length}</b><small>liste</small></div></div><div class="d-leg">${ls.map((x,i)=>`<div><i style="background:${COL[i%6]}"></i><span>${esc(x[0])}</span>${Math.round(100*x[1]/tot)}%</div>`).join("")||'<span class="empty">Açık görev yok.</span>'}</div></div>`;
   /* anımsatıcılar */
-  const nw=dt(n),rm=db.tasks.filter(t=>!t.done&&t.rem&&t.rem>=nw).sort((x,y)=>x.rem.localeCompare(y.rem)).slice(0,3);
+  const nw=dt(n),rm=db.tasks.filter(t=>!t.done&&!t.pas&&t.rem&&t.rem>=nw).sort((x,y)=>x.rem.localeCompare(y.rem)).slice(0,3);
   $("#dRem").innerHTML=`<div class="d-ch"><h3>Anımsatıcılar</h3><button class="d-lnk" data-pgo="gorev">Yönet ›</button></div>`+(rm.map(t=>`<div class="d-rem" data-topen="${t.id}"><b>${t.rem.slice(11,16)}</b><span class="d-tag ${t.star?"hi":"lo"}">${t.star?"Önemli":dlabel(t.rem.slice(0,10))}</span><div>${esc(t.title)}</div></div>`).join("")||'<div class="empty">Yaklaşan anımsatıcı yok.</div>')+`<button class="d-add" data-pgo="gorev">＋ Anımsatıcı ekle</button>`;
 }
 $("#dash").addEventListener("click",e=>{
@@ -2363,12 +2519,14 @@ function renderSection(t,force){
   else if(t==="talep"){if(typeof tqRender==="function")tqRender()}
   else if(t==="hedef"){if(typeof glRender==="function")glRender()}
   else if(t==="bugun"){if(typeof bgRender==="function")bgRender()}
+  else if(t==="kanban"){if(typeof kbRender==="function")kbRender()}
+  else if(t==="rapor"){if(typeof rpRender==="function")rpRender()}
   else if(t==="ayar"){uiForm();dailyForm();if(typeof trRender==="function")trRender();if(typeof bkUi==="function")bkUi();if(typeof pinForm==="function")pinForm();if(typeof ntfyForm==="function")ntfyForm()}
 }
 function render(){
   const n=new Date(),k=iso(n);
   $("#tarih").textContent=n.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
-  const open=db.tasks.filter(t=>!t.done),late=open.filter(t=>t.due&&t.due<k).length;
+  const open=db.tasks.filter(t=>!t.done&&!t.pas),late=open.filter(t=>t.due&&t.due<k).length;
   $("#ozet").textContent=open.length+" açık görev"+(late?", "+late+" tanesi gecikmiş":"")+" · bugün "+db.events.filter(e=>e.date===k).length+" etkinlik";
   renderModal();
   renderSection(($("section.on")||{}).id);
@@ -2451,7 +2609,7 @@ function say(c,t){const d=document.createElement("div");d.className="m "+c;d.tex
 $("#aiGonder").onclick=async()=>{
   const q=$("#aiGir").value.trim();if(!q)return;if(!db.settings.gemini)return toast("Ayarlar'dan Gemini API anahtarını ekle.");
   $("#aiGir").value="";say("u",q);const w=say("a","…");
-  const ctx={simdi:new Date().toLocaleString("tr-TR"),gorevler:db.tasks.filter(t=>!t.done).map(t=>({baslik:t.title,bitis:t.due,animsat:t.rem,onemli:!!t.star,kisi:t.person||"",tekrar:repSummary(t)})),etkinlikler:db.events.filter(e=>e.date>=iso(new Date())).slice(0,30)};
+  const ctx={simdi:new Date().toLocaleString("tr-TR"),gorevler:db.tasks.filter(t=>!t.done&&!t.pas).map(t=>({baslik:t.title,bitis:t.due,animsat:t.rem,onemli:!!t.star,kisi:t.person||"",tekrar:repSummary(t)})),etkinlikler:db.events.filter(e=>e.date>=iso(new Date())).slice(0,30)};
   hist.push({role:"user",parts:[{text:q}]});
   try{const t=await gem(hist.slice(-12),"Sen kullanıcının Türkçe konuşan kişisel asistanısın. Kısa, net, uygulanabilir yanıt ver. Kullanıcı verisi: "+JSON.stringify(ctx));hist.push({role:"model",parts:[{text:t}]});w.textContent=t;
   }catch(e){hist.pop();w.textContent="Hata: "+e.message+". Gemini API anahtarını ve model ayarını kontrol et."}
@@ -2509,7 +2667,7 @@ function nfPlan(from,to){
   const N=nfGet(),out=[],td=todayS();
   const add=(kind,k,at,title,msg,ref,star)=>{const q=nfQuiet(at,kind,N);if(q.at<from||q.at>to)return;out.push({kind,k,at:q.at,orig:at,shift:q.shift,title,msg,ref,star:!!star,ico:NF_ICO[kind]||"🔔",muted:!!N.mute[k]})};
   const days=[];{const d=new Date(from);d.setHours(0,0,0,0);d.setDate(d.getDate()-1);while(d.getTime()<=to){days.push(iso(d));d.setDate(d.getDate()+1)}}
-  if(N.taskRem.on)db.tasks.forEach(t=>{if(!t.rem||t.done)return;const at=new Date(t.rem).getTime();if(!at)return;
+  if(N.taskRem.on)db.tasks.forEach(t=>{if(!t.rem||t.done||t.pas)return;const at=new Date(t.rem).getTime();if(!at)return;
     add("a","a-"+t.id,at,"Anımsatıcı",t.title,{t:t.id},t.star);
     if(+N.taskRem.before>0)add("b","b-"+t.id,at-N.taskRem.before*6e4,"Yaklaşıyor · "+N.taskRem.before+" dk",t.title+" · "+t.rem.slice(11,16),{t:t.id},t.star)});
   if(N.evRem.on||N.evStart.on)db.events.forEach(e=>{if(!e.date)return;const st=new Date(e.date+"T"+(e.time||"09:00")).getTime(),m=e.title+(e.time?" · "+e.time:"")+(e.loc?" · "+e.loc:"");
@@ -2518,9 +2676,9 @@ function nfPlan(from,to){
   days.forEach(k=>{
     if(N.taskDue.on){const seen=new Set(),l=itemsFor(k).filter(x=>x.ty==="t"&&!x.t.done&&(x.t.due===k||x.ghost)&&(!N.taskDue.star||x.t.star)&&!seen.has(x.id)&&seen.add(x.id)).map(x=>x.t);
       if(l.length)add("td","td-"+k,nfAt(k,N.taskDue.at),`Bugün bitecek görevler (${l.length})`,nfList(l,t=>(t.star?"★ ":"")+t.title),null,l.some(t=>t.star))}
-    if(N.taskLate.on){const l=db.tasks.filter(t=>!t.done&&t.due&&t.due<k).sort((a,b)=>a.due.localeCompare(b.due));
+    if(N.taskLate.on){const l=db.tasks.filter(t=>!t.done&&!t.pas&&t.due&&t.due<k).sort((a,b)=>a.due.localeCompare(b.due));
       if(l.length)add("tl","tl-"+k,nfAt(k,N.taskLate.at),`Geciken görevler (${l.length})`,nfList(l,t=>t.title+" · "+fD(t.due)),null,true)}
-    if(N.myday.on&&k===td){const l=db.tasks.filter(t=>!t.done&&t.myday===k);if(l.length)add("md","md-"+k,nfAt(k,N.myday.at),`Günüm: ${l.length} görev kaldı`,nfList(l,t=>t.title))}
+    if(N.myday.on&&k===td){const l=db.tasks.filter(t=>!t.done&&!t.pas&&t.myday===k);if(l.length)add("md","md-"+k,nfAt(k,N.myday.at),`Günüm: ${l.length} görev kaldı`,nfList(l,t=>t.title))}
     if(N.evDay.on){const l=db.events.filter(e=>e.date===k).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
       if(l.length)add("ed","ed-"+k,nfAt(k,N.evDay.at),`Günün programı (${l.length} etkinlik)`,nfList(l,e=>(e.time||"Tüm gün")+"  "+e.title))}
     if(N.evEve.on){const k2=(()=>{const d=new Date(k+"T00:00");d.setDate(d.getDate()+1);return iso(d)})(),l=db.events.filter(e=>e.date===k2).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
@@ -2657,7 +2815,7 @@ function stamp(){
   localStorage.setItem("od_snap",JSON.stringify(snap));localStorage.setItem("od_snapc",JSON.stringify(snapC));
 }
 function snapshot(){snap={};snapC={};COLS.forEach(c=>db[c].forEach(x=>{snap[x.id]=sig(x);snapC[x.id]=c}));localStorage.setItem("od_snap",JSON.stringify(snap));localStorage.setItem("od_snapc",JSON.stringify(snapC))}
-const cfgOf=d=>d.cfg||(d.settings?{ntfy:d.settings.ntfy||"",ntfyOn:!!d.settings.ntfyOn,dailyOn:d.settings.dailyOn!==false,dailyAt:d.settings.dailyAt||"07:45",nf:d.settings.nf||null}:null);
+const cfgOf=d=>d.cfg||(d.settings?{ntfy:d.settings.ntfy||"",ntfyOn:!!d.settings.ntfyOn,dailyOn:d.settings.dailyOn!==false,dailyAt:d.settings.dailyAt||"07:45",nf:d.settings.nf||null,kbCols:d.settings.kbCols||null,kbFix:d.settings.kbFix||null}:null);
 const strip=d=>({tasks:d.tasks||[],events:d.events||[],notes:d.notes||[],lists:d.lists||[],projects:d.projects||[],habits:d.habits||[],formulas:d.formulas||[],calcs:d.calcs||[],etables:d.etables||[],talep:d.talep||[],goals:d.goals||[],inbox:d.inbox||[],news:d.news,newsU:d.newsU||0,del:d.del||{},cfg:cfgOf(d),cfgU:d.cfgU||0});
 function merge(a,b){
   const o={...a},del={...(a.del||{})};
@@ -2789,7 +2947,7 @@ function uiForm(){
   $("#uiFs").value=ui.fs;$("#uiDen").value=ui.den;$("#uiRad").value=ui.rad;{const sl=$("#uiNav");[...sl.options].forEach(o=>{if(o.dataset.c)o.remove()});if(![...sl.options].some(o=>+o.value===ui.nav)){const o=new Option("Özel · "+ui.nav+" px",ui.nav);o.dataset.c="1";sl.add(o)}sl.value=ui.nav}$("#uiNav").disabled=ui.navm==="icon";$("#uiNavM").innerHTML=[["icon","Simge"],["text","Yazı"]].map(([k,t])=>`<button class="chip ${ui.navm===k?"on":""}" data-un="${k}">${t}</button>`).join("");$("#uiMot").checked=ui.mot;$("#uiCtx").checked=ui.ctx!==false;
   $("#uiStart").innerHTML=tabs.filter(t=>!ui.hide.includes(t[0])).map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join("");$("#uiStart").value=ui.start;
   $("#uiTabs").innerHTML=tabs.filter(t=>t[0]!=="ayar").map(t=>`<button class="chip ${ui.hide.includes(t[0])?"":"on"}" data-ut="${t[0]}">${esc(t[1])}</button>`).join("");
-  const o=db.tasks.filter(t=>!t.done).length,k=todayS(),late=db.tasks.filter(t=>!t.done&&t.due&&t.due<k).length;
+  const o=db.tasks.filter(t=>!t.done&&!t.pas).length,k=todayS(),late=db.tasks.filter(t=>!t.done&&!t.pas&&t.due&&t.due<k).length;
   $("#stSum").innerHTML=[[o,"açık görev"],[late,"geciken"],[db.events.length,"etkinlik"],[db.notes.length,"not"],[db.projects.length,"proje"],[db.lists.length+1,"liste"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
 }
 function uiSet(k,v){ui[k]=v;uiSave();applyUI();uiForm()}
@@ -2829,7 +2987,7 @@ function ctxRender(items,isSub){
   items.forEach(it=>{
     if(it==="-"){const d=document.createElement("div");d.className="ctx-sep";d.setAttribute("role","separator");m.append(d);return}
     const b=document.createElement("button");b.type="button";b.className="ctx-i"+(it.danger?" danger":"");b.setAttribute("role","menuitem");
-    b.innerHTML=`<span class="ctx-ic">${esc(it.i||"")}</span><span class="ctx-tx">${esc(it.t)}</span>${it.sub?'<span class="ctx-ar">›</span>':""}`;
+    b.innerHTML=`<span class="ctx-ic">${it.html?it.i:esc(it.i||"")}</span><span class="ctx-tx">${esc(it.t)}</span>${it.sub?'<span class="ctx-ar">›</span>':""}`;
     if(it.dis)b.disabled=true;
     if(it.sub){
       b.setAttribute("aria-haspopup","true");
@@ -2891,6 +3049,8 @@ function cxTaskMenu(id,inModal){
     {t:t.done?"Tamamlanmadı olarak işaretle":"Tamamlandı olarak işaretle",i:"✓",fn:()=>toggleTask(id)},
     {t:t.star?"Önemliyi kaldır":"Önemli yap",i:t.star?"☆":"★",fn:()=>{t.star=!t.star;save()}},
     {t:my?"Günüm'den kaldır":"Günüm'e ekle",i:"☀",fn:()=>{t.myday=my?"":td;save()}},
+    {t:t.pas?"Aktif yap":"Pasife al",i:t.pas?"▶":"⏸",fn:()=>tasPas(t,!t.pas)},
+    {t:"Kanban durumu",i:"▥",sub:kbCols().map(([k,n])=>({t:n,i:kbSt(t)===k?"✓":"",dis:kbSt(t)===k,fn:()=>kbMove(t.id,k)}))},
     "-",
     {t:"Bitiş tarihi",i:"▦",sub:[
       {t:"Bugün",i:t.due===td?"✓":"",fn:()=>{t.due=td;save()}},
@@ -3033,6 +3193,7 @@ function ctxItems(t){
   }
   if(x=t.closest("[data-eopen]"))return cxEventMenu(x.dataset.eopen);
   if(x=t.closest("#tqTable tr[data-tqid]"))return cxTalepMenu(x.dataset.tqid);
+  if(x=t.closest("[data-kbid]"))return cxTaskMenu(x.dataset.kbid,true);
   if(t.closest("#tdDetail")&&tdSel)return cxTaskMenu(tdSel);
   if(x=t.closest("#todo [data-list]"))return cxListMenu(x.dataset.list);
   if(x=t.closest("#todo [data-glist]"))return cxListMenu(x.dataset.glist);
@@ -3077,7 +3238,7 @@ function wxFor(k,wx){
   return {icon:wxIcon(c),txt:WMO(c),mn,mx,pp,tip,city:db.settings.city.name,cur:k===todayS()&&wx.current?Math.round(wx.current.temperature_2m):null};
 }
 function buildSummary(k,wx){
-  const td=todayS(),isT=k===td,open=t=>!t.done,its=itemsFor(k),seen=new Set(),tasks=[],rems=[];
+  const td=todayS(),isT=k===td,open=t=>!t.done&&!t.pas,its=itemsFor(k),seen=new Set(),tasks=[],rems=[];
   const evs=its.filter(x=>x.ty==="e").map(x=>({id:x.id,time:x.time,title:x.e.title}));
   its.filter(x=>x.ty==="t"&&!x.t.done).forEach(x=>{const key=x.id+(x.rem?"r":"d");if(seen.has(key))return;seen.add(key);
     (x.rem?rems:tasks).push({id:x.id,time:x.time,title:x.t.title,star:!!x.t.star})});
@@ -3577,7 +3738,7 @@ const nwGet=id=>{const e=document.getElementById(id);return e?(e.type==="checkbo
 function nwCollect(){
   if(!nw)return;const g=(k,id)=>{const v=nwGet(id);if(v!==undefined)nw[k]=v};
   g("title","nwTitle");g("note","nwNote");
-  if(nw.kind==="task"){g("start","nwStart");g("due","nwDue");g("rem","nwRem");g("rep","nwRep");g("list","nwList");g("person","nwPer");g("star","nwStar");g("my","nwMy");g("steps","nwSteps");g("rtime","nwRTime");g("rint","nwRInt")}
+  if(nw.kind==="task"){g("start","nwStart");g("due","nwDue");g("rem","nwRem");g("rep","nwRep");g("list","nwList");g("person","nwPer");g("star","nwStar");g("my","nwMy");g("steps","nwSteps");g("rtime","nwRTime");g("rint","nwRInt");g("proj","nwProj");g("ks","nwKs")}
   else{g("date","nwDate");g("time","nwTime");g("end","nwEnd");g("loc","nwLoc");g("remind","nwRemind")}
 }
 function nwRender(){
@@ -3588,6 +3749,7 @@ function nwRender(){
   if(t){
     const cu=n.rep==="custom"?`<div class="dc"><div class="dr" style="flex-direction:column;align-items:flex-start;gap:8px"><span>Tekrar günleri</span><div class="row" style="gap:4px">${[1,2,3,4,5,6,0].map(x=>`<button type="button" class="chip ${ds.includes(x)?"on":""}" data-nwd="${x}">${DN[x]}</button>`).join("")}</div></div><label class="dr">⏰ Saat<input type="time" id="nwRTime" value="${esc(n.rtime||"")}"></label><label class="dr">↻ Sıklık<select id="nwRInt">${[1,2,3,4].map(k=>`<option value="${k}" ${(+n.rint||1)===k?"selected":""}>${k===1?"Her hafta":k+" haftada bir"}</option>`).join("")}</select></label></div>`:"";
     body=`<div class="dc"><label class="dr">▶ Başlangıç tarihi<input type="date" id="nwStart" value="${esc(n.start||"")}"></label><label class="dr">▦ Bitiş tarihi<input type="date" id="nwDue" value="${esc(n.due)}"></label><label class="dr">🔔 Anımsat<input type="datetime-local" id="nwRem" value="${esc(n.rem)}"></label><label class="dr">↻ Tekrarla<select id="nwRep">${Object.entries(REPS).map(([k,v])=>`<option value="${k}" ${n.rep===k?"selected":""}>${v}</option>`).join("")}</select></label></div>${cu}<div class="dc"><label class="dr">☰ Liste<select id="nwList">${[TL[4],...db.lists.map(l=>[l.id,l.name])].map(x=>`<option value="${x[0]}" ${n.list===x[0]?"selected":""}>${esc(x[1])}</option>`).join("")}</select></label><label class="dr">👤 Kişi<input type="text" id="nwPer" list="ppl" value="${esc(n.person)}" placeholder="Ad Soyad" autocomplete="off"></label>${typeof pplList==="function"?pplList():""}<label class="dr">★ Önemli<input type="checkbox" id="nwStar" ${n.star?"checked":""}></label><label class="dr">☀ Günüm'e ekle<input type="checkbox" id="nwMy" ${n.my?"checked":""}></label></div><div class="dc"><textarea id="nwSteps" placeholder="Adımlar (her satıra bir adım)" style="min-height:70px">${esc(n.steps)}</textarea></div><div class="dc"><textarea id="nwNote" placeholder="Not ekle" style="min-height:70px">${esc(n.note)}</textarea></div>`;
+    body+=`<div class="dc">${db.projects.length?`<label class="dr">▤ Proje<select id="nwProj"><option value="">Proje yok</option>${db.projects.filter(q=>!q.done||q.id===n.proj).map(q=>`<option value="${q.id}" ${n.proj===q.id?"selected":""}>${esc(q.name||"Adsız proje")}</option>`).join("")}</select></label>`:""}<label class="dr">▥ Kanban durumu<select id="nwKs">${kbCols().filter(c=>c[0]!=="tam").map(([k,l])=>`<option value="${k}" ${(n.ks||"bas")===k?"selected":""}>${l}</option>`).join("")}</select></label></div>`;
   }else{
     body=`<div class="dc"><label class="dr">▦ Tarih<input type="date" id="nwDate" value="${esc(n.date)}"></label><label class="dr">⏰ Başlangıç<input type="time" id="nwTime" value="${esc(n.time)}"></label><label class="dr">⏱ Bitiş<input type="time" id="nwEnd" value="${esc(n.end)}"></label><label class="dr">📍 Yer<input type="text" id="nwLoc" value="${esc(n.loc)}" placeholder="Konum / bağlantı" autocomplete="off"></label><label class="dr">🔔 Hatırlatma<select id="nwRemind">${NWREM.map(x=>`<option value="${x[0]}" ${(+n.remind||0)===x[0]?"selected":""}>${x[1]}</option>`).join("")}</select></label></div><div class="dc"><textarea id="nwNote" placeholder="Not ekle" style="min-height:90px">${esc(n.note)}</textarea></div>`;
   }
@@ -3595,7 +3757,7 @@ function nwRender(){
 }
 function openNew(kind,o){
   o=o||{};const date=o.date||sel||todayS(),d=new Date(date+"T00:00");
-  nw={kind,title:"",note:"",start:todayS(),due:date,rem:(kind==="task"&&o.time)?date+"T"+o.time:"",rep:"",list:"tasks",person:"",star:false,my:false,steps:"",rdays:[d.getDay()],rtime:"",rint:1,date,time:o.time||"",end:"",loc:"",remind:nfGet().evRem.def};
+  nw={kind,title:"",note:"",start:todayS(),due:o.noDue?"":date,rem:(kind==="task"&&o.time)?date+"T"+o.time:"",rep:"",list:o.list||"tasks",person:o.person||"",proj:o.proj||"",ks:o.ks||"bas",star:false,my:false,steps:"",rdays:[d.getDay()],rtime:"",rint:1,date,time:o.time||"",end:"",loc:"",remind:nfGet().evRem.def};
   nwRender();nwEl.hidden=false;const i=$("#nwTitle");if(i)i.focus();
 }
 function nwClose(){nw=null;nwEl.hidden=true}
@@ -3606,6 +3768,8 @@ function nwSubmit(){
     const t={id:uid(),title,list:n.list||"tasks",person:(n.person||"").trim(),start:n.start||"",due:n.due||"",rem:n.rem||"",repeat:n.rep||"",done:false,star:!!n.star,steps:(n.steps||"").split("\n").map(x=>x.trim()).filter(Boolean).map(x=>({id:uid(),t:x,done:false})),note:(n.note||"").trim(),myday:n.my?todayS():"",created:Date.now()};
     if(t.repeat&&!t.due)t.due=todayS();
     if(t.repeat==="custom"){t.rdays=[...(n.rdays||[])];t.rint=+n.rint||1;t.rtime=n.rtime||"";if(!t.rdays.length)t.rdays=[new Date((t.due||todayS())+"T00:00").getDay()];fixCustom(t)}
+    if(n.proj&&db.projects.some(q=>q.id===n.proj))t.proj=n.proj;
+    if(n.ks&&n.ks!=="bas"&&n.ks!=="tam"&&kbColsRaw().some(c=>c.id===n.ks))t.ks=n.ks;
     db.tasks.push(t);if(t.due)sel=t.due;
   }else{
     if(!n.date){err("Bir tarih seç.");return}
@@ -3810,10 +3974,10 @@ var WXR={
     let h=["P","S","Ç","P","C","C","P"].map(x=>`<b class="wx-h">${x}</b>`).join("");
     for(let i=0;i<42;i++){const d=new Date(s0);d.setDate(s0.getDate()+i);const k=iso(d);h+=`<button class="wx-d ${d.getMonth()!==b.getMonth()?"o":""} ${k===td?"t":""} ${itemsFor(k,true).length?"h":""}" data-wx="mini" data-k="${k}" aria-label="${k}">${d.getDate()}</button>`}
     return wxH(AYLAR[b.getMonth()]+" "+b.getFullYear(),`<span><button class="d-lnk" data-wx="mprev" aria-label="Önceki ay">‹</button><button class="d-lnk" data-wx="mtoday">Bugün</button><button class="d-lnk" data-wx="mnext" aria-label="Sonraki ay">›</button></span>`)+`<div class="wx-mg">${h}</div>`},
-  wprio:()=>{const td=todayS(),od=t=>t.due&&t.due<td?1:0,l=db.tasks.filter(t=>!t.done&&(t.star||od(t))).sort((a,b)=>od(b)-od(a)||(a.due||"9").localeCompare(b.due||"9")).slice(0,6);
+  wprio:()=>{const td=todayS(),od=t=>t.due&&t.due<td?1:0,l=db.tasks.filter(t=>!t.done&&!t.pas&&(t.star||od(t))).sort((a,b)=>od(b)-od(a)||(a.due||"9").localeCompare(b.due||"9")).slice(0,6);
     return wxH("Öncelikli görevler",`<span class="d-n">${l.length}</span>`)+(l.map(t=>`<div class="d-trow" data-topen="${t.id}"><button class="circ" data-tc="${t.id}" aria-label="Tamamla"></button><div class="tb"><div class="tt">${esc(t.title)}</div><div class="d-s">${t.due?(t.due<td?"Gecikti · ":"")+dlabel(t.due):esc(listName(t.list||"tasks"))}</div></div>${paBadge(t.person)}${t.star?'<span class="d-star">★</span>':""}</div>`).join("")||'<div class="empty">Önemli veya geciken görev yok.</div>')},
   wmatrix:()=>{const lim=addD(2),q={a:[],b:[],c:[],d:[]};
-    db.tasks.filter(t=>!t.done).forEach(t=>{const imp=!!t.star,urg=!!t.due&&t.due<=lim;(imp&&urg?q.a:imp?q.b:urg?q.c:q.d).push(t)});
+    db.tasks.filter(t=>!t.done&&!t.pas).forEach(t=>{const imp=!!t.star,urg=!!t.due&&t.due<=lim;(imp&&urg?q.a:imp?q.b:urg?q.c:q.d).push(t)});
     const box=(k,l,sub)=>`<div class="wx-q wx-q${k}"><b>${l}</b><small>${sub}</small><span class="d-n">${q[k].length}</span>${q[k].slice(0,2).map(t=>`<div class="wx-qt" data-topen="${t.id}">${esc(t.title)}</div>`).join("")}${q[k].length>2?`<small>+${q[k].length-2} daha</small>`:""}</div>`;
     return wxH("Öncelik matrisi")+`<div class="wx-mx">${box("a","Hemen yap","Önemli + acil")}${box("b","Planla","Önemli")}${box("c","Hızlı hallet","Acil")}${box("d","Sonra","Diğer")}</div><p class="d-s" style="margin-top:6px">Önemli = yıldızlı · Acil = bitiş en geç 2 gün sonra</p>`},
   wunit:()=>{const s=wxU,cats=Object.keys(UN),us=UN[s.c].map(x=>x[0]);
@@ -4055,8 +4219,8 @@ function mdHtml(md){
 function wkData(){
   const td=todayS(),from=addD(-6),to=addD(7),inR=ts=>{if(!ts)return false;const k=iso(new Date(ts));return k>=from&&k<=td},cap=a=>a.slice(0,40);
   const done=[];db.tasks.forEach(t=>{if(t.done&&inR(t.doneAt))done.push({baslik:t.title,liste:listName(t.list||"tasks"),kisi:t.person||""});(t.dlog||[]).forEach(ts=>{if(inR(ts))done.push({baslik:t.title+" (tekrarlayan)",liste:listName(t.list||"tasks"),kisi:t.person||""})})});
-  const late=db.tasks.filter(t=>!t.done&&t.due&&t.due<td).map(t=>({baslik:t.title,bitis:t.due,gecikme_gun:Math.round((new Date(td+"T00:00")-new Date(t.due+"T00:00"))/864e5),onemli:!!t.star}));
-  const next=db.tasks.filter(t=>!t.done&&t.due&&t.due>=td&&t.due<=to).map(t=>({baslik:t.title,bitis:t.due,onemli:!!t.star}));
+  const late=db.tasks.filter(t=>!t.done&&!t.pas&&t.due&&t.due<td).map(t=>({baslik:t.title,bitis:t.due,gecikme_gun:Math.round((new Date(td+"T00:00")-new Date(t.due+"T00:00"))/864e5),onemli:!!t.star}));
+  const next=db.tasks.filter(t=>!t.done&&!t.pas&&t.due&&t.due>=td&&t.due<=to).map(t=>({baslik:t.title,bitis:t.due,onemli:!!t.star}));
   const evPast=db.events.filter(e=>e.date>=from&&e.date<td).map(e=>({baslik:e.title,tarih:e.date}));
   const evNext=db.events.filter(e=>e.date>=td&&e.date<=to).map(e=>({baslik:e.title,tarih:e.date,saat:e.time||""}));
   const hab=db.habits.map(h=>({ad:h.name,son7gun_yapilan:(h.days||[]).filter(k=>k>=from&&k<=td).length}));
@@ -4856,7 +5020,7 @@ document.addEventListener("click",e=>{if(e.target.id==="qaGo"){const i=$("#qaIn"
 /* ===== Termin radarı ===== */
 function radarItems(days){
   const td=todayS(),lim=addD(days),out=[];
-  db.tasks.forEach(t=>{if(!t.done&&t.due&&t.due<=lim)out.push({ty:"t",d:t.due,title:t.title,sub:t.person||listName(tlOf(t)),id:t.id,star:t.star})});
+  db.tasks.forEach(t=>{if(!t.done&&!t.pas&&t.due&&t.due<=lim)out.push({ty:"t",d:t.due,title:t.title,sub:t.person||listName(tlOf(t)),id:t.id,star:t.star})});
   db.projects.forEach(q=>{if(!q.done&&q.end&&q.end<=lim)out.push({ty:"p",d:q.end,title:q.name||"Proje",sub:(q.client||"")+(q.prog!=null?" · %"+(q.prog||0):""),id:q.id})});
   (db.talep||[]).forEach(r=>{if(!TQ_DONE(r.durum)&&/^\d{4}-\d\d-\d\d$/.test(r.termin||"")&&r.termin<=lim)out.push({ty:"q",d:r.termin,title:r.malz||r.no||"Talep",sub:[r.no,r.proje,r.miktar?tqMQ(r.miktar)+" "+(r.birim||""):""].filter(Boolean).join(" · "),id:r.id})});
   (db.goals||[]).forEach(g=>{if(!g.done&&g.end&&g.end<=lim&&g.end>=addD(-30))out.push({ty:"g",d:g.end,title:g.title,sub:"Hedef · %"+Math.round(glProg(g)*100),id:g.id})});
@@ -4927,6 +5091,338 @@ function nfEvDefault(){const d=nfGet().evRem.def,s=$("#eHat");if(!s)return;if(![
 nfEvDefault();
 setInterval(()=>{if($("#bildirim.on")&&!document.hidden)nfUpDraw()},60000);
 GS_CMD.push({t:"Bildirimler",k:"bildirim hatırlatma ntfy",fn:()=>go("bildirim")});
+
+/* ===== KANBAN panosu =====
+   Görevler sayfasını değiştirmez; aynı görevleri durumlarına göre kartlar halinde gösterir. */
+let kbV=(()=>{const d={q:"",p:"",pj:"",l:"",pas:false,dr:"30",age:true,cl:{},lim:{}};try{const o=Object.assign(d,JSON.parse(localStorage.getItem("kbView")||"{}"));if(!o.cl||typeof o.cl!=="object")o.cl={};if(!o.lim||typeof o.lim!=="object")o.lim={};return o}catch(e){return d}})();
+/* sütunda gösterilecek kart sayısı: Tamamlandı 8, diğerleri 20; "daha fazla" ile uzar, "kısalt" ile geri döner */
+const kbDefLim=k=>k==="tam"?8:20,kbLim=k=>+kbV.lim[k]||kbDefLim(k);
+/* kart yaşlanması: kart bu sütunda kaç gündür duruyor (son taşınma, yoksa oluşturulma tarihinden) */
+function kbAge(t){if(t.done)return 0;const s=t.ksAt||t.created||0;return s?Math.floor((Date.now()-s)/864e5):0}
+const kbVS=()=>lsSet("kbView",JSON.stringify(kbV));
+let kbDrag=null,kbQT=0;
+function kbTasks(){
+  const q=gsN(kbV.q||"").split(/\s+/).filter(Boolean),td=todayS(),lim=kbV.dr==="all"?0:Date.now()-(+kbV.dr||30)*864e5;
+  return db.tasks.filter(t=>{
+    if(t.pas&&!kbV.pas)return false;
+    if(kbV.p&&(kbV.p==="__none"?t.person:t.person!==kbV.p))return false;
+    if(kbV.pj&&(kbV.pj==="__none"?t.proj:t.proj!==kbV.pj))return false;
+    if(kbV.l&&tlOf(t)!==kbV.l)return false;
+    if(t.done&&lim&&(t.doneAt||0)<lim)return false;
+    if(q.length){const h=gsN([t.title,t.note,t.person,listName(tlOf(t)),(db.projects.find(x=>x.id===t.proj)||{}).name,(t.steps||[]).map(x=>x.t).join(" ")].join(" "));if(!q.every(x=>h.includes(x)))return false}
+    return true});
+}
+function kbCard(t){
+  const td=todayS(),late=!t.done&&t.due&&t.due<td,m=[],s=t.steps||[],sd=s.filter(x=>x.done).length;
+  const pj=t.proj&&db.projects.find(x=>x.id===t.proj);
+  if(pj)m.push(`<span class="kb-pj" style="--pc:${pColor(pj)}" title="Proje">▤ ${esc(pj.name||"Proje")}</span>`);
+  if(t.person)m.push(`<span class="kb-ps" title="Atanan kişi">${paBadge(t.person)} ${esc(t.person)}</span>`);
+  const dt=[];
+  if(t.start&&t.start>td)dt.push(`<span title="Başlangıç">▶ ${esc(dlabel(t.start))}</span>`);
+  if(t.due)dt.push(`<span class="${late?"od":t.due===td?"tdy":""}" title="Son tarih">▦ ${esc(late?fD(t.due)+" · "+(dN(td)-dN(t.due))+" gün gecikti":dlabel(t.due))}</span>`);
+  if(t.done&&t.doneAt)dt.push(`<span title="Tamamlanma">✓ ${esc(new Date(t.doneAt).toLocaleDateString("tr-TR",{day:"numeric",month:"short"}))}</span>`);
+  if(t.rem)dt.push('<span title="Anımsatıcı">🔔</span>');if(t.repeat)dt.push('<span title="Tekrarlı">↻</span>');if(t.note)dt.push('<span title="Not var">▤</span>');
+  const ag=kbV.age?kbAge(t):0,agc=ag>=14?"a3":ag>=7?"a2":ag>=3?"a1":"";
+  if(ag>=1)dt.push(`<span class="kb-age ${agc}" title="Bu sütunda ${ag} gündür bekliyor${ag>=14?" · uzun süredir hareketsiz":ag>=7?" · bir haftayı geçti":""}">⏳ ${ag} gün</span>`);
+  return `<div class="kb-card ${late?"late":""} ${t.pas?"pas":""} ${t.done?"dn":""} ${agc?"age-"+agc:""}" draggable="true" data-kbid="${t.id}" tabindex="0" role="button" aria-label="${esc(t.title)}"${pj?` style="--pc:${pColor(pj)}"`:""}>
+    <div class="kb-ct"><span class="kb-tt">${t.star?'<span class="kb-star">★</span> ':""}${esc(t.title)}</span><button type="button" class="kb-mn" data-kbmn="${t.id}" aria-label="Kart menüsü" title="Taşı / işlemler">⋯</button></div>
+    ${m.length?`<div class="kb-m">${m.join("")}</div>`:""}
+    <div class="kb-d"><span class="kb-ls">${esc(listName(tlOf(t)))}</span>${dt.join("")}${t.pas?'<span class="pas-tag">⏸ Pasif</span>':""}</div>
+    ${s.length?`<div class="kb-pr" title="${sd}/${s.length} adım"><i style="width:${Math.round(sd/s.length*100)}%"></i></div><small class="kb-prn">${sd}/${s.length} adım</small>`:""}
+  </div>`;
+}
+function kbRender(){
+  const box=$("#kbBoard");if(!box)return;
+  const a=document.activeElement;
+  if(a&&$("#kanban").contains(a)&&a.matches("input[data-kbadd]")&&a.value)return; /* yeni kart yazarken bozma */
+  const fk=a&&a.id&&$("#kbBar").contains(a)?{id:a.id,s:a.selectionStart}:null;
+  const ppl=people(),T=kbTasks(),td=todayS();
+  const lists=[...new Set(db.tasks.map(tlOf))];
+  $("#kbBar").innerHTML=`<input type="search" id="kbQ" placeholder="Kartlarda ara…" value="${esc(kbV.q)}" aria-label="Kartlarda ara">
+   <select id="kbP" aria-label="Kişi"><option value="">👤 Tüm kişiler</option><option value="__none" ${kbV.p==="__none"?"selected":""}>Kişi atanmamış</option>${ppl.map(x=>`<option ${kbV.p===x?"selected":""} value="${esc(x)}">${esc(x)}</option>`).join("")}</select>
+   <select id="kbPj" aria-label="Proje"><option value="">▤ Tüm projeler</option><option value="__none" ${kbV.pj==="__none"?"selected":""}>Projesiz</option>${db.projects.map(q=>`<option ${kbV.pj===q.id?"selected":""} value="${q.id}">${esc(q.name||"Adsız proje")}</option>`).join("")}</select>
+   <select id="kbL" aria-label="Liste"><option value="">☰ Tüm listeler</option>${lists.map(l=>`<option ${kbV.l===l?"selected":""} value="${esc(l)}">${esc(listName(l))}</option>`).join("")}</select>
+   <select id="kbDr" aria-label="Tamamlananlar"><option value="7" ${kbV.dr==="7"?"selected":""}>✓ Son 7 gün</option><option value="30" ${kbV.dr==="30"?"selected":""}>✓ Son 30 gün</option><option value="all" ${kbV.dr==="all"?"selected":""}>✓ Tüm tamamlananlar</option></select>
+   <label class="kb-chk"><input type="checkbox" id="kbPas" ${kbV.pas?"checked":""}> Pasifleri göster</label>
+   <label class="kb-chk" title="Kartın sütunda kaç gündür beklediğini gösterir; 7 günü geçen kart turuncu, 14 günü geçen kart soluk ve kırmızı olur"><input type="checkbox" id="kbAgeC" ${kbV.age?"checked":""}> Kart yaşlanması</label>
+   ${kbV.q||kbV.p||kbV.pj||kbV.l?'<button type="button" class="btn g" id="kbClr">✕ Filtreleri temizle</button>':""}`;
+  if(fk){const n=$("#"+fk.id);if(n){n.focus();try{if(fk.s!=null)n.setSelectionRange(fk.s,fk.s)}catch(e){}}}
+  const C=kbColsRaw(),by={};C.forEach(c=>by[c.id]=[]);T.forEach(t=>by[kbSt(t)].push(t));
+  const so=(x,y)=>(y.star?1:0)-(x.star?1:0)||((x.due&&x.due<td)?0:1)-((y.due&&y.due<td)?0:1)||(x.due||"9").localeCompare(y.due||"9")||(y.created||0)-(x.created||0);
+  C.forEach(c=>{if(c.id!=="tam")by[c.id].sort(so)});by.tam.sort((x,y)=>(y.doneAt||0)-(x.doneAt||0));
+  const hint={bas:"Yeni görevler buraya düşer",dev:"Üzerinde çalıştıkların",ert:"Bekletilenler",tam:kbV.dr==="all"?"Tüm tamamlananlar":"Son "+kbV.dr+" gün"};
+  box.style.gridTemplateColumns=C.map(c=>kbV.cl[c.id]?"52px":"minmax(265px,1fr)").join(" ")+" 150px";
+  box.innerHTML=C.map(({id:k,n,c})=>kbV.cl[k]?`<div class="kb-col kb-colx" data-kbcol="${k}" style="--kc:${esc(c)}"><button type="button" class="kb-xb" data-kbcl="${k}" title="${esc(n)} sütununu genişlet" aria-label="${esc(n)} sütununu genişlet"><span class="kb-n">${by[k].length}</span><span class="kb-xt">${esc(n)}</span><span aria-hidden="true">⇥</span></button></div>`:`<div class="kb-col" data-kbcol="${k}" style="--kc:${esc(c)}">
+    <div class="kb-ch"><b data-kbren="${k}" title="${esc(n)} · yeniden adlandırmak için çift tıkla">${esc(n)}</b><span class="kb-n">${by[k].length}</span><span class="kb-chs"></span>${k!=="tam"?`<button type="button" class="kb-plus" data-kbnew="${k}" title="${esc(n)} sütununa ayrıntılı görev ekle" aria-label="${esc(n)} sütununa görev ekle">＋</button>`:""}<button type="button" class="kb-cl" data-kbcl="${k}" title="Sütunu daralt" aria-label="${esc(n)} sütununu daralt">⇤</button><button type="button" class="kb-cm" data-kbcm="${k}" title="Sütun ayarları" aria-label="${esc(n)} sütun ayarları">⋯</button></div><small class="kb-hint">${hint[k]||(k==="bas"||k==="tam"?"":"Kendi sütunun")}</small>
+    ${k!=="tam"?`<input type="text" class="kb-add" data-kbadd="${k}" placeholder="＋ Kart ekle (ör. yarın @Ahmet teklif)" aria-label="${esc(n)} sütununa görev ekle" autocomplete="off">`:""}
+    <div class="kb-list">${by[k].slice(0,kbLim(k)).map(kbCard).join("")||`<div class="kb-empty">${k==="bas"?"Başlamamış görev yok":k==="tam"?"Tamamlanan yok":"Kartı buraya sürükle"}</div>`}</div>
+    ${by[k].length>kbDefLim(k)?`<div class="kb-more">${by[k].length>kbLim(k)?`<button type="button" data-kbmore="${k}" data-n="20">＋ ${Math.min(20,by[k].length-kbLim(k))} kart daha</button><button type="button" data-kbmore="${k}" data-n="all">Tümü (${by[k].length})</button>`:""}${kbLim(k)>kbDefLim(k)?`<button type="button" data-kbmore="${k}" data-n="less">▲ Kısalt</button>`:""}<small>${Math.min(kbLim(k),by[k].length)}/${by[k].length}</small></div>`:""}
+  </div>`).join("")+`<button type="button" class="kb-newcol" id="kbAddCol" title="Yeni sütun ekle (ör. Devam ediyor 2)"><b>＋</b><span>Sütun ekle</span></button>`;
+}
+const KB_PAL=["#2a6bd6","#7b4ee0","#0f8b8d","#d98a00","#e05a2b","#c2366b","#4a8a2a","#6b7a8a"],KB_PALN={"#2a6bd6":"Mavi","#7b4ee0":"Mor","#0f8b8d":"Turkuaz","#d98a00":"Turuncu","#e05a2b":"Kiremit","#c2366b":"Pembe","#4a8a2a":"Yeşil","#6b7a8a":"Gri","#7a8794":"Gri (varsayılan)","#2e9d5b":"Yeşil (varsayılan)"};
+function kbSaveCols(mid){db.settings.kbCols=mid.map(x=>({id:x.id,n:x.n,c:x.c}));cfgTouch();save()}
+function kbMid(){return kbColsRaw().slice(1,-1)}
+function kbAddCol(){
+  const mid=kbMid(),base="Devam ediyor",bl=base.toLocaleLowerCase("tr");
+  let k=2;while(mid.some(x=>x.n.toLocaleLowerCase("tr")===bl+" "+k))k++;
+  const nm=prompt("Yeni sütunun adı:",base+" "+k);if(nm==null)return;const n=nm.trim().slice(0,40);if(!n)return toast("Sütun adı boş olamaz.");
+  /* "Devam ediyor 2" gibi bir ad, son "Devam ediyor…" sütununun hemen sağına; diğerleri Tamamlandı'nın soluna eklenir */
+  const pre=n.replace(/\s*\d+$/,"").toLocaleLowerCase("tr");let at=-1;mid.forEach((x,j)=>{if(x.n.replace(/\s*\d+$/,"").toLocaleLowerCase("tr")===pre)at=j});
+  const used=new Set(kbColsRaw().map(x=>x.c)),nc={id:"c_"+uid(),n,c:KB_PAL.find(x=>!used.has(x))||KB_PAL[mid.length%KB_PAL.length]};
+  if(at>=0)mid.splice(at+1,0,nc);else mid.push(nc);kbSaveCols(mid);toast(`"${n}" sütunu eklendi. Sütun menüsünden (⋯) renk, sıra ve adı değiştirebilirsin.`);
+  setTimeout(()=>{const b=$("#kbBoard");if(b)b.scrollTo({left:b.scrollWidth,behavior:"smooth"})},50);
+}
+function kbRenCol(id){
+  if(id==="bas"||id==="tam"){const fx=db.settings.kbFix||{},c=kbColsRaw().find(x=>x.id===id),nm=prompt("Sütunun yeni adı:",c.n);if(nm==null||!nm.trim())return;db.settings.kbFix={...fx,[id]:{...(fx[id]||{}),n:nm.trim().slice(0,40)}};cfgTouch();save();return}
+  const mid=kbMid(),c=mid.find(x=>x.id===id);if(!c)return;const nm=prompt("Sütunun yeni adı:",c.n);if(nm==null||!nm.trim())return;c.n=nm.trim().slice(0,40);kbSaveCols(mid);
+}
+function kbColMenu(id,x,y){
+  const all=kbColsRaw(),c=all.find(q=>q.id===id);if(!c)return;const fixed=id==="bas"||id==="tam",mid=kbMid(),i=mid.findIndex(q=>q.id===id);
+  const n=db.tasks.filter(t=>kbSt(t)===id).length;
+  const color=col=>{if(fixed){const fx=db.settings.kbFix||{};db.settings.kbFix={...fx,[id]:{...(fx[id]||{}),c:col}};cfgTouch();save()}else{mid[i].c=col;kbSaveCols(mid)}};
+  ctxShow([
+    {t:kbV.cl[id]?"Sütunu genişlet":"Sütunu daralt",i:"⇤",fn:()=>{if(kbV.cl[id])delete kbV.cl[id];else kbV.cl[id]=1;kbVS();kbRender()}},
+    {t:"Gösterilen kart sayısı",i:"☰",sub:[[5,"5 kart"],[10,"10 kart"],[20,"20 kart"],[50,"50 kart"],[1e6,"Tümü"]].map(([v,l])=>({t:l,i:kbLim(id)===v?"✓":"",fn:()=>{kbV.lim[id]=v;kbVS();kbRender()}}))},
+    {t:"Yeniden adlandır",i:"✎",fn:()=>kbRenCol(id)},
+    {t:"Renk",i:"●",sub:[...KB_PAL,KB_DEF.find(d=>d.id===id)?.c].filter((v,j,a)=>v&&a.indexOf(v)===j).map(col=>({t:(KB_PALN[col]||col)+(col===c.c?" ✓":""),i:`<span style="color:${col}">⬤</span>`,html:true,fn:()=>color(col)}))},
+    ...(fixed?[]:[
+      {t:"Sola taşı",i:"←",dis:i<=0,fn:()=>{[mid[i-1],mid[i]]=[mid[i],mid[i-1]];kbSaveCols(mid)}},
+      {t:"Sağa taşı",i:"→",dis:i>=mid.length-1,fn:()=>{[mid[i+1],mid[i]]=[mid[i],mid[i+1]];kbSaveCols(mid)}},
+      {t:"Sağına yeni sütun ekle",i:"＋",fn:()=>{const nm=prompt("Yeni sütunun adı:",c.n.replace(/\s*\d+$/,"")+" "+(i+2));if(nm==null||!nm.trim())return;const used=new Set(all.map(q=>q.c));mid.splice(i+1,0,{id:"c_"+uid(),n:nm.trim().slice(0,40),c:KB_PAL.find(v=>!used.has(v))||c.c});kbSaveCols(mid)}}]),
+    ...(fixed?[{t:id==="bas"?"Sabit sütun: yeni görevler buraya düşer":"Sabit sütun: tamamlanan görevler",i:"🔒",dis:true,fn:()=>{}}]:["-",
+      {t:n?`Sütunu sil (${n} kart Başlamadı'ya taşınır)`:"Sütunu sil",i:"🗑",danger:true,fn:()=>{if(n&&!confirm(`"${c.n}" sütunu silinsin mi?\n${n} kart "${all[0].n}" sütununa taşınacak.`))return;db.tasks.forEach(t=>{if(t.ks===id)t.ks=""});kbSaveCols(mid.filter(q=>q.id!==id));toast(`"${c.n}" sütunu silindi.`)}}]),
+    "-",{t:"Varsayılan sütunlara dön",i:"↺",fn:()=>{const ids=new Set(kbMid().map(q=>q.id).filter(q=>q!=="dev"&&q!=="ert"));const m=db.tasks.filter(t=>ids.has(t.ks)).length;if(!confirm("Sütunlar varsayılana (Başlamadı · Devam ediyor · Ertelendi · Tamamlandı) dönsün mü?"+(m?`\n${m} kart Başlamadı'ya taşınacak.`:"")))return;db.tasks.forEach(t=>{if(ids.has(t.ks))t.ks=""});delete db.settings.kbCols;delete db.settings.kbFix;cfgTouch();save();toast("Sütunlar varsayılana döndü.")}}
+  ],x,y);
+}
+function kbOpenNew(st){
+  openNew("task",{date:todayS(),noDue:true,ks:st||"bas",person:kbV.p&&kbV.p!=="__none"?kbV.p:"",proj:kbV.pj&&kbV.pj!=="__none"?kbV.pj:"",list:kbV.l&&db.lists.some(l=>l.id===kbV.l)?kbV.l:"tasks"});
+}
+function kbAdd(st,raw){
+  const v=String(raw||"").trim();if(!v)return false;const p=qaParse(v),title=p.title||v;
+  const t={id:uid(),title,list:p.list||(kbV.l&&!SMART.includes(kbV.l)&&!String(kbV.l).startsWith("person:")?kbV.l:"tasks"),person:p.person||(kbV.p&&kbV.p!=="__none"?kbV.p:""),start:todayS(),due:p.date||"",rem:p.date&&p.time?p.date+"T"+p.time:"",repeat:p.repeat||"",done:false,star:p.star,steps:[],note:"",myday:"",created:Date.now(),ks:st==="bas"||st==="tam"?"":st};
+  if(kbV.pj&&kbV.pj!=="__none")t.proj=kbV.pj;
+  if(t.repeat==="monthly"&&t.due)t.mday=+t.due.slice(8,10);
+  db.tasks.unshift(t);save();return true;
+}
+$("#kanban").addEventListener("click",e=>{
+  const t=e.target;let x;
+  if(t.id==="kbClr"){kbV.q="";kbV.p="";kbV.pj="";kbV.l="";kbVS();kbRender();return}
+  if(t.closest("#kbAddCol")||t.id==="kbAddColH"){kbAddCol();return}
+  if(x=t.closest("[data-kbcl]")){const k=x.dataset.kbcl;if(kbV.cl[k])delete kbV.cl[k];else kbV.cl[k]=1;kbVS();kbRender();return}
+  if(x=t.closest("[data-kbmore]")){const k=x.dataset.kbmore,n=x.dataset.n;if(n==="less")delete kbV.lim[k];else kbV.lim[k]=n==="all"?1e6:kbLim(k)+20;kbVS();kbRender();return}
+  if(x=t.closest("[data-kbcm]")){const r=x.getBoundingClientRect();kbColMenu(x.dataset.kbcm,r.left,r.bottom+4);return}
+  if(t.id==="kbNew"||t.closest("[data-kbnew]")){const b=t.closest("[data-kbnew]");kbOpenNew(b?b.dataset.kbnew:"bas");return}
+  if(x=t.closest("[data-kbmn]")){const r=x.getBoundingClientRect();const it=cxTaskMenu(x.dataset.kbmn,true);if(it)ctxShow([...kbCols().map(([k,n])=>({t:"Taşı: "+n,i:kbSt(db.tasks.find(y=>y.id===x.dataset.kbmn)||{})===k?"✓":"→",dis:kbSt(db.tasks.find(y=>y.id===x.dataset.kbmn)||{})===k,fn:()=>kbMove(x.dataset.kbmn,k)})),"-",...it.filter(i=>!(i&&i.t==="Kanban durumu"))],r.left,r.bottom+4);return}
+  if(x=t.closest("[data-kbid]")){openTask(x.dataset.kbid);return}
+});
+$("#kanban").addEventListener("dblclick",e=>{const b=e.target.closest("[data-kbren]");if(b)kbRenCol(b.dataset.kbren)});
+$("#kanban").addEventListener("keydown",e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.kbadd&&e.key==="Enter"&&!e.isComposing){e.preventDefault();const st=t.dataset.kbadd,v=t.value;t.value="";if(kbAdd(st,v)){const n=$(`[data-kbadd="${st}"]`);if(n)n.focus()}return}
+  if(t.dataset&&t.dataset.kbadd&&e.key==="Escape"){t.value="";t.blur();return}
+  if(t.classList&&t.classList.contains("kb-card")){
+    if(e.key==="Enter"){e.preventDefault();openTask(t.dataset.kbid);return}
+    const i=kbCols().findIndex(c=>c[0]===kbSt(db.tasks.find(y=>y.id===t.dataset.kbid)||{}));
+    if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&i>=0){e.preventDefault();const j=i+(e.key==="ArrowRight"?1:-1);if(j>=0&&j<kbCols().length){const id=t.dataset.kbid;kbMove(id,kbCols()[j][0]);setTimeout(()=>{const c=$(`[data-kbid="${id}"]`);if(c)c.focus()},0)}}
+  }
+});
+$("#kanban").addEventListener("input",e=>{const t=e.target;if(t.id==="kbQ"){kbV.q=t.value;kbVS();clearTimeout(kbQT);kbQT=setTimeout(kbRender,200)}});
+$("#kanban").addEventListener("change",e=>{const t=e.target,m={kbP:"p",kbPj:"pj",kbL:"l",kbDr:"dr"};if(m[t.id]){kbV[m[t.id]]=t.value;kbVS();kbRender()}else if(t.id==="kbPas"){kbV.pas=t.checked;kbVS();kbRender()}else if(t.id==="kbAgeC"){kbV.age=t.checked;kbVS();kbRender()}});
+$("#kanban").addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.kbadd&&!e.target.value)setTimeout(()=>{if($("#kanban.on")&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.kbadd))kbRender()},0)});
+/* sürükle-bırak (fare); dokunmatikte basılı tutup sürükleme */
+$("#kanban").addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest("[data-kbid]");if(!c)return;kbDrag=c.dataset.kbid;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",kbDrag)}catch(x){}setTimeout(()=>c.classList.add("drag"),0)});
+$("#kanban").addEventListener("dragend",e=>{kbDrag=null;$$("#kanban .drag,#kanban .over").forEach(x=>x.classList.remove("drag","over"))});
+$("#kanban").addEventListener("dragover",e=>{const c=e.target.closest&&e.target.closest("[data-kbcol]");if(!c||!kbDrag)return;e.preventDefault();e.dataTransfer.dropEffect="move";$$("#kanban .kb-col.over").forEach(x=>{if(x!==c)x.classList.remove("over")});c.classList.add("over")});
+$("#kanban").addEventListener("dragleave",e=>{const c=e.target.closest&&e.target.closest("[data-kbcol]");if(c&&!c.contains(e.relatedTarget))c.classList.remove("over")});
+$("#kanban").addEventListener("drop",e=>{const c=e.target.closest&&e.target.closest("[data-kbcol]");if(!c||!kbDrag)return;e.preventDefault();const id=kbDrag;kbDrag=null;c.classList.remove("over");kbMove(id,c.dataset.kbcol)});
+(()=>{let tp=null;
+  $("#kanban").addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")return;const c=e.target.closest("[data-kbid]");if(!c||e.target.closest("[data-kbmn]"))return;
+    tp={id:c.dataset.kbid,c,x:e.clientX,y:e.clientY,on:false,tm:setTimeout(()=>{if(tp){tp.on=true;c.classList.add("drag");if(navigator.vibrate)navigator.vibrate(15)}},380)}});
+  addEventListener("pointermove",e=>{if(!tp)return;if(!tp.on){if(Math.hypot(e.clientX-tp.x,e.clientY-tp.y)>10){clearTimeout(tp.tm);tp=null}return}
+    e.preventDefault();const el=document.elementFromPoint(e.clientX,e.clientY),col=el&&el.closest("[data-kbcol]");$$("#kanban .kb-col.over").forEach(x=>{if(x!==col)x.classList.remove("over")});if(col)col.classList.add("over")},{passive:false});
+  addEventListener("pointerup",e=>{if(!tp)return;clearTimeout(tp.tm);const d=tp;tp=null;if(!d.on)return;d.c.classList.remove("drag");const el=document.elementFromPoint(e.clientX,e.clientY),col=el&&el.closest("[data-kbcol]");$$("#kanban .kb-col.over").forEach(x=>x.classList.remove("over"));if(col)kbMove(d.id,col.dataset.kbcol);e.preventDefault()});
+  addEventListener("pointercancel",()=>{if(tp){clearTimeout(tp.tm);tp.c.classList.remove("drag");tp=null}});
+})();
+GS_CMD.push({t:"Kanban panosu",k:"kanban pano kart durum başlamadı devam ertelendi",fn:()=>go("kanban")});
+
+/* ===== RAPORLAR =====
+   Görevler, talepler ve projeler üzerinden dönemsel raporlar. Hesaplar yalnızca mevcut veriden yapılır, hiçbir şey değiştirmez. */
+let rpV=(()=>{const d={tab:"ozet",per:"30",from:"",to:"",pj:"",p:""};try{return Object.assign(d,JSON.parse(localStorage.getItem("rpView")||"{}"))}catch(e){return d}})();
+const rpVS=()=>lsSet("rpView",JSON.stringify(rpV));
+const RP_PER=[["w","Bu hafta"],["m","Bu ay"],["30","Son 30 gün"],["90","Son 90 gün"],["y","Bu yıl"],["all","Tüm zamanlar"],["c","Özel aralık"]];
+const rpIso=ts=>ts?iso(new Date(ts)):"";
+function rpRange(){
+  const td=todayS(),n=new Date();let f;
+  if(rpV.per==="w"){const d=new Date(n);d.setDate(d.getDate()-((d.getDay()+6)%7));f=iso(d)}
+  else if(rpV.per==="m")f=td.slice(0,8)+"01";
+  else if(rpV.per==="y")f=td.slice(0,5)+"01-01";
+  else if(rpV.per==="all"){const ds=[...db.tasks.map(t=>rpIso(t.created)),...(db.talep||[]).map(r=>/^\d{4}-\d\d-\d\d$/.test(r.tarih||"")?r.tarih:""),...db.projects.map(q=>q.start||"")].filter(Boolean).sort();f=ds[0]||td}
+  else if(rpV.per==="c"){f=/^\d{4}-\d\d-\d\d$/.test(rpV.from)?rpV.from:addD(-29);const t=/^\d{4}-\d\d-\d\d$/.test(rpV.to)?rpV.to:td;return f<=t?[f,t]:[t,f]}
+  else f=addD(-(+rpV.per||30)+1);
+  return[f,td];
+}
+const rpIn=(d,R)=>!!d&&d>=R[0]&&d<=R[1];
+/* talepteki PROJE metnini projeye bağla: ad aynıysa ya da biri ötekinin başıysa (ör. "PRES-01" ↔ "PRES-01 Hidrolik pres") */
+function rpPjOfTalep(r){const b=gsN(r.proje||"").trim();if(!b)return null;let hit=null;db.projects.forEach(q=>{const a=gsN(q.name||"").trim();if(!a||hit)return;if(a===b||a.startsWith(b+" ")||a.startsWith(b+"-")||b.startsWith(a))hit=q});return hit}
+function rpData(){
+  const R=rpRange(),td=todayS(),pj=rpV.pj,per=rpV.p;
+  const T=db.tasks.filter(t=>(!pj||(pj==="__none"?!t.proj:t.proj===pj))&&(!per||(per==="__none"?!t.person:t.person===per)));
+  const comp=[];T.forEach(t=>{if(t.done&&t.doneAt)comp.push({t,ts:t.doneAt,rep:false});(t.dlog||[]).forEach(ts=>comp.push({t,ts,rep:true}))});
+  const compR=comp.filter(c=>rpIn(rpIso(c.ts),R));
+  const created=T.filter(t=>rpIn(rpIso(t.created),R));
+  const open=T.filter(t=>!t.done&&!t.pas),late=open.filter(t=>t.due&&t.due<td);
+  const withDue=compR.filter(c=>!c.rep&&c.t.due),onTime=withDue.filter(c=>rpIso(c.ts)<=c.t.due);
+  const durs=compR.filter(c=>!c.rep&&c.t.created).map(c=>(c.ts-c.t.created)/864e5);
+  const Q=(db.talep||[]).filter(r=>!pj||(pj==="__none"?!rpPjOfTalep(r):(rpPjOfTalep(r)||{}).id===pj));
+  const qOpenR=Q.filter(r=>rpIn(r.tarih,R)),qDoneR=Q.filter(r=>r.durum==="Teslim alındı"&&rpIn(r.teslim,R)),qCanR=Q.filter(r=>r.durum==="İptal"&&rpIn(r.teslim,R));
+  const qOpen=Q.filter(r=>!TQ_DONE(r.durum)),qLate=qOpen.filter(r=>dN(r.termin)!=null&&r.termin<td);
+  const qWithT=qDoneR.filter(r=>dN(r.termin)!=null&&dN(r.teslim)!=null),qOnTime=qWithT.filter(r=>r.teslim<=r.termin);
+  const qDur=qDoneR.filter(r=>dN(r.tarih)!=null&&dN(r.teslim)!=null).map(r=>dN(r.teslim)-dN(r.tarih));
+  const P=db.projects.filter(q=>!pj||pj==="__none"||q.id===pj);
+  return{R,td,T,comp,compR,created,open,late,withDue,onTime,durs,Q,qOpenR,qDoneR,qCanR,qOpen,qLate,qWithT,qOnTime,qDur,P};
+}
+const rpAvg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const rpPct=(a,b)=>b?Math.round(a/b*100):null;
+const rpF1=v=>v==null?"—":(Math.round(v*10)/10).toLocaleString("tr-TR");
+/* zaman kovaları: 62 günden kısa aralıkta haftalık, uzunsa aylık */
+function rpBuckets(R){
+  const span=dN(R[1])-dN(R[0]),out=[];
+  if(span<=62){let d=new Date(R[0]+"T00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));
+    while(iso(d)<=R[1]){const a=iso(d),e=new Date(d);e.setDate(e.getDate()+6);out.push({a,b:iso(e),l:d.toLocaleDateString("tr-TR",{day:"numeric",month:"short"}),tl:d.toLocaleDateString("tr-TR",{day:"numeric",month:"long"})+" haftası"});d.setDate(d.getDate()+7)}}
+  else{let d=new Date(R[0].slice(0,8)+"01T00:00");while(iso(d)<=R[1]){const a=iso(d),e=new Date(d.getFullYear(),d.getMonth()+1,0);out.push({a,b:iso(e),l:d.toLocaleDateString("tr-TR",{month:"short",year:span>365?"2-digit":undefined}),tl:d.toLocaleDateString("tr-TR",{month:"long",year:"numeric"})});d=new Date(d.getFullYear(),d.getMonth()+1,1)}}
+  return out;
+}
+const rpBk=(bs,d)=>bs.findIndex(b=>d>=b.a&&d<=b.b);
+/* --- grafik parçaları (düz HTML; renk = kimlik, metin = metin rengi) --- */
+const RP_S1="var(--rp1)",RP_S2="var(--rp2)",RP_BAD="var(--bad)";
+function rpLegend(series){return series.length>1?`<div class="rp-lg">${series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join("")}</div>`:""}
+function rpCol(bs,series,unit){
+  const mx=Math.max(1,...bs.map(b=>Math.max(...b.v))),nice=mx<=5?5:mx<=10?10:Math.ceil(mx/5)*5,peak=bs.reduce((m,b,i)=>Math.max(...b.v)>Math.max(...bs[m].v)?i:m,0);
+  const grid=[0,.5,1].map(f=>`<div class="rp-gl" style="bottom:${f*100}%"><span>${Math.round(nice*f)}</span></div>`).join("");
+  return `${rpLegend(series)}<div class="rp-cc"><div class="rp-plot">${grid}<div class="rp-grps">${bs.map((b,i)=>`<div class="rp-grp" data-tip="${esc(b.tl+": "+series.map((s,j)=>s.n+" "+b.v[j]).join(" · ")+(unit?" "+unit:""))}">${b.v.map((v,j)=>`<i style="height:${v/nice*100}%;background:${series[j].c}">${i===peak&&v===Math.max(...b.v)&&v>0?`<em>${v}</em>`:""}</i>`).join("")}</div>`).join("")}</div></div><div class="rp-xl">${bs.map((b,i)=>`<span>${bs.length>14&&i%2?"":esc(b.l)}</span>`).join("")}</div></div>`;
+}
+function rpHBar(rows,series,o){
+  o=o||{};if(!rows.length)return `<div class="rp-empty">${o.empty||"Veri yok."}</div>`;
+  const mx=Math.max(1,...rows.map(r=>r.v.reduce((a,b)=>a+b,0)));
+  return `${rpLegend(series)}<div class="rp-hb">${rows.map(r=>{const tot=r.v.reduce((a,b)=>a+b,0);return `<div class="rp-hr" data-tip="${esc(r.l+": "+series.map((s,j)=>s.n+" "+r.v[j]).filter((x,j)=>series.length===1||r.v[j]).join(" · "))}"><span class="rp-hl" title="${esc(r.l)}">${r.dot?`<i class="rp-dot" style="background:${r.dot}"></i>`:""}${esc(r.l)}</span><span class="rp-ht"><span class="rp-hs">${r.v.map((v,j)=>v?`<i style="width:${v/mx*100}%;background:${r.c&&series.length===1?r.c:series[j].c}"></i>`:"").join("")}</span><b>${tot}${r.x?` <small>${esc(r.x)}</small>`:""}</b></span></div>`}).join("")}</div>`;
+}
+const rpTile=(v,l,s,c)=>`<div class="rp-tile ${c||""}"><b>${v}</b><span>${l}</span>${s?`<small>${s}</small>`:""}</div>`;
+function rpTable(head,rows,o){
+  o=o||{};if(!rows.length)return `<div class="rp-empty">${o.empty||"Kayıt yok."}</div>`;const lim=o.lim||15,id=o.id||"",all=rpV["x_"+id];
+  const show=all?rows:rows.slice(0,lim);
+  return `<div class="rp-tw"><table class="rp-t"><thead><tr>${head.map(h=>`<th class="${h[1]||""}">${esc(h[0])}</th>`).join("")}</tr></thead><tbody>${show.map(r=>`<tr ${r.attr||""}>${r.c.map((c,i)=>`<td class="${head[i][1]||""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${rows.length>lim?`<div class="rp-more"><button type="button" class="btn g" data-rpx="${id}">${all?"▲ Kısalt":"Tümünü göster ("+rows.length+")"}</button><span class="tag">${show.length} / ${rows.length}</span></div>`:""}`;
+}
+const rpBox=(t,body,sub,cls)=>`<div class="box rp-box ${cls||""}"><div class="rp-bh"><h3>${t}</h3>${sub?`<small>${sub}</small>`:""}</div>${body}</div>`;
+const rpPjName=id=>{const q=db.projects.find(x=>x.id===id);return q?q.name||"Adsız proje":""};
+/* proje durumu: süre ilerlemesi ile iş ilerlemesi karşılaştırılır */
+function rpPjSt(q,td){
+  const s=dN(q.start),e=dN(q.end),now=dN(td),prog=+q.prog||0;
+  const tp=s!=null&&e!=null&&e>s?Math.max(0,Math.min(100,Math.round((now-s)/(e-s)*100))):null;
+  if(q.done)return{k:"done",l:"✔ Tamamlandı",tp,prog};
+  if(e!=null&&e<now)return{k:"bad",l:"⛔ Gecikmiş",tp,prog};
+  if(tp!=null&&tp-prog>=20)return{k:"warn",l:"⚠ Riskli",tp,prog};
+  return{k:"ok",l:"✓ Zamanında",tp,prog};
+}
+function rpTaskRows(D){return D.late.slice().sort((a,b)=>a.due.localeCompare(b.due)).map(t=>({attr:`data-rpt="${t.id}"`,c:[esc(t.title),esc(t.person||"—"),esc(rpPjName(t.proj)||"—"),esc(fD(t.due)),`<b class="rp-bad">${dN(D.td)-dN(t.due)} gün</b>`]}))}
+function rpRender(){
+  const box=$("#rpBody");if(!box)return;const D=rpData(),R=D.R,bs=rpBuckets(R),td=D.td,tab=rpV.tab;
+  const fk=document.activeElement&&$("#rpBar").contains(document.activeElement)?document.activeElement.id:"";
+  $("#rpBar").innerHTML=`<select id="rpPer" aria-label="Dönem">${RP_PER.map(([k,l])=>`<option value="${k}" ${rpV.per===k?"selected":""}>${l}</option>`).join("")}</select>
+    ${rpV.per==="c"?`<label class="rp-dl">Başlangıç<input type="date" id="rpFrom" value="${esc(R[0])}"></label><label class="rp-dl">Bitiş<input type="date" id="rpTo" value="${esc(R[1])}"></label>`:""}
+    <select id="rpPj" aria-label="Proje"><option value="">▤ Tüm projeler</option><option value="__none" ${rpV.pj==="__none"?"selected":""}>Projesiz</option>${db.projects.map(q=>`<option value="${q.id}" ${rpV.pj===q.id?"selected":""}>${esc(q.name||"Adsız proje")}</option>`).join("")}</select>
+    <select id="rpP" aria-label="Kişi" title="Kişi filtresi yalnızca görevlere uygulanır"><option value="">👤 Tüm kişiler</option><option value="__none" ${rpV.p==="__none"?"selected":""}>Kişi atanmamış</option>${people().map(x=>`<option ${rpV.p===x?"selected":""} value="${esc(x)}">${esc(x)}</option>`).join("")}</select>
+    <span class="tag rp-rng">${esc(fD(R[0]))} – ${esc(fD(R[1]))}</span><span class="sp"></span>
+    <button class="btn g" type="button" id="rpXls" title="Bu sekmenin verisini Excel'e aktar">⇩ Excel</button><button class="btn g" type="button" id="rpPrint" title="Bu raporu yazdır ya da PDF olarak kaydet">⎙ Yazdır / PDF</button>`;
+  if(fk){const n=$("#"+fk);if(n)n.focus()}
+  $$("#rpTabs [data-rpt-tab]").forEach(b=>b.classList.toggle("on",b.dataset.rptTab===tab));
+  let h="";
+  const doneBk=bs.map(b=>({...b,v:[D.compR.filter(c=>rpBk([b],rpIso(c.ts))===0).length]}));
+  if(tab==="ozet"){
+    const pst=D.P.filter(q=>!q.done).map(q=>rpPjSt(q,td)),risk=pst.filter(x=>x.k==="warn"||x.k==="bad").length;
+    h+=`<div class="rp-tiles">${rpTile(D.compR.length,"tamamlanan görev","dönem içinde")}${rpTile(D.late.length,"geciken görev","şu an",D.late.length?"bad":"")}${rpTile(D.qOpenR.length,"açılan talep","dönem içinde")}${rpTile(D.qDoneR.length,"teslim alınan talep","dönem içinde")}${rpTile(D.qLate.length,"termini geçen talep","şu an",D.qLate.length?"bad":"")}${rpTile(D.P.filter(q=>!q.done).length,"aktif proje",risk?risk+" tanesi riskli ya da gecikmiş":"hepsi yolunda",risk?"warn":"")}</div>`;
+    h+=`<div class="rp-g2">${rpBox("Tamamlanan görevler",rpCol(doneBk,[{n:"Tamamlanan",c:RP_S1}],"görev"),bs.length&&dN(R[1])-dN(R[0])<=62?"haftalık":"aylık")}${rpBox("Talepler: açılan ve teslim alınan",rpCol(bs.map(b=>({...b,v:[D.Q.filter(r=>r.tarih>=b.a&&r.tarih<=b.b&&rpIn(r.tarih,R)).length,D.Q.filter(r=>r.durum==="Teslim alındı"&&r.teslim>=b.a&&r.teslim<=b.b&&rpIn(r.teslim,R)).length]})),[{n:"Açılan",c:RP_S1},{n:"Teslim alınan",c:RP_S2}],"talep"),bs.length&&dN(R[1])-dN(R[0])<=62?"haftalık":"aylık")}</div>`;
+    const pm=new Map();D.open.forEach(t=>{if(!t.person)return;const o=pm.get(t.person)||[0,0];o[t.due&&t.due<td?0:1]++;pm.set(t.person,o)});
+    h+=`<div class="rp-g2">${rpBox("Kişilerdeki açık işler",rpHBar([...pm.entries()].map(([l,v])=>({l,v})).sort((a,b)=>(b.v[0]+b.v[1])-(a.v[0]+a.v[1])).slice(0,10),[{n:"Geciken",c:RP_BAD},{n:"Zamanında",c:RP_S1}],{empty:"Atanmış açık görev yok."}),"şu an")}${rpBox("Proje durumu",D.P.filter(q=>!q.done).length?`<div class="rp-pl">${D.P.filter(q=>!q.done).map(q=>{const st=rpPjSt(q,td);return `<div class="rp-pr" data-rpp="${q.id}"><span class="rp-pn"><i class="rp-dot" style="background:${pColor(q)}"></i>${esc(q.name||"Proje")}</span>${rpBul(st)}<span class="rp-st ${st.k}">${st.l}</span></div>`}).join("")}</div>`:'<div class="rp-empty">Aktif proje yok.</div>',"iş ilerlemesi · çizgi: geçen süre")}</div>`;
+  }
+  else if(tab==="gorev"){
+    h+=`<div class="rp-tiles">${rpTile(D.created.length,"oluşturulan","dönem içinde")}${rpTile(D.compR.length,"tamamlanan","dönem içinde")}${rpTile(rpPct(D.onTime.length,D.withDue.length)==null?"—":"%"+rpPct(D.onTime.length,D.withDue.length),"zamanında tamamlanma",D.withDue.length?`son tarihli ${D.withDue.length} işten ${D.onTime.length} tanesi`:"son tarihli tamamlanan yok")}${rpTile(rpF1(rpAvg(D.durs)),"ort. tamamlama süresi (gün)","oluşturmadan bitişe")}${rpTile(D.open.length,"açık görev","şu an")}${rpTile(D.late.length,"geciken görev","şu an",D.late.length?"bad":"")}</div>`;
+    h+=`<div class="rp-g2">${rpBox("Tamamlanan görevler",rpCol(doneBk,[{n:"Tamamlanan",c:RP_S1}],"görev"),dN(R[1])-dN(R[0])<=62?"haftalık":"aylık")}${rpBox("Kanban durumuna göre açık görevler",rpHBar(kbColsRaw().filter(c=>c.id!=="tam").map(c=>({l:c.n,v:[D.open.filter(t=>kbSt(t)===c.id).length],c:c.c,dot:c.c})).filter(r=>r.v[0]),[{n:"Açık",c:RP_S1}],{empty:"Açık görev yok."}),"şu an · renk: sütun rengi")}</div>`;
+    const pm=new Map();D.open.forEach(t=>{const k=t.person||"Kişi atanmamış",o=pm.get(k)||[0,0];o[t.due&&t.due<td?0:1]++;pm.set(k,o)});
+    const jm=new Map();D.open.forEach(t=>{const k=t.proj?rpPjName(t.proj)||"Projesiz":"Projesiz",o=jm.get(k)||[0,0];o[t.due&&t.due<td?0:1]++;jm.set(k,o)});
+    const srt=m=>[...m.entries()].map(([l,v])=>({l,v})).sort((a,b)=>(b.v[0]+b.v[1])-(a.v[0]+a.v[1])).slice(0,12);
+    h+=`<div class="rp-g2">${rpBox("Kişiye göre açık görevler",rpHBar(srt(pm),[{n:"Geciken",c:RP_BAD},{n:"Zamanında",c:RP_S1}],{empty:"Açık görev yok."}),"şu an")}${rpBox("Projeye göre açık görevler",rpHBar(srt(jm),[{n:"Geciken",c:RP_BAD},{n:"Zamanında",c:RP_S1}],{empty:"Açık görev yok."}),"şu an")}</div>`;
+    h+=rpBox("Geciken görevler",rpTable([["Görev"],["Kişi"],["Proje"],["Son tarih","n"],["Gecikme","n"]],rpTaskRows(D),{id:"gl",empty:"Geciken görev yok. 👍"}),D.late.length+" görev · en eski önce");
+    const cr=D.compR.slice().sort((a,b)=>b.ts-a.ts).map(c=>{const dd=c.rep||!c.t.due?null:dN(rpIso(c.ts))-dN(c.t.due);return{attr:`data-rpt="${c.t.id}"`,c:[esc(c.t.title)+(c.rep?' <small class="tag">↻ tekrar</small>':""),esc(c.t.person||"—"),esc(rpPjName(c.t.proj)||"—"),esc(fD(rpIso(c.ts))),c.t.due&&!c.rep?esc(fD(c.t.due)):"—",dd==null?"—":dd>0?`<b class="rp-bad">+${dd} gün</b>`:'<span class="rp-ok">zamanında</span>',!c.rep&&c.t.created?rpF1((c.ts-c.t.created)/864e5)+" gün":"—"]}});
+    h+=rpBox("Dönemde tamamlananlar",rpTable([["Görev"],["Kişi"],["Proje"],["Tamamlanma","n"],["Son tarih","n"],["Durum"],["Süre","n"]],cr,{id:"gd",empty:"Bu dönemde tamamlanan görev yok."}),D.compR.length+" kayıt · en yeni önce");
+  }
+  else if(tab==="talep"){
+    h+=`<div class="rp-tiles">${rpTile(D.qOpenR.length,"açılan talep","dönem içinde")}${rpTile(D.qDoneR.length,"teslim alınan","dönem içinde")}${rpTile(rpPct(D.qOnTime.length,D.qWithT.length)==null?"—":"%"+rpPct(D.qOnTime.length,D.qWithT.length),"zamanında teslim",D.qWithT.length?`terminli ${D.qWithT.length} teslimden ${D.qOnTime.length} tanesi`:"terminli teslim yok")}${rpTile(rpF1(rpAvg(D.qDur)),"ort. teslim süresi (gün)","talep tarihinden teslime")}${rpTile(D.qOpen.length,"açık talep","şu an")}${rpTile(D.qLate.length,"termini geçen","şu an",D.qLate.length?"bad":"")}</div>`;
+    h+=rpBox("Açılan ve teslim alınan talepler",rpCol(bs.map(b=>({...b,v:[D.Q.filter(r=>r.tarih>=b.a&&r.tarih<=b.b&&rpIn(r.tarih,R)).length,D.Q.filter(r=>r.durum==="Teslim alındı"&&r.teslim>=b.a&&r.teslim<=b.b&&rpIn(r.teslim,R)).length]})),[{n:"Açılan",c:RP_S1},{n:"Teslim alınan",c:RP_S2}],"talep"),dN(R[1])-dN(R[0])<=62?"haftalık":"aylık");
+    const by=(arr,f)=>{const m=new Map();arr.forEach(r=>{const k=f(r)||"Belirtilmemiş",o=m.get(k)||[0,0];o[dN(r.termin)!=null&&r.termin<td?0:1]++;m.set(k,o)});return[...m.entries()].map(([l,v])=>({l,v})).sort((a,b)=>(b.v[0]+b.v[1])-(a.v[0]+a.v[1])).slice(0,12)};
+    const cat=new Map();D.qOpenR.forEach(r=>{const k=r.kat||"Belirtilmemiş";cat.set(k,(cat.get(k)||0)+1)});
+    h+=`<div class="rp-g2">${rpBox("Projeye göre açık talepler",rpHBar(by(D.qOpen,r=>r.proje),[{n:"Termini geçen",c:RP_BAD},{n:"Zamanında",c:RP_S1}],{empty:"Açık talep yok."}),"şu an")}${rpBox("Kategoriye göre açılan talepler",rpHBar([...cat.entries()].map(([l,v])=>({l,v:[v]})).sort((a,b)=>b.v[0]-a.v[0]).slice(0,12),[{n:"Açılan",c:RP_S1}],{empty:"Bu dönemde açılan talep yok."}),"dönem içinde")}</div>`;
+    const mk=new Map();D.qDoneR.forEach(r=>{const k=r.marka||"Belirtilmemiş",o=mk.get(k)||{n:0,ok:0,wt:0,d:[]};o.n++;if(dN(r.termin)!=null){o.wt++;if(r.teslim<=r.termin)o.ok++}if(dN(r.tarih)!=null)o.d.push(dN(r.teslim)-dN(r.tarih));mk.set(k,o)});
+    h+=`<div class="rp-g2">${rpBox("Durum dağılımı",rpHBar(TQ_ST.map(s=>({l:s,v:[D.Q.filter(r=>r.durum===s&&(TQ_DONE(s)?rpIn(r.teslim,R):true)).length]})).filter(r=>r.v[0]),[{n:"Talep",c:RP_S1}],{empty:"Talep yok."}),"açık olanlar şu an · kapananlar dönem içinde")}${rpBox("Kalite / markaya göre teslim performansı",rpTable([["Kalite / Marka"],["Teslim","n"],["Zamanında","n"],["Ort. süre","n"]],[...mk.entries()].sort((a,b)=>b[1].n-a[1].n).map(([k,o])=>({c:[esc(k),o.n,o.wt?"%"+Math.round(o.ok/o.wt*100):"—",o.d.length?rpF1(rpAvg(o.d))+" gün":"—"]})),{id:"tm",lim:8,empty:"Bu dönemde teslim alınan talep yok."}),"dönem içinde teslim alınanlar")}</div>`;
+    h+=rpBox("Termini geçen açık talepler",rpTable([["Malzeme"],["Talep no"],["Proje"],["Miktar","n"],["Termin","n"],["Gecikme","n"],["Durum"]],D.qLate.slice().sort((a,b)=>a.termin.localeCompare(b.termin)).map(r=>({attr:`data-rpq="${r.id}"`,c:[esc(r.malz||"—"),esc(r.no||"—"),esc(r.proje||"—"),esc(r.miktar?tqMQ(r.miktar)+" "+(r.birim||""):"—"),esc(fD(r.termin)),`<b class="rp-bad">${dN(td)-dN(r.termin)} gün</b>`,esc(r.durum)]})),{id:"tl",empty:"Termini geçen açık talep yok. 👍"}),D.qLate.length+" talep");
+    h+=rpBox("Dönemde teslim alınanlar",rpTable([["Malzeme"],["Proje"],["Talep tarihi","n"],["Termin","n"],["Teslim","n"],["Süre","n"],["Durum"]],D.qDoneR.slice().sort((a,b)=>b.teslim.localeCompare(a.teslim)).map(r=>{const g=dN(r.termin)!=null?dN(r.teslim)-dN(r.termin):null;return{attr:`data-rpq="${r.id}"`,c:[esc(r.malz||"—"),esc(r.proje||"—"),esc(fD(r.tarih)),esc(fD(r.termin)),esc(fD(r.teslim)),dN(r.tarih)!=null?(dN(r.teslim)-dN(r.tarih))+" gün":"—",g==null?"—":g>0?`<b class="rp-bad">termin +${g} gün</b>`:'<span class="rp-ok">zamanında</span>']}}),{id:"td",empty:"Bu dönemde teslim alınan talep yok."}),D.qDoneR.length+" talep · en yeni önce");
+  }
+  else if(tab==="proje"){
+    const act=D.P.filter(q=>!q.done),st=act.map(q=>rpPjSt(q,td));
+    h+=`<div class="rp-tiles">${rpTile(act.length,"aktif proje","şu an")}${rpTile(st.filter(x=>x.k==="ok").length,"zamanında","şu an")}${rpTile(st.filter(x=>x.k==="warn").length,"riskli","iş ilerlemesi, geçen sürenin 20 puan gerisinde",st.some(x=>x.k==="warn")?"warn":"")}${rpTile(st.filter(x=>x.k==="bad").length,"gecikmiş","bitiş tarihi geçti",st.some(x=>x.k==="bad")?"bad":"")}${rpTile(D.P.filter(q=>q.done).length,"tamamlanmış proje","toplam")}${rpTile(act.length?"%"+Math.round(rpAvg(act.map(q=>+q.prog||0))):"—","ort. ilerleme","aktif projeler")}</div>`;
+    const rows=D.P.slice().sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.end||"9").localeCompare(b.end||"9")).map(q=>{const s=rpPjSt(q,td),ts=db.tasks.filter(t=>t.proj===q.id),to=ts.filter(t=>!t.done&&!t.pas),tl=to.filter(t=>t.due&&t.due<td),qs=(db.talep||[]).filter(r=>(rpPjOfTalep(r)||{}).id===q.id),qo=qs.filter(r=>!TQ_DONE(r.durum)),ql=qo.filter(r=>dN(r.termin)!=null&&r.termin<td),kal=dN(q.end)!=null?dN(q.end)-dN(td):null;
+      return{attr:`data-rpp="${q.id}"`,c:[`<span class="rp-pn"><i class="rp-dot" style="background:${pColor(q)}"></i>${esc(q.name||"Proje")}</span>`,esc(q.client||"—"),esc(q.start?fD(q.start):"—"),esc(q.end?fD(q.end):"—"),q.done?"—":kal==null?"—":kal<0?`<b class="rp-bad">${-kal} gün geçti</b>`:kal+" gün",rpBul(s),`<span class="rp-st ${s.k}">${s.l}</span>`,`${to.length}${tl.length?` <b class="rp-bad">(${tl.length} geç)</b>`:""}`,`${qo.length}${ql.length?` <b class="rp-bad">(${ql.length} geç)</b>`:""}`]}});
+    h+=rpBox("Proje durum tablosu",rpTable([["Proje"],["Müşteri"],["Başlangıç","n"],["Bitiş","n"],["Kalan","n"],["İlerleme"],["Durum"],["Açık görev","n"],["Açık talep","n"]],rows,{id:"pt",lim:30,empty:"Proje yok."}),"İlerleme çubuğu: projede girilen %; dikey çizgi: başlangıçtan bugüne geçen süre. Talepler, PROJE alanı proje adıyla (ya da adın başıyla) eşleşince sayılır.");
+    const tm=new Map();(db.talep||[]).forEach(r=>{if(!r.proje)return;if(!rpPjOfTalep(r))tm.set(r.proje,(tm.get(r.proje)||0)+1)});
+    if(tm.size&&!rpV.pj)h+=rpBox("Projeyle eşleşmeyen talep proje adları",`<div class="rp-chips">${[...tm.entries()].sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="tag">${esc(k)} · ${v}</span>`).join("")}</div>`,"Bu adlarla bir proje açarsan ya da proje adını bu kodla başlatırsan talepleri proje satırında sayılır.");
+  }
+  box.innerHTML=h;
+}
+function rpBul(s){return `<span class="rp-bul" data-tip="İş ilerlemesi %${s.prog}${s.tp!=null?" · geçen süre %"+s.tp:""}"><i style="width:${Math.max(0,Math.min(100,s.prog))}%"></i>${s.tp!=null?`<b style="left:${s.tp}%"></b>`:""}<em>%${s.prog}</em></span>`}
+/* Excel: açık sekmenin verisi */
+function rpExport(){
+  const D=rpData(),R=D.R,td=D.td,tab=rpV.tab,nm=`Rapor_${({ozet:"Ozet",gorev:"Gorevler",talep:"Talepler",proje:"Projeler"})[tab]}_${R[0]}_${R[1]}.xlsx`;
+  if(tab==="gorev"){
+    const rows=D.T.map(t=>[t.title,listName(tlOf(t)),t.person||"",rpPjName(t.proj),(kbColsRaw().find(c=>c.id===kbSt(t))||{}).n||"",t.start||"",t.due||"",t.done?"Tamamlandı":t.pas?"Pasif":"Açık",t.done?rpIso(t.doneAt):"",!t.done&&t.due&&t.due<td?dN(td)-dN(t.due):""]);
+    tqDownload(xlsxBlob(["GÖREV","LİSTE","KİŞİ","PROJE","KANBAN","BAŞLANGIÇ","SON TARİH","DURUM","TAMAMLANMA","GECİKME (GÜN)"],rows,[5,6,8],[40,16,18,24,16,13,13,12,13,13],"Görevler"),nm);
+  }else if(tab==="talep"){
+    const rows=D.Q.map(r=>[r.tarih||"",r.no||"",r.proje||"",r.kat||"",r.malz||"",r.miktar!==""&&isFinite(+r.miktar)?+r.miktar:r.miktar||"",r.birim||"",r.marka||"",r.termin||"",r.durum||"",r.teslim||"",dN(r.tarih)!=null&&dN(r.teslim)!=null?dN(r.teslim)-dN(r.tarih):"",!TQ_DONE(r.durum)&&dN(r.termin)!=null&&r.termin<td?dN(td)-dN(r.termin):(dN(r.termin)!=null&&dN(r.teslim)!=null&&r.durum==="Teslim alındı"?dN(r.teslim)-dN(r.termin):"")]);
+    tqDownload(xlsxBlob(["TALEP TARİHİ","TALEP NO","PROJE","KATEGORİ","MALZEME","MİKTAR","BİRİM","KALİTE/MARKA","TERMİN","DURUM","TAMAMLANMA","TESLİM SÜRESİ (GÜN)","TERMİNE GÖRE (GÜN)"],rows,[0,8,10],[13,12,16,16,32,9,8,16,13,15,13,12,12],"Talepler"),nm);
+  }else if(tab==="proje"){
+    const rows=D.P.map(q=>{const s=rpPjSt(q,td),to=db.tasks.filter(t=>t.proj===q.id&&!t.done&&!t.pas),qo=(db.talep||[]).filter(r=>(rpPjOfTalep(r)||{}).id===q.id&&!TQ_DONE(r.durum));return[q.name||"",q.client||"",q.start||"",q.end||"",+q.prog||0,s.tp==null?"":s.tp,s.l.replace(/^\S+\s/,""),to.length,to.filter(t=>t.due&&t.due<td).length,qo.length,qo.filter(r=>dN(r.termin)!=null&&r.termin<td).length]});
+    tqDownload(xlsxBlob(["PROJE","MÜŞTERİ","BAŞLANGIÇ","BİTİŞ","İLERLEME %","GEÇEN SÜRE %","DURUM","AÇIK GÖREV","GECİKEN GÖREV","AÇIK TALEP","TERMİNİ GEÇEN TALEP"],rows,[2,3],[30,18,13,13,11,12,13,11,12,11,14],"Projeler"),nm);
+  }else{
+    const rows=[["Dönem",fD(R[0])+" – "+fD(R[1])],["Tamamlanan görev",D.compR.length],["Oluşturulan görev",D.created.length],["Açık görev (şu an)",D.open.length],["Geciken görev (şu an)",D.late.length],["Zamanında tamamlanma %",rpPct(D.onTime.length,D.withDue.length)??""],["Açılan talep",D.qOpenR.length],["Teslim alınan talep",D.qDoneR.length],["Açık talep (şu an)",D.qOpen.length],["Termini geçen talep (şu an)",D.qLate.length],["Zamanında teslim %",rpPct(D.qOnTime.length,D.qWithT.length)??""],["Aktif proje",D.P.filter(q=>!q.done).length]];
+    tqDownload(xlsxBlob(["GÖSTERGE","DEĞER"],rows,[],[34,22],"Özet"),nm);
+  }
+  toast("Excel dosyası indiriliyor: "+nm);
+}
+function rpPrint(){
+  rpRender();const R=rpRange();let root=$("#rpPrintRoot");if(!root){root=document.createElement("div");root.id="rpPrintRoot";document.body.append(root)}
+  const tabN=({ozet:"Özet",gorev:"Görevler",talep:"Talepler",proje:"Projeler"})[rpV.tab],f=[rpV.pj?(rpV.pj==="__none"?"Projesiz":rpPjName(rpV.pj)):"",rpV.p?(rpV.p==="__none"?"Kişi atanmamış":rpV.p):""].filter(Boolean).join(" · ");
+  root.innerHTML=`<div class="rp-ph"><h1>Rapor · ${esc(tabN)}</h1><div>${esc(fD(R[0]))} – ${esc(fD(R[1]))}${f?" · "+esc(f):""} · hazırlanma: ${esc(new Date().toLocaleString("tr-TR"))}</div></div>`+$("#rpBody").innerHTML;
+  root.querySelectorAll(".rp-more").forEach(x=>x.remove());
+  $("#pgStyle").textContent="@page{size:A4 portrait;margin:12mm}";
+  const t0=document.title;document.title="Rapor_"+tabN+"_"+todayS();document.body.classList.add("rp-printing");
+  const done=()=>{document.body.classList.remove("rp-printing");document.title=t0;$("#pgStyle").textContent="";root.innerHTML="";removeEventListener("afterprint",done)};
+  addEventListener("afterprint",done);setTimeout(()=>print(),60);
+}
+$("#rapor").addEventListener("change",e=>{const t=e.target,m={rpPer:"per",rpPj:"pj",rpP:"p",rpFrom:"from",rpTo:"to"};if(m[t.id]){rpV[m[t.id]]=t.value;if(t.id==="rpPer"&&t.value==="c"&&!rpV.from){const R=rpRange();rpV.from=R[0];rpV.to=R[1]}rpVS();rpRender()}});
+$("#rapor").addEventListener("click",e=>{
+  const t=e.target;let x;
+  if(x=t.closest("[data-rpt-tab]")){rpV.tab=x.dataset.rptTab;rpVS();rpRender();return}
+  if(t.id==="rpXls"){rpExport();return}
+  if(t.id==="rpPrint"){rpPrint();return}
+  if(x=t.closest("[data-rpx]")){const k="x_"+x.dataset.rpx;rpV[k]=!rpV[k];rpRender();return}
+  if(x=t.closest("[data-rpt]")){openTask(x.dataset.rpt);return}
+  if(x=t.closest("[data-rpq]")){tqV.st="all";tqVS();go("talep");tqEdit=x.dataset.rpq;tqFormDraw();return}
+  if(x=t.closest("[data-rpp]")){prOpen(x.dataset.rpp);return}
+});
+/* üzerine gelince ipucu */
+(()=>{const tip=document.createElement("div");tip.id="rpTip";tip.setAttribute("role","tooltip");document.body.append(tip);
+  $("#rapor").addEventListener("pointermove",e=>{const x=e.target.closest&&e.target.closest("[data-tip]");if(!x){tip.style.display="none";return}tip.textContent=x.dataset.tip;tip.style.display="block";const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+"px";tip.style.top=(e.clientY+14)+"px"});
+  $("#rapor").addEventListener("pointerleave",()=>{tip.style.display="none"});
+})();
+GS_CMD.push({t:"Raporlar",k:"rapor raporlar istatistik analiz performans",fn:()=>go("rapor")});
 
 /* ===== İş modu =====
    Yalnızca bu cihazda saklanır. Açıkken seçilen sekmeler ve panel kartları CSS ile gizlenir; veriye ve bildirimlere dokunulmaz. */
@@ -5048,7 +5544,7 @@ GS_CMD.push({t:"Gelen kutusuna at",k:"gelen kutusu inbox yakala not at",fn:inbPo
 /* ===== Bugün ekranı ===== */
 function bgLate(){
   const k=todayS();
-  return{t:db.tasks.filter(t=>!t.done&&t.due&&t.due<k).sort((a,b)=>a.due.localeCompare(b.due)||(b.star?1:0)-(a.star?1:0)),
+  return{t:db.tasks.filter(t=>!t.done&&!t.pas&&t.due&&t.due<k).sort((a,b)=>a.due.localeCompare(b.due)||(b.star?1:0)-(a.star?1:0)),
     q:(db.talep||[]).filter(r=>!TQ_DONE(r.durum)&&dN(r.termin)!=null&&r.termin<k).sort((a,b)=>a.termin.localeCompare(b.termin)),
     p:db.projects.filter(q=>!q.done&&q.end&&q.end<k).sort((a,b)=>a.end.localeCompare(b.end))};
 }
@@ -5097,7 +5593,7 @@ function bgRender(){
   /* bugünün görevleri: bitişi/anımsatıcısı bugün olanlar, tekrarlar ve Günüm'e eklenenler (gecikenler ayrı kutuda) */
   const seen=new Set(),tt=[];
   itemsFor(k).forEach(x=>{if(x.ty==="t"&&!seen.has(x.id)){seen.add(x.id);tt.push(x.t)}});
-  db.tasks.forEach(t=>{if(t.myday===k&&!seen.has(t.id)){seen.add(t.id);tt.push(t)}});
+  db.tasks.forEach(t=>{if(!t.pas&&t.myday===k&&!seen.has(t.id)){seen.add(t.id);tt.push(t)}});
   const remT=t=>t.rem&&t.rem.slice(0,10)===k?t.rem.slice(11,16):"99";
   const openT=tt.filter(t=>!t.done&&!(t.due&&t.due<k)).sort((a,b)=>(b.star?1:0)-(a.star?1:0)||remT(a).localeCompare(remT(b))||a.title.localeCompare(b.title,"tr"));
   const doneT=db.tasks.filter(t=>t.done&&t.doneAt&&iso(new Date(t.doneAt))===k);
@@ -5134,7 +5630,7 @@ function bgRender(){
   if(rows.some(r=>r.tm)&&!nowDone)tl+=`<div class="bg-now">Şimdi ${nowHM}</div>`;
   $("#bgCal").innerHTML=`<div class="bg-h"><h3>📅 Bugünün takvimi</h3><span class="bg-n">${rows.length}</span><span class="sp"></span><button class="d-lnk2" type="button" data-pgo="takvim">Takvim ›</button></div><div class="bg-tl">${tl||'<div class="bg-empty">Bugün etkinlik ya da saatli anımsatıcı yok.</div>'}</div>`;
   /* kişilerdeki işler */
-  const pm=new Map();db.tasks.forEach(t=>{if(!t.done&&t.person){if(!pm.has(t.person))pm.set(t.person,[]);pm.get(t.person).push(t)}});
+  const pm=new Map();db.tasks.forEach(t=>{if(!t.done&&!t.pas&&t.person){if(!pm.has(t.person))pm.set(t.person,[]);pm.get(t.person).push(t)}});
   const pl=[...pm.entries()].map(([p,a])=>[p,a.sort((x,y)=>(x.due||"9").localeCompare(y.due||"9"))]).sort((a,b)=>(a[1][0].due||"9").localeCompare(b[1][0].due||"9"));
   $("#bgPeople").innerHTML=`<div class="bg-h"><h3>👥 Kişilerdeki işler</h3><span class="bg-n">${pl.reduce((s,x)=>s+x[1].length,0)}</span></div>`+(pl.length?pl.slice(0,8).map(([p,a])=>{const lt=a.filter(t=>t.due&&t.due<k).length;
     return `<div class="bg-ppl"><b>${paBadge(p)} ${esc(p)} <span class="bg-n ${lt?"bad":""}">${a.length}${lt?" · "+lt+" geç":""}</span></b>${a.slice(0,3).map(t=>`<div class="bg-pt" data-topen="${t.id}"><span>${esc(t.title)}</span>${t.due?`<small class="tag ${t.due<k?"late":t.due===k?"soon":""}">${esc(dlabel(t.due))}</small>`:'<small class="tag">tarihsiz</small>'}</div>`).join("")}${a.length>3?`<div class="bg-pt" data-pgo="gorev"><span class="tag">+${a.length-3} iş daha</span></div>`:""}</div>`}).join(""):'<div class="bg-empty">Kimseye atanmış açık iş yok. Görevde "Kişi" alanını doldurduğunda burada takip edersin.</div>');
