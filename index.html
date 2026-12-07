@@ -970,6 +970,16 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
  #rpPrintRoot .rp-g2{grid-template-columns:1fr 1fr}
  #rpPrintRoot .rp-tiles{grid-template-columns:repeat(3,1fr)}
 }
+.tchk{display:inline-flex!important;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.tsub{margin:5px 0 1px 14px;padding-left:10px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.tsub-s{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.tsub-s span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsub-s.dn span{text-decoration:line-through;color:var(--mute)}
+.tsub-c{all:unset;cursor:pointer;flex:none;width:12px;height:12px;border:1.5px solid var(--mute);border-radius:50%;box-sizing:border-box;display:grid;place-items:center}
+.tsub-c:hover{border-color:var(--acc)}.tsub-c.on{background:var(--acc);border-color:var(--acc)}.tsub-c.on::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--panel)}
+.tsub-c:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.tnote{margin:4px 0 1px 14px;padding:4px 8px;font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:6px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kb-card .tsub,.kb-card .tnote{margin-left:4px}
 </style>
 <style id="uiStyle"></style>
 <style id="pgStyle"></style>
@@ -1258,6 +1268,7 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
   <div class="box" id="pinBox"><h3>Giriş ekranı ve PIN</h3><p class="sdesc">Açılışta saat, karşılama, hava durumu ve hızlı not ekranı gösterilir; altından 4 haneli PIN ile girilir. PIN yalnızca bu cihazda saklanır. Bu basit bir ekran kilididir, verileri şifrelemez.</p>
     <p class="tag" id="pinSt"></p>
     <div class="row" style="margin:8px 0"><button class="btn" id="pinSetB">PIN belirle</button><button class="btn g" id="pinLockB">Şimdi kilitle</button><button class="btn g" id="pinOff">PIN'i kapat</button></div>
+    <div class="opt"><span>Hareketsizlik kilidi<small>Uygulama ekranda açık olsa bile bu süre boyunca fare, klavye ya da dokunma olmazsa kilitlenir</small></span><select id="pinIdle"><option value="5">5 dakika</option><option value="10">10 dakika</option><option value="15">15 dakika</option><option value="30">30 dakika</option><option value="60">1 saat</option><option value="0">Kapalı</option></select></div>
     <div class="opt"><span>Otomatik kilit<small>Uygulama arka planda bu süreden uzun kalırsa tekrar PIN sorar</small></span><select id="pinAuto"><option value="1">1 dakika</option><option value="5">5 dakika</option><option value="15">15 dakika</option><option value="30">30 dakika</option><option value="60">1 saat</option><option value="0">Yalnızca açılışta</option></select></div>
     <div class="opt"><span>Karşılama adı<small>"Hoş geldin, …"</small></span><input type="text" id="pinName" style="max-width:180px"></div></div>
   <div class="box"><h3>Görünüm</h3><div class="row" id="thChips"><button class="chip" data-th="auto">Otomatik (cihaza uy)</button><button class="chip" data-th="light">Açık tema</button><button class="chip" data-th="dark">Koyu tema</button></div></div>
@@ -1408,8 +1419,16 @@ let tdRd=new Set();
 let tdList="myday",tdSel=null,tdDone=true,tdSug=false,tdDLim=10;
 let tdMulti=false,tdSelected=new Set();
 let tdV={};try{tdV=JSON.parse(localStorage.getItem("tdView")||"{}")}catch(e){}
-let tdPerson=tdV.p||"",tdSort=tdV.s||"",tdGroup=tdV.g||"list",tdAct=["act","pas","all"].includes(tdV.a)?tdV.a:"act";
-const saveV=()=>localStorage.setItem("tdView",JSON.stringify({p:tdPerson,s:tdSort,g:tdGroup,a:tdAct}));
+let tdPerson=tdV.p||"",tdSort=tdV.s||"",tdGroup=tdV.g||"list",tdAct=["act","pas","all"].includes(tdV.a)?tdV.a:"act",tdSubs=!!tdV.sb,tdNotes=!!tdV.nt;
+const saveV=()=>localStorage.setItem("tdView",JSON.stringify({p:tdPerson,s:tdSort,g:tdGroup,a:tdAct,sb:tdSubs,nt:tdNotes}));
+/* görev satırının ve kanban kartının altında: alt görevler (girintili, küçük punto, tıklayınca tamamlanır) ve not */
+function taskSubHTML(t,subs,notes){
+  let h="";const s=t.steps||[];
+  if(subs&&s.length)h+=`<div class="tsub">${s.map((x,i)=>`<div class="tsub-s ${x.done?"dn":""}"><button type="button" class="tsub-c ${x.done?"on":""}" data-tsd="${t.id}" data-i="${i}" aria-label="${esc(x.t)}: ${x.done?"tamamlanmadı yap":"tamamla"}" title="${x.done?"Geri al":"Tamamla"}"></button><span>${esc(x.t)}</span></div>`).join("")}</div>`;
+  const n=String(t.note||"").replace(/<[^>]+>/g," ").replace(/\s+\n/g,"\n").trim();
+  if(notes&&n)h+=`<div class="tnote" title="${esc(n.slice(0,400))}">▤ ${esc(n)}</div>`;
+  return h;
+}
 const people=()=>[...new Set(db.tasks.map(t=>(t.person||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
 const pplList=()=>`<datalist id="ppl">${people().map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>`;
 const SORTS=[["","Varsayılan"],["star","Önem derecesi"],["due","Bitiş tarihi"],["alpha","Alfabetik"],["person","Kişi"],["created","Oluşturma tarihi"]];
@@ -1539,6 +1558,9 @@ function kbMove(id,st,quiet){
   if(st==="ert"||/ertel/i.test(n||""))toastAct(`"${t.title}" ertelendi.`,"Bitişi 1 hafta ileri al",()=>{t.due=addD(7);if(t.repeat==="monthly")t.mday=+t.due.slice(8,10);save();toast("Yeni bitiş: "+dlabel(t.due))});
   else toast(`"${t.title}" → ${n}`);
 }
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tsd]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const t=db.tasks.find(x=>x.id===b.dataset.tsd),st=t&&(t.steps||[])[+b.dataset.i];if(!st)return;st.done=!st.done;save();
+  const s=t.steps,d=s.filter(x=>x.done).length;if(st.done&&d===s.length&&!t.done)toastAct(`"${t.title}": tüm alt görevler bitti.`,"Görevi tamamla",()=>toggleTaskNow(t.id));},true);
 function tasPas(t,on){t.pas=!!on;save();toastAct(on?`"${t.title}" pasife alındı: bildirim göndermez, Bugün ve takvimde görünmez.`:`"${t.title}" yeniden aktif.`,"Geri al",()=>{t.pas=!on;save()})}
 const miniRow=t=>`<div class="item ${t.done?"done":""}"><button class="circ ${t.done?"on":""}" data-tc="${t.id}" aria-label="Tamamla"></button><span class="t">${esc(t.title)}</span>${t.due?`<span class="tag ${!t.done&&t.due<todayS()?"late":t.due===todayS()?"soon":""}">${dlabel(t.due)}</span>`:""}</div>`;
 const paBadge=n=>n?`<span class="pa" role="img" title="Atanan: ${esc(n)}" aria-label="Atanan: ${esc(n)}"><svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>`:"";
@@ -1557,7 +1579,7 @@ function tdRow(t){
   if(t.due)m.push(`<span class="${!t.done&&t.due<todayS()?"od":t.due===todayS()?"tdy":""}">▦ ${dlabel(t.due)}</span>`);
   if(t.rem)m.push("🔔");if(t.repeat)m.push(t.repeat==="custom"?"↻ "+esc(repSummary(t)):"↻");if(t.note)m.push("▤");
   if(t.pas)m.unshift('<span class="pas-tag">⏸ Pasif</span>');
-  return `<div class="tr ${t.id===tdSel?"sel":""} ${t.done?"dn":""} ${t.pas?"pas":""} ${tdMulti?"multi-mode":""} ${tdSelected.has(t.id)?"multi-selected":""}" data-open="${t.id}">${tdMulti?`<button type="button" class="task-pick ${tdSelected.has(t.id)?"on":""}" data-task-pick="${t.id}" aria-label="${tdSelected.has(t.id)?"Seçimi kaldır":"Görevi seç"}">${tdSelected.has(t.id)?"✓":""}</button>`:""}<button class="circ ${t.done?"on":""}" data-tc="${t.id}" aria-label="Tamamla"></button><div class="tb"><div class="tt">${pjBadge(t)}${esc(t.title)}</div>${m.length?`<div class="tm">${m.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</div>${paBadge(t.person)}<button class="st ${t.star?"on":""}" data-star="${t.id}" aria-label="Önemli">${t.star?"★":"☆"}</button></div>`;
+  return `<div class="tr ${t.id===tdSel?"sel":""} ${t.done?"dn":""} ${t.pas?"pas":""} ${tdMulti?"multi-mode":""} ${tdSelected.has(t.id)?"multi-selected":""}" data-open="${t.id}">${tdMulti?`<button type="button" class="task-pick ${tdSelected.has(t.id)?"on":""}" data-task-pick="${t.id}" aria-label="${tdSelected.has(t.id)?"Seçimi kaldır":"Görevi seç"}">${tdSelected.has(t.id)?"✓":""}</button>`:""}<button class="circ ${t.done?"on":""}" data-tc="${t.id}" aria-label="Tamamla"></button><div class="tb"><div class="tt">${pjBadge(t)}${esc(t.title)}</div>${m.length?`<div class="tm">${m.map(x=>`<span>${x}</span>`).join("")}</div>`:""}${taskSubHTML(t,tdSubs,tdNotes)}</div>${paBadge(t.person)}<button class="st ${t.star?"on":""}" data-star="${t.id}" aria-label="Önemli">${t.star?"★":"☆"}</button></div>`;
 }
 function tdDetail(t,m){
   const steps=(t.steps||[]).map((x,i)=>`<div class="dr"><button class="circ ${x.done?"on":""}" data-sd="${i}" aria-label="Adım tamamlandı"></button><input type="text" class="sti ${x.done?"dn":""}" value="${esc(x.t)}" data-st="${i}"><button class="x" data-sx="${i}" aria-label="Adımı sil">×</button></div>`).join("");
@@ -1586,7 +1608,7 @@ function renderTodo(force){
     if(tdList!=="all"||tdGroup==="none")return arr.map(tdRow).join("");
     return viewGroups(arr,tdList,tdGroup).map(g=>`<div class="gh"${g.byP?"":` data-glist="${g.key}"`}>${g.byP?(g.key?"👤 "+esc(g.key):"Kişi atanmamış"):esc(g.label)}<span class="tag">${g.items.length}</span></div>`+g.items.map(tdRow).join("")).join("");
   };
-  const tbar=`<div class="tbar">${ppl.length?`<label>👤 Kişi<select id="tdPer" aria-label="Kişiye göre filtrele"><option value="">Tüm kişiler</option><option value="__none" ${tdPerson==="__none"?"selected":""}>Kişi atanmamış</option>${ppl.map(x=>`<option value="${esc(x)}" ${tdPerson===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`:""}<label title="Pasif görevler bildirim göndermez; Bugün, takvim, panel ve sayaçlarda görünmez">⏸ Aktif/Pasif<select id="tdAct" aria-label="Aktif / pasif"><option value="act" ${tdAct==="act"?"selected":""}>Aktif</option><option value="pas" ${tdAct==="pas"?"selected":""}>Pasif (${db.tasks.filter(x=>x.pas&&!x.done).length})</option><option value="all" ${tdAct==="all"?"selected":""}>Tümü</option></select></label><label>⇅ Sırala<select id="tdSort" aria-label="Sırala">${SORTS.map(([k,v])=>`<option value="${k}" ${tdSort===k?"selected":""}>${v}</option>`).join("")}</select></label>${tdList==="all"?`<label>☰ Grupla<select id="tdGrp" aria-label="Grupla">${[["list","Listeye göre"],["person","Kişiye göre"],["none","Gruplama yok"]].map(([k,v])=>`<option value="${k}" ${tdGroup===k?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${tdPerson?'<button class="x" data-pclear>✕ Filtreyi temizle</button>':""}<button class="btn g" type="button" data-multi-toggle>${tdMulti?"✓ Seçim modundan çık":"☑ Çoklu seç"}</button><button class="btn g" type="button" id="tdPdf" title="Bu görünümün PDF'ini al">⎙ PDF</button><span class="tag dghint">⠿ Görevi sürükleyip bir listeye bırak (telefonda basılı tut)</span></div>`;
+  const tbar=`<div class="tbar">${ppl.length?`<label>👤 Kişi<select id="tdPer" aria-label="Kişiye göre filtrele"><option value="">Tüm kişiler</option><option value="__none" ${tdPerson==="__none"?"selected":""}>Kişi atanmamış</option>${ppl.map(x=>`<option value="${esc(x)}" ${tdPerson===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`:""}<label class="tchk" title="Görevlerin altında alt görevleri (adımları) girintili göster"><input type="checkbox" id="tdSubs" ${tdSubs?"checked":""}> Alt görevler</label><label class="tchk" title="Görevlerin altında notlarını göster"><input type="checkbox" id="tdNotes" ${tdNotes?"checked":""}> Notlar</label><label title="Pasif görevler bildirim göndermez; Bugün, takvim, panel ve sayaçlarda görünmez">⏸ Aktif/Pasif<select id="tdAct" aria-label="Aktif / pasif"><option value="act" ${tdAct==="act"?"selected":""}>Aktif</option><option value="pas" ${tdAct==="pas"?"selected":""}>Pasif (${db.tasks.filter(x=>x.pas&&!x.done).length})</option><option value="all" ${tdAct==="all"?"selected":""}>Tümü</option></select></label><label>⇅ Sırala<select id="tdSort" aria-label="Sırala">${SORTS.map(([k,v])=>`<option value="${k}" ${tdSort===k?"selected":""}>${v}</option>`).join("")}</select></label>${tdList==="all"?`<label>☰ Grupla<select id="tdGrp" aria-label="Grupla">${[["list","Listeye göre"],["person","Kişiye göre"],["none","Gruplama yok"]].map(([k,v])=>`<option value="${k}" ${tdGroup===k?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${tdPerson?'<button class="x" data-pclear>✕ Filtreyi temizle</button>':""}<button class="btn g" type="button" data-multi-toggle>${tdMulti?"✓ Seçim modundan çık":"☑ Çoklu seç"}</button><button class="btn g" type="button" id="tdPdf" title="Bu görünümün PDF'ini al">⎙ PDF</button><span class="tag dghint">⠿ Görevi sürükleyip bir listeye bırak (telefonda basılı tut)</span></div>`;
   const btn=x=>`<button class="${tdList===x[0]?"on":""}" data-list="${x[0]}"><span>${x[2]}</span>${esc(x[1])}<span class="cnt">${cnt(x[0])||""}</span></button>`;
   const side=tdOrdered().map(btn).join("")+'<div class="nl"><input type="text" id="nlName" placeholder="＋ Yeni liste" aria-label="Yeni liste"></div>';
   const td=todayS(),grp=t=>t.due<td?"Gecikmiş":t.due===td?"Bugün":t.due===addD(1)?"Yarın":t.due<=addD(6)?"Bu hafta":"Daha sonra";
@@ -1700,6 +1722,8 @@ both("change",e=>{
   if(id==="tdPer"){tdPerson=v;saveV();renderTodo(true);return}
   if(id==="tdSort"){tdSort=v;saveV();renderTodo(true);return}
   if(id==="tdAct"){tdAct=v;saveV();renderTodo(true);return}
+  if(id==="tdSubs"){tdSubs=e.target.checked;saveV();renderTodo(true);return}
+  if(id==="tdNotes"){tdNotes=e.target.checked;saveV();renderTodo(true);return}
   if(id==="tdGrp"){tdGroup=v;saveV();renderTodo(true);return}
   if(!t)return;
   if(id==="dKs"){kbMove(t.id,v);return}
@@ -5094,7 +5118,7 @@ GS_CMD.push({t:"Bildirimler",k:"bildirim hatırlatma ntfy",fn:()=>go("bildirim")
 
 /* ===== KANBAN panosu =====
    Görevler sayfasını değiştirmez; aynı görevleri durumlarına göre kartlar halinde gösterir. */
-let kbV=(()=>{const d={q:"",p:"",pj:"",l:"",pas:false,dr:"30",age:true,cl:{},lim:{}};try{const o=Object.assign(d,JSON.parse(localStorage.getItem("kbView")||"{}"));if(!o.cl||typeof o.cl!=="object")o.cl={};if(!o.lim||typeof o.lim!=="object")o.lim={};return o}catch(e){return d}})();
+let kbV=(()=>{const d={q:"",p:"",pj:"",l:"",pas:false,dr:"30",age:true,sb:false,nt:false,cl:{},lim:{}};try{const o=Object.assign(d,JSON.parse(localStorage.getItem("kbView")||"{}"));if(!o.cl||typeof o.cl!=="object")o.cl={};if(!o.lim||typeof o.lim!=="object")o.lim={};return o}catch(e){return d}})();
 /* sütunda gösterilecek kart sayısı: Tamamlandı 8, diğerleri 20; "daha fazla" ile uzar, "kısalt" ile geri döner */
 const kbDefLim=k=>k==="tam"?8:20,kbLim=k=>+kbV.lim[k]||kbDefLim(k);
 /* kart yaşlanması: kart bu sütunda kaç gündür duruyor (son taşınma, yoksa oluşturulma tarihinden) */
@@ -5128,6 +5152,7 @@ function kbCard(t){
     <div class="kb-ct"><span class="kb-tt">${t.star?'<span class="kb-star">★</span> ':""}${esc(t.title)}</span><button type="button" class="kb-mn" data-kbmn="${t.id}" aria-label="Kart menüsü" title="Taşı / işlemler">⋯</button></div>
     ${m.length?`<div class="kb-m">${m.join("")}</div>`:""}
     <div class="kb-d"><span class="kb-ls">${esc(listName(tlOf(t)))}</span>${dt.join("")}${t.pas?'<span class="pas-tag">⏸ Pasif</span>':""}</div>
+    ${taskSubHTML(t,kbV.sb,kbV.nt)}
     ${s.length?`<div class="kb-pr" title="${sd}/${s.length} adım"><i style="width:${Math.round(sd/s.length*100)}%"></i></div><small class="kb-prn">${sd}/${s.length} adım</small>`:""}
   </div>`;
 }
@@ -5143,6 +5168,8 @@ function kbRender(){
    <select id="kbPj" aria-label="Proje"><option value="">▤ Tüm projeler</option><option value="__none" ${kbV.pj==="__none"?"selected":""}>Projesiz</option>${db.projects.map(q=>`<option ${kbV.pj===q.id?"selected":""} value="${q.id}">${esc(q.name||"Adsız proje")}</option>`).join("")}</select>
    <select id="kbL" aria-label="Liste"><option value="">☰ Tüm listeler</option>${lists.map(l=>`<option ${kbV.l===l?"selected":""} value="${esc(l)}">${esc(listName(l))}</option>`).join("")}</select>
    <select id="kbDr" aria-label="Tamamlananlar"><option value="7" ${kbV.dr==="7"?"selected":""}>✓ Son 7 gün</option><option value="30" ${kbV.dr==="30"?"selected":""}>✓ Son 30 gün</option><option value="all" ${kbV.dr==="all"?"selected":""}>✓ Tüm tamamlananlar</option></select>
+   <label class="kb-chk" title="Kartlarda alt görevleri (adımları) girintili göster"><input type="checkbox" id="kbSub" ${kbV.sb?"checked":""}> Alt görevler</label>
+   <label class="kb-chk" title="Kartlarda görev notlarını göster"><input type="checkbox" id="kbNote" ${kbV.nt?"checked":""}> Notlar</label>
    <label class="kb-chk"><input type="checkbox" id="kbPas" ${kbV.pas?"checked":""}> Pasifleri göster</label>
    <label class="kb-chk" title="Kartın sütunda kaç gündür beklediğini gösterir; 7 günü geçen kart turuncu, 14 günü geçen kart soluk ve kırmızı olur"><input type="checkbox" id="kbAgeC" ${kbV.age?"checked":""}> Kart yaşlanması</label>
    ${kbV.q||kbV.p||kbV.pj||kbV.l?'<button type="button" class="btn g" id="kbClr">✕ Filtreleri temizle</button>':""}`;
@@ -5227,7 +5254,7 @@ $("#kanban").addEventListener("keydown",e=>{
   }
 });
 $("#kanban").addEventListener("input",e=>{const t=e.target;if(t.id==="kbQ"){kbV.q=t.value;kbVS();clearTimeout(kbQT);kbQT=setTimeout(kbRender,200)}});
-$("#kanban").addEventListener("change",e=>{const t=e.target,m={kbP:"p",kbPj:"pj",kbL:"l",kbDr:"dr"};if(m[t.id]){kbV[m[t.id]]=t.value;kbVS();kbRender()}else if(t.id==="kbPas"){kbV.pas=t.checked;kbVS();kbRender()}else if(t.id==="kbAgeC"){kbV.age=t.checked;kbVS();kbRender()}});
+$("#kanban").addEventListener("change",e=>{const t=e.target,m={kbP:"p",kbPj:"pj",kbL:"l",kbDr:"dr"};if(m[t.id]){kbV[m[t.id]]=t.value;kbVS();kbRender()}else if(t.id==="kbPas"){kbV.pas=t.checked;kbVS();kbRender()}else if(t.id==="kbAgeC"){kbV.age=t.checked;kbVS();kbRender()}else if(t.id==="kbSub"){kbV.sb=t.checked;kbVS();kbRender()}else if(t.id==="kbNote"){kbV.nt=t.checked;kbVS();kbRender()}});
 $("#kanban").addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.kbadd&&!e.target.value)setTimeout(()=>{if($("#kanban.on")&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.kbadd))kbRender()},0)});
 /* sürükle-bırak (fare); dokunmatikte basılı tutup sürükleme */
 $("#kanban").addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest("[data-kbid]");if(!c)return;kbDrag=c.dataset.kbid;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",kbDrag)}catch(x){}setTimeout(()=>c.classList.add("drag"),0)});
@@ -5767,9 +5794,19 @@ $("#lkInb").addEventListener("input",e=>{$("#lkInbPv").innerHTML=typeof inbChips
 document.addEventListener("visibilitychange",()=>{
   if(!pinSet())return;
   if(document.hidden){lsSet("lkHid",String(Date.now()));return}
-  const m=+localStorage.getItem("pinAuto")||15,h=+localStorage.getItem("lkHid")||0;
+  const pa=localStorage.getItem("pinAuto"),m=pa==null?15:+pa,h=+localStorage.getItem("lkHid")||0;
   if(m>0&&h&&Date.now()-h>=m*6e4&&!lkOn())lockShow("unlock");
+  else idleCheck();
 });
+/* hareketsizlik kilidi: ekran açık olsa da belirlenen süre fare/klavye/dokunma olmazsa kilitle (varsayılan 15 dk) */
+let idleLast=Date.now();
+const idleMin=()=>{const v=localStorage.getItem("pinIdle");return v==null?15:+v};
+["pointerdown","pointermove","keydown","wheel","touchstart","scroll"].forEach(ev=>addEventListener(ev,()=>{idleLast=Date.now()},{passive:true,capture:true}));
+function idleCheck(){
+  const m=idleMin();if(!m||!pinSet()||lkOn())return;
+  if(Date.now()-idleLast>=m*6e4){lockShow("unlock");idleLast=Date.now()}
+}
+setInterval(idleCheck,15000);
 function lockNow(){if(!pinSet())return toast("Önce Ayarlar › Giriş ekranı ve PIN'den bir PIN belirle.");lockShow("unlock")}
 $("#lockBtn").onclick=lockNow;
 function pinForm(){
@@ -5777,7 +5814,8 @@ function pinForm(){
   const st=$("#pinSt");if(!st)return;
   st.textContent=has?"PIN açık. Uygulama her açılışta ve arka planda kaldıktan sonra PIN sorar.":"PIN kapalı.";
   $("#pinSetB").textContent=has?"PIN'i değiştir":"PIN belirle";$("#pinOff").hidden=!has;$("#pinLockB").hidden=!has;
-  if(document.activeElement!==$("#pinAuto"))$("#pinAuto").value=localStorage.getItem("pinAuto")||"15";
+  if(document.activeElement!==$("#pinAuto"))$("#pinAuto").value=localStorage.getItem("pinAuto")??"15";
+  if(document.activeElement!==$("#pinIdle"))$("#pinIdle").value=localStorage.getItem("pinIdle")??"15";
   if(document.activeElement!==$("#pinName"))$("#pinName").value=lkName();
 }
 $("#pinSetB").onclick=()=>lockShow("set1");
@@ -5786,6 +5824,7 @@ $("#pinOff").onclick=async()=>{const v=prompt("PIN'i kapatmak için mevcut PIN'i
   localStorage.removeItem("pinH");localStorage.removeItem("pinS");lsSet("pinSkip","1");pinForm();toast("PIN kapatıldı.")};
 $("#pinLockB").onclick=lockNow;
 $("#pinAuto").onchange=e=>{lsSet("pinAuto",e.target.value);toast("Otomatik kilit kaydedildi.")};
+$("#pinIdle").onchange=e=>{lsSet("pinIdle",e.target.value);idleLast=Date.now();toast(+e.target.value?"Hareketsizlik kilidi: "+e.target.selectedOptions[0].textContent+" işlem olmazsa kilitlenir.":"Hareketsizlik kilidi kapatıldı.")};
 $("#pinName").onchange=e=>{const v=e.target.value.trim();if(v)lsSet("lkName",v);else localStorage.removeItem("lkName");$("#lkName").textContent=lkName()};
 pinForm();
 if(pinSet())lockShow("unlock");else if(!localStorage.getItem("pinSkip"))lockShow("set1");
