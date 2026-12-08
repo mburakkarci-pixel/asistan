@@ -980,6 +980,13 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
 .tsub-c:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .tnote{margin:4px 0 1px 14px;padding:4px 8px;font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:6px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .kb-card .tsub,.kb-card .tnote{margin-left:4px}
+.tq-ds.bekliyor{color:#c77700}
+.tq-r.wait td{color:var(--mute)}.tq-r.wait td select{color:#c77700}
+.tq-actb{font:inherit;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);border-radius:6px;padding:2px 8px;margin:0 6px 3px 0;white-space:nowrap}
+.tq-actb:hover{filter:brightness(1.08)}
+.lk-nrow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.lk-nrow button{font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;border:0;border-radius:10px;padding:7px 14px;background:var(--acc);color:var(--acc-ink)}
+#lkNoteMsg{font-size:13px;color:#5fd39a}
 </style>
 <style id="uiStyle"></style>
 <style id="pgStyle"></style>
@@ -992,7 +999,7 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
     <h1 class="lk-hi">Hoş geldin, <span id="lkName">Burak</span></h1>
     <div class="lk-cards">
       <div class="lk-card"><h3>Hava durumu</h3><div id="lkWx"><div class="lk-tip">Yükleniyor…</div></div></div>
-      <div class="lk-card lk-note"><h3>Hızlı not</h3><textarea id="lkNote" placeholder="Aklına geleni yaz…" aria-label="Hızlı not"></textarea><small>Otomatik kaydedilir · paneldeki Hızlı not kartıyla aynı nottur</small></div>
+      <div class="lk-card lk-note"><h3>Hızlı not</h3><textarea id="lkNote" placeholder="Aklına geleni yaz…" aria-label="Hızlı not"></textarea><div class="lk-nrow"><button type="button" id="lkNoteSave" title="Notu Notlar bölümüne yeni not olarak kaydet (Ctrl+Enter)">💾 Notlar'a kaydet</button><span id="lkNoteMsg" aria-live="polite"></span></div><small>Yazdıkların taslak olarak korunur; Kaydet ile Notlar'a yeni not olarak eklenir ve kutu boşalır</small></div>
       <div class="lk-card lk-inb"><h3>📥 Gelen kutusu <span id="lkInbN"></span></h3><div class="lk-inr"><input type="text" id="lkInb" placeholder="Aklındakini yaz, Enter ile kutuya at · ör. cuma 10 adet 6205 rulman" aria-label="Gelen kutusuna ekle" autocomplete="off"><button type="button" id="lkInbGo">At</button></div><div class="lk-inpv" id="lkInbPv"></div><div class="lk-inl" id="lkInbL"></div><small>Giriş yaptıktan sonra Bugün ekranında görev, etkinlik, talep ya da nota çevirirsin</small></div>
     </div>
     <div class="lk-pin">
@@ -2709,7 +2716,7 @@ function nfPlan(from,to){
       if(l.length)add("ee","ee-"+k,nfAt(k,N.evEve.at),`Yarın ${l.length} etkinlik var`,nfList(l,e=>(e.time||"Tüm gün")+"  "+e.title))}
     if(N.projDue.on){const kd=dN(k),l=db.projects.filter(q=>!q.done&&q.end&&dN(q.end)!=null).map(q=>({q,d:dN(q.end)-kd})).filter(x=>x.d>=0&&x.d<=+N.projDue.days).sort((a,b)=>a.d-b.d);
       if(l.length)add("pd","pd-"+k,nfAt(k,N.projDue.at),`Proje bitişi yaklaşıyor (${l.length})`,nfList(l,x=>(x.q.client?x.q.client+" · ":"")+(x.q.name||"Proje")+" · "+(x.d===0?"bugün bitiyor":x.d+" gün kaldı")+" · %"+(x.q.prog||0)),null,l.some(x=>x.d<=1))}
-    if(N.tqLate.on||N.tqNear.on){const kd=dN(k),open=(db.talep||[]).filter(r=>!TQ_DONE(r.durum)&&/^\d{4}-\d\d-\d\d$/.test(r.termin||"")).map(r=>({r,d:dN(r.termin)-kd})).sort((a,b)=>a.d-b.d);
+    if(N.tqLate.on||N.tqNear.on){const kd=dN(k),open=(db.talep||[]).filter(r=>tqOpen(r)&&/^\d{4}-\d\d-\d\d$/.test(r.termin||"")).map(r=>({r,d:dN(r.termin)-kd})).sort((a,b)=>a.d-b.d);
       const ln=x=>(x.r.malz||x.r.no||"Talep")+(x.r.miktar?" · "+tqMQ(x.r.miktar)+" "+(x.r.birim||""):"")+(x.r.proje?" · "+x.r.proje:"")+" · "+(x.d<0?(-x.d)+" gün gecikti":x.d===0?"termin bugün":x.d+" gün kaldı");
       if(N.tqLate.on){const l=open.filter(x=>x.d<0);if(l.length)add("ql","ql-"+k,nfAt(k,N.tqLate.at),`Termini geçen talepler (${l.length})`,nfList(l,ln),{q:1},true)}
       if(N.tqNear.on){const l=open.filter(x=>x.d>=0&&x.d<=+N.tqNear.days);if(l.length)add("qn","qn-"+k,nfAt(k,N.tqNear.at),`Termini yaklaşan talepler (${l.length})`,nfList(l,ln),{q:1},l.some(x=>x.d===0))}}
@@ -3142,6 +3149,8 @@ function cxTalepMenu(id){
   else it.push({t:"Düzenle",i:"✎",fn:()=>{tqEdit=id;tqFormDraw();const f=$("#tqForm");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}});
   if(multi||!done)it.push({t:multi?"Seçilenleri tamamla (teslim alındı)":"Talebi tamamla (teslim alındı)",i:"✓",fn:()=>setAll("Teslim alındı")});
   if(multi||done)it.push({t:multi?"Seçilenleri yeniden aç":"Yeniden aç",i:"↺",fn:()=>setAll("Açık")});
+  if(multi?L().some(x=>tqWait(x.durum)):tqWait(r.durum))it.push({t:multi?"Bekleyenleri aktife al (tarih bugün)":"Aktife al (talep tarihi bugün)",i:"▶",fn:()=>tqActivate(ids)});
+  if(multi||(!tqWait(r.durum)&&!done))it.push({t:multi?"Seçilenleri beklemeye al":"Beklemeye al",i:"⏸",fn:()=>setAll("Bekliyor")});
   if(multi||r.durum!=="Sipariş verildi")it.push({t:"Sipariş verildi",i:"🛒",fn:()=>setAll("Sipariş verildi")});
   if(multi||r.durum!=="İptal")it.push({t:multi?"Seçilenleri iptal et":"İptal et",i:"⊘",fn:()=>setAll("İptal")});
   it.push({t:"Termini ertele",i:"⇥",sub:[[1,"1 gün"],[3,"3 gün"],[7,"1 hafta"],[14,"2 hafta"],[30,"1 ay"]].map(([d,l])=>({t:l,i:"",fn:()=>{L().forEach(x=>{x.termin=cxAddDays(/^\d{4}-\d\d-\d\d$/.test(x.termin||"")?x.termin:todayS(),d)});save();toast(`${ad}: termin ${l} ertelendi.`)}}))});
@@ -4624,7 +4633,17 @@ document.addEventListener("change",e=>{if(e.target.id!=="tdRep")return;const c=e
 
 /* ===== TALEPLER ===== */
 const TQ_F=[["tarih","Talep tarihi","date"],["no","Talep no"],["proje","Proje"],["kat","Talep kategorisi"],["malz","Malzeme adı"],["birim","Birim"],["miktar","Miktar"],["marka","Kalite / Marka"],["acik","Açıklama"],["termin","Termin tarihi","date"]];
-const TQ_ST=["Açık","Sipariş verildi","Teslim alındı","İptal"];
+const TQ_ST=["Bekliyor","Açık","Sipariş verildi","Teslim alındı","İptal"];
+/* "Bekliyor": henüz başlatılmamış talep. Aktif sayılmaz; termin uyarısı, bildirim, Bugün ve raporların açık talep sayılarına girmez. */
+function tqWait(s){return s==="Bekliyor"}
+function tqOpen(r){return !TQ_DONE(r.durum)&&!tqWait(r.durum)}
+/* aktife al: durum Açık, talep tarihi bugün */
+function tqActivate(ids){
+  const L=(db.talep||[]).filter(r=>ids.includes(r.id)&&tqWait(r.durum));if(!L.length)return toast("Seçilenler arasında bekleyen talep yok.");
+  const old=L.map(r=>[r,r.tarih,r.durum]);const td=todayS();
+  L.forEach(r=>{tqSetDur(r,"Açık");r.tarih=td});L.forEach(r=>tqSel.delete(r.id));save();
+  toastAct(`${L.length} talep aktife alındı · talep tarihi ${tqFD(td)}`,"Geri al",()=>{old.forEach(([r,t,d])=>{r.tarih=t;r.durum=d});save()});
+}
 function TQ_DONE(s){return s==="Teslim alındı"||s==="İptal"}
 /* durum değişince tamamlanma (kapanış) tarihi: teslim alındı ya da iptal olunca o günün tarihi yazılır, yeniden açılınca silinir */
 function tqSetDur(r,v){const old=r.durum;if(old===v)return;r.durum=v;if(TQ_DONE(v)){if(!TQ_DONE(old)||!r.teslim)r.teslim=todayS()}else delete r.teslim}
@@ -4641,7 +4660,7 @@ function tqDate(v){
 const tqTxt=v=>v==null?"":String(typeof v==="number"?(+v.toPrecision(12)):v).replace(/\s+/g," ").trim();
 const tqNum=v=>{const s=String(v||"").trim().replace(/\s/g,"");if(!s)return"";const x=/,\d{1,3}$/.test(s)&&!/\.\d{3},/.test(s)?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");return isFinite(+x)?String(+x):String(v).trim()};
 const tqKey=r=>TQ_F.map(([k])=>k==="miktar"?tqNum(r[k]):String(r[k]||"").toLocaleLowerCase("tr").replace(/\s+/g," ").trim()).join("|");
-const tqMk=o=>{const r={id:uid(),durum:"Açık"};TQ_F.forEach(([k,,t])=>{r[k]=t==="date"?tqDate(o[k]):k==="miktar"?tqNum(o[k]):tqTxt(o[k])});if(o.durum){const d=TQ_ST.find(x=>tqHN(x)===tqHN(o.durum));if(d)r.durum=d}return r};
+const tqMk=o=>{const r={id:uid(),durum:"Açık"};TQ_F.forEach(([k,,t])=>{r[k]=t==="date"?tqDate(o[k]):k==="miktar"?tqNum(o[k]):tqTxt(o[k])});if(o.durum){const h=tqHN(o.durum),d=TQ_ST.find(x=>tqHN(x)===h)||(/^(BEKLEMEDE|BEKLEYEN|BEKLET)/.test(h)?"Bekliyor":"");if(d)r.durum=d}return r};
 
 /* --- .xlsx okuyucu (kütüphanesiz): zip + XML --- */
 async function tqUnzip(buf){
@@ -4748,13 +4767,13 @@ const tqCfN=()=>Object.values(tqV.cf||{}).filter(v=>String(v||"").trim()).length
 const tqVS=()=>lsSet("tqView",JSON.stringify(tqV));
 let tqSel=new Set(),tqEdit=null;
 const tqDays=r=>r.termin&&/^\d{4}-\d\d-\d\d$/.test(r.termin)?dN(r.termin)-dN(todayS()):null;
-const tqState=r=>{if(TQ_DONE(r.durum))return"done";const d=tqDays(r);if(d==null)return"";if(d<0)return"late";if(d<=tqV.near)return"near";return""};
+const tqState=r=>{if(TQ_DONE(r.durum))return"done";if(tqWait(r.durum))return"wait";const d=tqDays(r);if(d==null)return"";if(d<0)return"late";if(d<=tqV.near)return"near";return""};
 const tqOpts=k=>[...new Set((db.talep||[]).map(r=>String(r[k]||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
 function tqFiltered(){
   const q=gsN(tqV.q||"").trim().split(/\s+/).filter(Boolean);
   return (db.talep||[]).filter(r=>{
     const s=tqState(r);
-    if(tqV.st==="aktif"&&TQ_DONE(r.durum))return false;
+    if(tqV.st==="aktif"&&!tqOpen(r))return false;
     if(tqV.st==="late"&&s!=="late")return false;if(tqV.st==="near"&&s!=="near")return false;
     if(TQ_ST.includes(tqV.st)&&r.durum!==tqV.st)return false;
     if(tqV.p&&r.proje!==tqV.p)return false;if(tqV.k&&r.kat!==tqV.k)return false;
@@ -4765,14 +4784,14 @@ function tqFiltered(){
 function tqSorted(arr){
   const k=tqV.sort,d=tqV.dir,num=k==="miktar";
   return arr.slice().sort((a,b)=>{
-    if(k==="termin"){const x=TQ_DONE(a.durum)-TQ_DONE(b.durum);if(x)return x}
+    if(k==="termin"){const x=(TQ_DONE(a.durum)?2:tqWait(a.durum)?1:0)-(TQ_DONE(b.durum)?2:tqWait(b.durum)?1:0);if(x)return x}
     let A=a[k]||"",B=b[k]||"";if(!A&&B)return 1;if(A&&!B)return -1;
     const c=num?(+A||0)-(+B||0):String(A).localeCompare(String(B),"tr",{numeric:true});return c*d||(a.add||0)-(b.add||0)});
 }
 function tqRender(){
   if(!$("#talep"))return;db.talep=db.talep||[];
-  const all=db.talep,act=all.filter(r=>!TQ_DONE(r.durum)),late=all.filter(r=>tqState(r)==="late"),near=all.filter(r=>tqState(r)==="near");
-  const ch=[["aktif","Aktif",act.length,""],["late","Termini geçen",late.length,"bad"],["near",`${tqV.near} gün içinde`,near.length,"warn"],["Sipariş verildi","Sipariş verildi",all.filter(r=>r.durum==="Sipariş verildi").length,""],["Teslim alındı","✓ Tamamlanan",all.filter(r=>r.durum==="Teslim alındı").length,""],["İptal","İptal",all.filter(r=>r.durum==="İptal").length,""],["all","Tümü",all.length,""]];
+  const all=db.talep,act=all.filter(tqOpen),wait=all.filter(r=>tqWait(r.durum)),late=all.filter(r=>tqState(r)==="late"),near=all.filter(r=>tqState(r)==="near");
+  const ch=[["aktif","Aktif",act.length,""],["Bekliyor","⏸ Bekleyen",wait.length,""],["late","Termini geçen",late.length,"bad"],["near",`${tqV.near} gün içinde`,near.length,"warn"],["Sipariş verildi","Sipariş verildi",all.filter(r=>r.durum==="Sipariş verildi").length,""],["Teslim alındı","✓ Tamamlanan",all.filter(r=>r.durum==="Teslim alındı").length,""],["İptal","İptal",all.filter(r=>r.durum==="İptal").length,""],["all","Tümü",all.length,""]];
   $("#tqChips").innerHTML=ch.map(([k,l,n,c])=>`<button class="chip ${tqV.st===k?"on":""} ${c}" data-tqst="${esc(k)}">${esc(l)} <b>${n}</b></button>`).join("");
   const sel=(id,k,lab)=>{const el=$("#"+id),o=tqOpts(k);if(tqV[id==="tqFP"?"p":"k"]&&!o.includes(tqV[id==="tqFP"?"p":"k"]))o.push(tqV[id==="tqFP"?"p":"k"]);el.innerHTML=`<option value="">${lab}</option>`+o.map(x=>`<option>${esc(x)}</option>`).join("");el.value=tqV[id==="tqFP"?"p":"k"]||""};
   sel("tqFP","proje","Tüm projeler");sel("tqFK","kat","Tüm kategoriler");
@@ -4791,7 +4810,7 @@ function tqRender(){
   const cdl=["no","proje","kat","malz","birim","marka"].map(k=>`<datalist id="tqCfDL_${k}">${tqOpts(k).slice(0,300).map(x=>`<option value="${esc(x)}">`).join("")}</datalist>`).join("");
   const body=rows.map(r=>{const s=tqState(r),d=tqDays(r);
     const tm=r.termin?`${esc(tqFD(r.termin))}${s==="late"?`<small>${-d} gün gecikti</small>`:s==="near"?`<small>${d===0?"bugün":d+" gün kaldı"}</small>`:""}`:"";
-    return `<tr class="tq-r ${s}" data-tqid="${r.id}" data-rk="${r.id}"><td class="tq-ck"><input type="checkbox" data-tqck="${r.id}" ${tqSel.has(r.id)?"checked":""} aria-label="Seç"></td>${TQ_F.map(([k,,t])=>k==="termin"?`<td class="tq-tm">${tm}</td>`:`<td class="${k==="miktar"?"num":""}${k==="acik"||k==="malz"?" tq-w":""}" title="${esc(r[k])}">${esc(t==="date"?tqFD(r[k]):k==="miktar"?tqMQ(r[k]):r[k])}</td>`).join("")}<td><select data-tqdur="${r.id}" aria-label="Durum" class="tq-ds ${tqHN(r.durum).toLowerCase()}">${TQ_ST.map(x=>`<option ${x===r.durum?"selected":""}>${x}</option>`).join("")}</select></td>${showDone?`<td class="tq-cd">${r.teslim?esc(tqFD(r.teslim))+(r.durum==="Teslim alındı"&&/^\d{4}-\d\d-\d\d$/.test(r.termin||"")?(()=>{const g=dN(r.teslim)-dN(r.termin);return g>0?`<small class="lt">termin +${g} gün</small>`:`<small class="ok">zamanında</small>`})():r.durum==="İptal"?'<small>iptal</small>':""):(TQ_DONE(r.durum)?'<span class="tag">—</span>':"")}</td>`:""}</tr>`}).join("");
+    return `<tr class="tq-r ${s}" data-tqid="${r.id}" data-rk="${r.id}"><td class="tq-ck"><input type="checkbox" data-tqck="${r.id}" ${tqSel.has(r.id)?"checked":""} aria-label="Seç"></td>${TQ_F.map(([k,,t])=>k==="termin"?`<td class="tq-tm">${tm}</td>`:`<td class="${k==="miktar"?"num":""}${k==="acik"||k==="malz"?" tq-w":""}" title="${esc(r[k])}">${esc(t==="date"?tqFD(r[k]):k==="miktar"?tqMQ(r[k]):r[k])}</td>`).join("")}<td>${tqWait(r.durum)?`<button type="button" class="tq-actb" data-tqact="${r.id}" title="Durumu Açık yapar, talep tarihini bugün olarak atar">▶ Aktife al</button>`:""}<select data-tqdur="${r.id}" aria-label="Durum" class="tq-ds ${tqHN(r.durum).toLowerCase()}">${TQ_ST.map(x=>`<option ${x===r.durum?"selected":""}>${x}</option>`).join("")}</select></td>${showDone?`<td class="tq-cd">${r.teslim?esc(tqFD(r.teslim))+(r.durum==="Teslim alındı"&&/^\d{4}-\d\d-\d\d$/.test(r.termin||"")?(()=>{const g=dN(r.teslim)-dN(r.termin);return g>0?`<small class="lt">termin +${g} gün</small>`:`<small class="ok">zamanında</small>`})():r.durum==="İptal"?'<small>iptal</small>':""):(TQ_DONE(r.durum)?'<span class="tag">—</span>':"")}</td>`:""}</tr>`}).join("");
   const tb=$("#tqTable"),fa=document.activeElement,fk=fa&&fa.dataset&&fa.dataset.tqcf,fs=fk&&fa.tagName==="INPUT"?[fa.selectionStart,fa.selectionEnd]:null;
   tb.dataset.rz=showDone?"tqd":"tq";
   tb.innerHTML=head+`<tbody>${body||`<tr><td colspan="${COLS2.length+1}" class="empty">${all.length?"Bu filtreyle eşleşen talep yok."+(tqCfN()?' <button type="button" class="d-lnk2" data-tqcfclr>Sütun filtrelerini temizle</button>':""):"Henüz talep yok. Excel'den içe aktar, yapıştır ya da yeni talep ekle."}</td></tr>`}</tbody>`;
@@ -4801,7 +4820,8 @@ function tqRender(){
   if(fk){const n=tb.querySelector(`[data-tqcf="${fk}"]`);if(n){n.focus();if(fs)try{n.setSelectionRange(fs[0],fs[1])}catch(e){}}}
   {const cc=$("#tqCfClr"),n=tqCfN();if(cc){cc.hidden=!n;cc.textContent="✕ Sütun filtreleri ("+n+")"}}
   const b=$("#tqBulk");b.hidden=!tqSel.size;
-  if(tqSel.size)b.innerHTML=`<b>${tqSel.size} seçili</b><select id="tqBulkSt" aria-label="Durum değiştir"><option value="">Durumu değiştir…</option>${TQ_ST.map(x=>`<option>${x}</option>`).join("")}</select><button class="btn g" id="tqBulkOut">Seçilenleri Excel'e aktar</button><button class="btn g danger" id="tqBulkDel">Seçilenleri sil</button><button class="x" id="tqBulkClr">Seçimi kaldır</button>`;
+  const selW=db.talep.filter(r=>tqSel.has(r.id)&&tqWait(r.durum)).length;
+  if(tqSel.size)b.innerHTML=`<b>${tqSel.size} seçili</b>${selW?`<button class="btn" id="tqBulkAct" title="Seçili bekleyen talepleri aktife alır; talep tarihi bugün olur">▶ Aktife al (${selW})</button>`:""}<select id="tqBulkSt" aria-label="Durum değiştir"><option value="">Durumu değiştir…</option>${TQ_ST.map(x=>`<option>${x}</option>`).join("")}</select><button class="btn g" id="tqBulkOut">Seçilenleri Excel'e aktar</button><button class="btn g danger" id="tqBulkDel">Seçilenleri sil</button><button class="x" id="tqBulkClr">Seçimi kaldır</button>`;
   tqFormDraw();
 }
 function tqFormDraw(){
@@ -4881,6 +4901,8 @@ $("#talep").addEventListener("click",e=>{
   if(t.id==="tqBulkDel"){if(confirm(tqSel.size+" talep silinsin mi? (Silinenler Ayarlar › Son silinenler'den geri alınabilir)")){db.talep=db.talep.filter(y=>!tqSel.has(y.id));tqSel.clear();save()}return}
   if(t.id==="tqBulkOut"){tqExport(tqSorted(db.talep.filter(y=>tqSel.has(y.id))),"Talepler_secili_"+todayS()+".xlsx");return}
   if(t.id==="tqBulkClr"){tqSel.clear();tqRender();return}
+  if(t.id==="tqBulkAct"){tqActivate([...tqSel]);return}
+  {const ab=t.closest&&t.closest("[data-tqact]");if(ab){tqActivate([ab.dataset.tqact]);return}}
   if(t.closest("input,select,button,a,textarea,.col-rz,.row-rz"))return;
   if(x=t.closest("[data-tqid]")){tqEdit=x.dataset.tqid;tqFormDraw();$("#tqForm").scrollIntoView({block:"nearest",behavior:"smooth"})}
 });
@@ -5046,7 +5068,7 @@ function radarItems(days){
   const td=todayS(),lim=addD(days),out=[];
   db.tasks.forEach(t=>{if(!t.done&&!t.pas&&t.due&&t.due<=lim)out.push({ty:"t",d:t.due,title:t.title,sub:t.person||listName(tlOf(t)),id:t.id,star:t.star})});
   db.projects.forEach(q=>{if(!q.done&&q.end&&q.end<=lim)out.push({ty:"p",d:q.end,title:q.name||"Proje",sub:(q.client||"")+(q.prog!=null?" · %"+(q.prog||0):""),id:q.id})});
-  (db.talep||[]).forEach(r=>{if(!TQ_DONE(r.durum)&&/^\d{4}-\d\d-\d\d$/.test(r.termin||"")&&r.termin<=lim)out.push({ty:"q",d:r.termin,title:r.malz||r.no||"Talep",sub:[r.no,r.proje,r.miktar?tqMQ(r.miktar)+" "+(r.birim||""):""].filter(Boolean).join(" · "),id:r.id})});
+  (db.talep||[]).forEach(r=>{if(tqOpen(r)&&/^\d{4}-\d\d-\d\d$/.test(r.termin||"")&&r.termin<=lim)out.push({ty:"q",d:r.termin,title:r.malz||r.no||"Talep",sub:[r.no,r.proje,r.miktar?tqMQ(r.miktar)+" "+(r.birim||""):""].filter(Boolean).join(" · "),id:r.id})});
   (db.goals||[]).forEach(g=>{if(!g.done&&g.end&&g.end<=lim&&g.end>=addD(-30))out.push({ty:"g",d:g.end,title:g.title,sub:"Hedef · %"+Math.round(glProg(g)*100),id:g.id})});
   return out.sort((a,b)=>a.d.localeCompare(b.d));
 }
@@ -5302,7 +5324,7 @@ function rpData(){
   const durs=compR.filter(c=>!c.rep&&c.t.created).map(c=>(c.ts-c.t.created)/864e5);
   const Q=(db.talep||[]).filter(r=>!pj||(pj==="__none"?!rpPjOfTalep(r):(rpPjOfTalep(r)||{}).id===pj));
   const qOpenR=Q.filter(r=>rpIn(r.tarih,R)),qDoneR=Q.filter(r=>r.durum==="Teslim alındı"&&rpIn(r.teslim,R)),qCanR=Q.filter(r=>r.durum==="İptal"&&rpIn(r.teslim,R));
-  const qOpen=Q.filter(r=>!TQ_DONE(r.durum)),qLate=qOpen.filter(r=>dN(r.termin)!=null&&r.termin<td);
+  const qOpen=Q.filter(r=>tqOpen(r)),qLate=qOpen.filter(r=>dN(r.termin)!=null&&r.termin<td);
   const qWithT=qDoneR.filter(r=>dN(r.termin)!=null&&dN(r.teslim)!=null),qOnTime=qWithT.filter(r=>r.teslim<=r.termin);
   const qDur=qDoneR.filter(r=>dN(r.tarih)!=null&&dN(r.teslim)!=null).map(r=>dN(r.teslim)-dN(r.tarih));
   const P=db.projects.filter(q=>!pj||pj==="__none"||q.id===pj);
@@ -5396,7 +5418,7 @@ function rpRender(){
   else if(tab==="proje"){
     const act=D.P.filter(q=>!q.done),st=act.map(q=>rpPjSt(q,td));
     h+=`<div class="rp-tiles">${rpTile(act.length,"aktif proje","şu an")}${rpTile(st.filter(x=>x.k==="ok").length,"zamanında","şu an")}${rpTile(st.filter(x=>x.k==="warn").length,"riskli","iş ilerlemesi, geçen sürenin 20 puan gerisinde",st.some(x=>x.k==="warn")?"warn":"")}${rpTile(st.filter(x=>x.k==="bad").length,"gecikmiş","bitiş tarihi geçti",st.some(x=>x.k==="bad")?"bad":"")}${rpTile(D.P.filter(q=>q.done).length,"tamamlanmış proje","toplam")}${rpTile(act.length?"%"+Math.round(rpAvg(act.map(q=>+q.prog||0))):"—","ort. ilerleme","aktif projeler")}</div>`;
-    const rows=D.P.slice().sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.end||"9").localeCompare(b.end||"9")).map(q=>{const s=rpPjSt(q,td),ts=db.tasks.filter(t=>t.proj===q.id),to=ts.filter(t=>!t.done&&!t.pas),tl=to.filter(t=>t.due&&t.due<td),qs=(db.talep||[]).filter(r=>(rpPjOfTalep(r)||{}).id===q.id),qo=qs.filter(r=>!TQ_DONE(r.durum)),ql=qo.filter(r=>dN(r.termin)!=null&&r.termin<td),kal=dN(q.end)!=null?dN(q.end)-dN(td):null;
+    const rows=D.P.slice().sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.end||"9").localeCompare(b.end||"9")).map(q=>{const s=rpPjSt(q,td),ts=db.tasks.filter(t=>t.proj===q.id),to=ts.filter(t=>!t.done&&!t.pas),tl=to.filter(t=>t.due&&t.due<td),qs=(db.talep||[]).filter(r=>(rpPjOfTalep(r)||{}).id===q.id),qo=qs.filter(r=>tqOpen(r)),ql=qo.filter(r=>dN(r.termin)!=null&&r.termin<td),kal=dN(q.end)!=null?dN(q.end)-dN(td):null;
       return{attr:`data-rpp="${q.id}"`,c:[`<span class="rp-pn"><i class="rp-dot" style="background:${pColor(q)}"></i>${esc(q.name||"Proje")}</span>`,esc(q.client||"—"),esc(q.start?fD(q.start):"—"),esc(q.end?fD(q.end):"—"),q.done?"—":kal==null?"—":kal<0?`<b class="rp-bad">${-kal} gün geçti</b>`:kal+" gün",rpBul(s),`<span class="rp-st ${s.k}">${s.l}</span>`,`${to.length}${tl.length?` <b class="rp-bad">(${tl.length} geç)</b>`:""}`,`${qo.length}${ql.length?` <b class="rp-bad">(${ql.length} geç)</b>`:""}`]}});
     h+=rpBox("Proje durum tablosu",rpTable([["Proje"],["Müşteri"],["Başlangıç","n"],["Bitiş","n"],["Kalan","n"],["İlerleme"],["Durum"],["Açık görev","n"],["Açık talep","n"]],rows,{id:"pt",lim:30,empty:"Proje yok."}),"İlerleme çubuğu: projede girilen %; dikey çizgi: başlangıçtan bugüne geçen süre. Talepler, PROJE alanı proje adıyla (ya da adın başıyla) eşleşince sayılır.");
     const tm=new Map();(db.talep||[]).forEach(r=>{if(!r.proje)return;if(!rpPjOfTalep(r))tm.set(r.proje,(tm.get(r.proje)||0)+1)});
@@ -5412,10 +5434,10 @@ function rpExport(){
     const rows=D.T.map(t=>[t.title,listName(tlOf(t)),t.person||"",rpPjName(t.proj),(kbColsRaw().find(c=>c.id===kbSt(t))||{}).n||"",t.start||"",t.due||"",t.done?"Tamamlandı":t.pas?"Pasif":"Açık",t.done?rpIso(t.doneAt):"",!t.done&&t.due&&t.due<td?dN(td)-dN(t.due):""]);
     tqDownload(xlsxBlob(["GÖREV","LİSTE","KİŞİ","PROJE","KANBAN","BAŞLANGIÇ","SON TARİH","DURUM","TAMAMLANMA","GECİKME (GÜN)"],rows,[5,6,8],[40,16,18,24,16,13,13,12,13,13],"Görevler"),nm);
   }else if(tab==="talep"){
-    const rows=D.Q.map(r=>[r.tarih||"",r.no||"",r.proje||"",r.kat||"",r.malz||"",r.miktar!==""&&isFinite(+r.miktar)?+r.miktar:r.miktar||"",r.birim||"",r.marka||"",r.termin||"",r.durum||"",r.teslim||"",dN(r.tarih)!=null&&dN(r.teslim)!=null?dN(r.teslim)-dN(r.tarih):"",!TQ_DONE(r.durum)&&dN(r.termin)!=null&&r.termin<td?dN(td)-dN(r.termin):(dN(r.termin)!=null&&dN(r.teslim)!=null&&r.durum==="Teslim alındı"?dN(r.teslim)-dN(r.termin):"")]);
+    const rows=D.Q.map(r=>[r.tarih||"",r.no||"",r.proje||"",r.kat||"",r.malz||"",r.miktar!==""&&isFinite(+r.miktar)?+r.miktar:r.miktar||"",r.birim||"",r.marka||"",r.termin||"",r.durum||"",r.teslim||"",dN(r.tarih)!=null&&dN(r.teslim)!=null?dN(r.teslim)-dN(r.tarih):"",tqOpen(r)&&dN(r.termin)!=null&&r.termin<td?dN(td)-dN(r.termin):(dN(r.termin)!=null&&dN(r.teslim)!=null&&r.durum==="Teslim alındı"?dN(r.teslim)-dN(r.termin):"")]);
     tqDownload(xlsxBlob(["TALEP TARİHİ","TALEP NO","PROJE","KATEGORİ","MALZEME","MİKTAR","BİRİM","KALİTE/MARKA","TERMİN","DURUM","TAMAMLANMA","TESLİM SÜRESİ (GÜN)","TERMİNE GÖRE (GÜN)"],rows,[0,8,10],[13,12,16,16,32,9,8,16,13,15,13,12,12],"Talepler"),nm);
   }else if(tab==="proje"){
-    const rows=D.P.map(q=>{const s=rpPjSt(q,td),to=db.tasks.filter(t=>t.proj===q.id&&!t.done&&!t.pas),qo=(db.talep||[]).filter(r=>(rpPjOfTalep(r)||{}).id===q.id&&!TQ_DONE(r.durum));return[q.name||"",q.client||"",q.start||"",q.end||"",+q.prog||0,s.tp==null?"":s.tp,s.l.replace(/^\S+\s/,""),to.length,to.filter(t=>t.due&&t.due<td).length,qo.length,qo.filter(r=>dN(r.termin)!=null&&r.termin<td).length]});
+    const rows=D.P.map(q=>{const s=rpPjSt(q,td),to=db.tasks.filter(t=>t.proj===q.id&&!t.done&&!t.pas),qo=(db.talep||[]).filter(r=>(rpPjOfTalep(r)||{}).id===q.id&&tqOpen(r));return[q.name||"",q.client||"",q.start||"",q.end||"",+q.prog||0,s.tp==null?"":s.tp,s.l.replace(/^\S+\s/,""),to.length,to.filter(t=>t.due&&t.due<td).length,qo.length,qo.filter(r=>dN(r.termin)!=null&&r.termin<td).length]});
     tqDownload(xlsxBlob(["PROJE","MÜŞTERİ","BAŞLANGIÇ","BİTİŞ","İLERLEME %","GEÇEN SÜRE %","DURUM","AÇIK GÖREV","GECİKEN GÖREV","AÇIK TALEP","TERMİNİ GEÇEN TALEP"],rows,[2,3],[30,18,13,13,11,12,13,11,12,11,14],"Projeler"),nm);
   }else{
     const rows=[["Dönem",fD(R[0])+" – "+fD(R[1])],["Tamamlanan görev",D.compR.length],["Oluşturulan görev",D.created.length],["Açık görev (şu an)",D.open.length],["Geciken görev (şu an)",D.late.length],["Zamanında tamamlanma %",rpPct(D.onTime.length,D.withDue.length)??""],["Açılan talep",D.qOpenR.length],["Teslim alınan talep",D.qDoneR.length],["Açık talep (şu an)",D.qOpen.length],["Termini geçen talep (şu an)",D.qLate.length],["Zamanında teslim %",rpPct(D.qOnTime.length,D.qWithT.length)??""],["Aktif proje",D.P.filter(q=>!q.done).length]];
@@ -5572,7 +5594,7 @@ GS_CMD.push({t:"Gelen kutusuna at",k:"gelen kutusu inbox yakala not at",fn:inbPo
 function bgLate(){
   const k=todayS();
   return{t:db.tasks.filter(t=>!t.done&&!t.pas&&t.due&&t.due<k).sort((a,b)=>a.due.localeCompare(b.due)||(b.star?1:0)-(a.star?1:0)),
-    q:(db.talep||[]).filter(r=>!TQ_DONE(r.durum)&&dN(r.termin)!=null&&r.termin<k).sort((a,b)=>a.termin.localeCompare(b.termin)),
+    q:(db.talep||[]).filter(r=>tqOpen(r)&&dN(r.termin)!=null&&r.termin<k).sort((a,b)=>a.termin.localeCompare(b.termin)),
     p:db.projects.filter(q=>!q.done&&q.end&&q.end<k).sort((a,b)=>a.end.localeCompare(b.end))};
 }
 function bgLateCount(){const l=bgLate();return l.t.length+l.q.length+l.p.length}
@@ -5725,7 +5747,7 @@ function lockShow(mode){
   LK.mode=mode||"unlock";LK.pin="";LK.first="";lkDots();
   $("#lkName").textContent=lkName();$("#lkSkip").hidden=LK.mode==="unlock";$("#lkForgot").hidden=LK.mode!=="unlock";
   lkMsg(LK.mode==="unlock"?"PIN'ini gir":"Yeni 4 haneli PIN belirle");
-  const n=$("#lkNote");if(document.activeElement!==n)n.value=wxl("qnote","");
+  const n=$("#lkNote");if(document.activeElement!==n)n.value=wxl("qnote","");{const m=$("#lkNoteMsg");if(m)m.textContent=""}
   LK.inbS=[];lkInbDraw();const ii=$("#lkInb");if(ii)ii.value="";const ip=$("#lkInbPv");if(ip)ip.innerHTML="";
   document.documentElement.classList.add("locked");lkClock();clearInterval(LK.tick);LK.tick=setInterval(lkClock,1000);lkWeather();
   if(document.activeElement&&document.activeElement.blur&&!$("#lock").contains(document.activeElement))document.activeElement.blur();
@@ -5760,7 +5782,18 @@ function lkKey(k){
   else if(k==="clear"){LK.pin="";lkDots()}
 }
 $("#lkPad").addEventListener("click",e=>{const b=e.target.closest("[data-lk]");if(b)lkKey(b.dataset.lk)});
-$("#lkNote").addEventListener("input",e=>wxs("qnote",e.target.value));
+$("#lkNote").addEventListener("input",e=>{wxs("qnote",e.target.value);const m=$("#lkNoteMsg");if(m)m.textContent=""});
+/* kilit ekranındaki hızlı notu Notlar bölümüne yeni not olarak kaydet; kutuyu boşalt */
+function lkNoteSave(){
+  const ta=$("#lkNote"),v=String(ta.value||"").replace(/\r/g,"").trim(),m=$("#lkNoteMsg");
+  if(!v){if(m)m.textContent="Önce bir şey yaz.";ta.focus();return}
+  const lines=v.split("\n"),first=lines[0].trim(),title=(first.length>60?first.slice(0,57)+"…":first)||"Hızlı not";
+  const when=new Date().toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  db.notes.unshift({id:uid(),title,type:"page",html:lines.map(l=>"<div>"+(esc(l)||"<br>")+"</div>").join("")+`<div><br></div><div><i>Kilit ekranından · ${esc(when)}</i></div>`,bg:"lined",lines:[]});
+  ta.value="";wxs("qnote","");save();
+  if(m)m.textContent="✓ Notlar'a kaydedildi";ta.focus();
+}
+$("#lkNoteSave").onclick=lkNoteSave;
 $("#lkSkip").onclick=()=>{lsSet("pinSkip","1");lockHide();toast("PIN kapalı. İstediğinde Ayarlar › Giriş ekranı ve PIN'den açabilirsin.")};
 $("#lkForgot").onclick=()=>{
   const tok=db.settings.ghTok;
@@ -5772,7 +5805,7 @@ $("#lkForgot").onclick=()=>{
 addEventListener("keydown",e=>{
   if(!lkOn())return;
   e.stopPropagation();
-  if(e.target&&e.target.id==="lkNote")return;
+  if(e.target&&e.target.id==="lkNote"){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();lkNoteSave()}return}
   if(e.target&&e.target.id==="lkInb"){if(e.key==="Enter"&&!e.isComposing){e.preventDefault();lkInbAdd()}else if(e.key==="Escape"){e.target.value="";$("#lkInbPv").innerHTML=""}return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   let k=null;if(/^\d$/.test(e.key))k=e.key;else if(e.key==="Backspace")k="back";else if(e.key==="Escape")k="clear";else if(e.key==="Enter"){e.preventDefault();lkSubmit();return}
