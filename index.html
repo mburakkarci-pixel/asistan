@@ -1027,6 +1027,28 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
  #tfPrintRoot .tf-t thead{display:table-header-group}#tfPrintRoot .tf-t tr{break-inside:avoid}
 }
 @media(max-width:900px){.tf-wrap{grid-template-columns:1fr}.tf-scale.land{zoom:.32}.tf-scale.port{zoom:.45}}
+/* ===== Malzeme kütüphanesi ===== */
+.tlbox{width:min(1100px,100%);max-height:94vh;padding:14px 16px;display:flex;flex-direction:column}
+#tlBody{display:flex;flex-direction:column;min-height:0;max-height:calc(94vh - 28px)}
+.tl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.tl-bar input[type=search]{flex:1 1 260px;font:inherit}.tl-bar select{font:inherit}
+.tl-chips{margin-bottom:8px}
+.tl-list{overflow:auto;flex:1;min-height:200px;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+.tl-it{border:1px solid var(--line);border-radius:10px;background:var(--panel)}.tl-it.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.tl-it.due{border-left:4px solid #d98a00}
+.tl-row{display:flex;align-items:center;gap:10px;padding:8px 10px}
+.tl-fv{all:unset;cursor:pointer;font-size:17px;color:var(--mute);width:20px;text-align:center}.tl-fv.on{color:#e5a100}
+.tl-main{flex:1;min-width:0;cursor:pointer}.tl-nm{font-weight:600;overflow-wrap:anywhere}
+.tl-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--mute);margin-top:2px}
+.tl-reg{color:var(--acc);font-weight:600}.tl-due{color:#c77700;font-weight:700}.tl-op{color:var(--ink)}
+.tl-st{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:var(--mute);white-space:nowrap}.tl-st b{font-size:15px;color:var(--ink)}
+.tl-one{padding:5px 10px;font-size:13px;white-space:nowrap}
+.tl-hist{padding:4px 12px 10px 48px}.tl-hist table{width:100%;border-collapse:collapse;font-size:13px}
+.tl-hist th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;border-bottom:1px solid var(--line);padding:4px 6px}
+.tl-hist td{padding:4px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.tl-hist tr[data-tlr]{cursor:pointer}.tl-hist tr[data-tlr]:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.tl-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.tl-foot label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.tl-foot input,.tl-foot select{font:inherit;font-size:13.5px}
+.tl-foot #tlGo{margin-left:auto}
+.tq-hint2{display:block;margin-top:6px;color:var(--acc)}
+@media(max-width:720px){.tl-row{flex-wrap:wrap}.tl-st{flex-direction:row;gap:8px}.tl-hist{padding-left:12px}}
 </style>
 <style id="uiStyle"></style>
 <style id="pgStyle"></style>
@@ -1174,6 +1196,7 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
       <button class="btn g" id="tqPasteB" type="button">📋 Excel'den yapıştır</button>
       <button class="btn g" id="tqTpl" type="button">⬇ Boş şablonu indir</button>
       <button class="btn g" id="tqOut" type="button">⇩ Listeyi Excel'e aktar</button>
+      <button class="btn g" id="tqLib" type="button" title="Geçmiş taleplerden malzeme listesi: ne kadar sık, en son ne zaman, ne kadar talep edildi; tek tıkla yeniden talep et">📚 Malzeme kütüphanesi</button>
       <button class="btn g" id="tqForm2" type="button" title="Seçili taleplerden (seçim yoksa listede görünenlerden) Atölye Talep Formu oluştur; PDF olarak kaydet ya da yazdır">🖨 Talep formu</button>
     </div>
     <p class="tag" style="margin:8px 0 0">Excel düzeni: <b>Talep tarihi · Talep no · Proje · Talep kategorisi · Malzeme adı · Birim · Miktar · Kalite/Marka · Açıklama · Termin tarihi</b> (isteğe bağlı: Durum). Başlık satırı ilk 15 satırın içinde herhangi bir yerde olabilir, sütun sırası önemli değil. Eski .xls dosyalarını önce Excel'de .xlsx olarak kaydet.</p>
@@ -2887,7 +2910,7 @@ function stamp(){
   localStorage.setItem("od_snap",JSON.stringify(snap));localStorage.setItem("od_snapc",JSON.stringify(snapC));
 }
 function snapshot(){snap={};snapC={};COLS.forEach(c=>db[c].forEach(x=>{snap[x.id]=sig(x);snapC[x.id]=c}));localStorage.setItem("od_snap",JSON.stringify(snap));localStorage.setItem("od_snapc",JSON.stringify(snapC))}
-const cfgOf=d=>d.cfg||(d.settings?{ntfy:d.settings.ntfy||"",ntfyOn:!!d.settings.ntfyOn,dailyOn:d.settings.dailyOn!==false,dailyAt:d.settings.dailyAt||"07:45",nf:d.settings.nf||null,kbCols:d.settings.kbCols||null,kbFix:d.settings.kbFix||null,tqForm:d.settings.tqForm||null}:null);
+const cfgOf=d=>d.cfg||(d.settings?{ntfy:d.settings.ntfy||"",ntfyOn:!!d.settings.ntfyOn,dailyOn:d.settings.dailyOn!==false,dailyAt:d.settings.dailyAt||"07:45",nf:d.settings.nf||null,kbCols:d.settings.kbCols||null,kbFix:d.settings.kbFix||null,tqForm:d.settings.tqForm||null,tqFav:d.settings.tqFav||null}:null);
 const strip=d=>({tasks:d.tasks||[],events:d.events||[],notes:d.notes||[],lists:d.lists||[],projects:d.projects||[],habits:d.habits||[],formulas:d.formulas||[],calcs:d.calcs||[],etables:d.etables||[],talep:d.talep||[],goals:d.goals||[],inbox:d.inbox||[],news:d.news,newsU:d.newsU||0,del:d.del||{},cfg:cfgOf(d),cfgU:d.cfgU||0});
 function merge(a,b){
   const o={...a},del={...(a.del||{})};
@@ -3199,6 +3222,7 @@ function cxTalepMenu(id){
   if(!multi)it.push({t:"Çoğalt",i:"⧉",fn:()=>{const c={...r,id:uid(),add:Date.now(),durum:"Açık"};delete c.u;delete c.teslim;db.talep.push(c);save();toast("Talep çoğaltıldı.")}});
   it.push({t:multi?"Seçilenleri Excel satırı olarak kopyala":"Excel satırı olarak kopyala",i:"📋",fn:()=>{const v=tsv();(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(`${ad} panoya kopyalandı; Excel'de Ctrl+V ile yapıştır.`),()=>toast("Kopyalanamadı."))}});
   if(multi)it.push({t:"Seçilenleri Excel'e aktar",i:"⇩",fn:()=>tqExport(tqSorted(L()),"Talepler_secili_"+todayS()+".xlsx")});
+  it.push({t:multi?"Seçilenleri yeniden talep et":"Yeniden talep et",i:"↻",fn:()=>{const made=L().map(x=>{const c={...x,id:uid(),tarih:todayS(),termin:"",durum:"Bekliyor",add:Date.now()};delete c.u;delete c.teslim;delete c.formAt;db.talep.push(c);return c});save();toastAct(`${made.length} talep "Bekliyor" olarak yeniden oluşturuldu.`,"Geri al",()=>{const ids=new Set(made.map(c=>c.id));db.talep=db.talep.filter(c=>!ids.has(c.id));save()})}});
   it.push({t:multi?"Seçilenlerden talep formu":"Talep formu oluştur",i:"🖨",fn:()=>tfOpen(tqSorted(L()).map(x=>x.id),"sel")});
   if(r.proje)it.push({t:`Yalnızca "${r.proje}" projesini göster`,i:"⏷",fn:()=>{tqV.cf.proje="="+r.proje;tqVS();tqRender()}});
   it.push("-",{t:multi?n+" talebi sil":"Talebi sil",i:"🗑",danger:true,fn:()=>{db.talep=db.talep.filter(x=>!ids.includes(x.id));ids.forEach(i=>tqSel.delete(i));if(tqEdit&&ids.includes(tqEdit))tqEdit=null;save()}});
@@ -4869,8 +4893,8 @@ function tqRender(){
 function tqFormDraw(){
   const box=$("#tqForm");if(!tqEdit){box.innerHTML="";return}
   const r=tqEdit==="new"?{id:"",durum:"Açık",tarih:todayS()}:(db.talep||[]).find(x=>x.id===tqEdit);if(!r){tqEdit=null;box.innerHTML="";return}
-  const dl=k=>`<datalist id="tqDL_${k}">${tqOpts(k).map(x=>`<option value="${esc(x)}">`).join("")}</datalist>`;
-  box.innerHTML=`<div class="tq-form"><div class="row" style="justify-content:space-between"><b>${tqEdit==="new"?"Yeni talep":"Talebi düzenle"}</b><button class="x" data-tqfx aria-label="Kapat">✕</button></div><div class="tq-fg">${TQ_F.map(([k,l,t])=>`<label class="f">${esc(l)}${t==="date"?`<input type="date" data-tqf="${k}" value="${esc(/^\d{4}-\d\d-\d\d$/.test(r[k]||"")?r[k]:"")}">`:k==="acik"?`<textarea data-tqf="${k}" rows="2">${esc(r[k]||"")}</textarea>`:`<input type="text" data-tqf="${k}" value="${esc(k==="miktar"?tqMQ(r[k]):r[k]||"")}" ${["proje","kat","birim","marka"].includes(k)?`list="tqDL_${k}"`:""} ${k==="miktar"?'inputmode="decimal"':""}>`}</label>`).join("")}<label class="f">Durum<select data-tqf="durum">${TQ_ST.map(x=>`<option ${x===r.durum?"selected":""}>${x}</option>`).join("")}</select></label><label class="f" title="Teslim alındı ya da iptal olunca otomatik dolar; elle de değiştirebilirsin">Tamamlanma tarihi<input type="date" id="tqTeslim" value="${esc(/^\d{4}-\d\d-\d\d$/.test(r.teslim||"")?r.teslim:"")}"></label></div>${["proje","kat","birim","marka"].map(dl).join("")}
+  const dl=k=>`<datalist id="tqDL_${k}">${tqOpts(k).slice(0,k==="malz"?600:400).map(x=>`<option value="${esc(x)}">`).join("")}</datalist>`;
+  box.innerHTML=`<div class="tq-form"><div class="row" style="justify-content:space-between"><b>${tqEdit==="new"?"Yeni talep":"Talebi düzenle"}</b><button class="x" data-tqfx aria-label="Kapat">✕</button></div><div class="tq-fg">${TQ_F.map(([k,l,t])=>`<label class="f">${esc(l)}${t==="date"?`<input type="date" data-tqf="${k}" value="${esc(/^\d{4}-\d\d-\d\d$/.test(r[k]||"")?r[k]:"")}">`:k==="acik"?`<textarea data-tqf="${k}" rows="2">${esc(r[k]||"")}</textarea>`:`<input type="text" data-tqf="${k}" value="${esc(k==="miktar"?tqMQ(r[k]):r[k]||"")}" ${["proje","kat","birim","marka","malz"].includes(k)?`list="tqDL_${k}"`:""} ${k==="miktar"?'inputmode="decimal"':""}>`}</label>`).join("")}<label class="f">Durum<select data-tqf="durum">${TQ_ST.map(x=>`<option ${x===r.durum?"selected":""}>${x}</option>`).join("")}</select></label><label class="f" title="Teslim alındı ya da iptal olunca otomatik dolar; elle de değiştirebilirsin">Tamamlanma tarihi<input type="date" id="tqTeslim" value="${esc(/^\d{4}-\d\d-\d\d$/.test(r.teslim||"")?r.teslim:"")}"></label></div>${["proje","kat","birim","marka","malz"].map(dl).join("")}
   <div class="row" style="margin-top:8px"><button class="btn" id="tqSave">${tqEdit==="new"?"Ekle":"Kaydet"}</button>${tqEdit!=="new"?'<button class="btn g" id="tqDup">Kopyala</button><button class="btn g danger" id="tqDel">Sil</button>':""}<button class="btn g" data-tqfx>Vazgeç</button></div></div>`;
 }
 /* --- .xlsx yazıcı (kütüphanesiz): sıkıştırmasız zip --- */
@@ -4912,6 +4936,7 @@ function tqExport(list,name){
 }
 /* --- olaylar --- */
 $("#tqNew").onclick=()=>{tqEdit="new";tqFormDraw();const f=$('#tqForm [data-tqf="malz"]');if(f)f.focus()};
+$("#tqLib").onclick=tlOpen;
 $("#tqForm2").onclick=()=>{const ids=tqSel.size?[...tqSel]:tqSorted(tqFiltered()).map(r=>r.id);tfOpen(ids,tqSel.size?"sel":"list")};
 $("#tqTpl").onclick=()=>tqDownload(xlsxBlob(TQ_HEAD,[],[0,9],TQ_W,"Talepler"),"Talep_Sablonu.xlsx");
 $("#tqOut").onclick=()=>{const l=tqSorted(tqFiltered());if(!l.length)return toast("Aktarılacak talep yok.");tqExport(l,"Talepler_"+todayS()+".xlsx")};
@@ -4951,6 +4976,7 @@ $("#talep").addEventListener("click",e=>{
   if(x=t.closest("[data-tqid]")){tqEdit=x.dataset.tqid;tqFormDraw();$("#tqForm").scrollIntoView({block:"nearest",behavior:"smooth"})}
 });
 $("#talep").addEventListener("change",e=>{
+  if(e.target.matches&&e.target.matches('#tqForm [data-tqf="malz"]'))tqMalzFill(e.target);
   const t=e.target;
   if(t.dataset.tqck){t.checked?tqSel.add(t.dataset.tqck):tqSel.delete(t.dataset.tqck);tqRender();return}
   if(t.dataset.tqall!=null){const ids=tqFiltered().map(r=>r.id);if(t.checked)ids.forEach(i=>tqSel.add(i));else ids.forEach(i=>tqSel.delete(i));tqRender();return}
@@ -5636,6 +5662,110 @@ function tfXlsx(){
   tfAfter();
 }
 GS_CMD.push({t:"Talep formu oluştur",k:"talep formu atölye form pdf yazdır",fn:()=>{go("talep");const ids=tqSel.size?[...tqSel]:tqSorted(tqFiltered()).map(r=>r.id);tfOpen(ids,tqSel.size?"sel":"list")}});
+
+/* ===== MALZEME KÜTÜPHANESİ =====
+   Tüm talep geçmişinden (açık, bekleyen, teslim alınan, iptal) malzeme bazında özet çıkarır:
+   kaç kez, en son ne zaman, ne kadar, hangi projelere talep edildi; düzenli (haftalık/aylık) talepleri bulur
+   ve seçilenlerden tek tıkla yeni talep oluşturur. Favoriler Gist ile eşitlenir. */
+let tlV=(()=>{const d={q:"",k:"",f:"all",s:"due"};try{return Object.assign(d,JSON.parse(localStorage.getItem("tlView")||"{}"))}catch(e){return d}})();
+const tlVS=()=>lsSet("tlView",JSON.stringify(tlV));
+let tlSel=new Set(),tlOpenK="";
+const tlKey=s=>gsN(String(s||"")).replace(/[^a-z0-9]+/g," ").trim();
+const tlFav=()=>{const f=db.settings.tqFav;return f&&typeof f==="object"?f:{}};
+function tlMode(a){const m=new Map();a.forEach(v=>{if(v)m.set(v,(m.get(v)||0)+1)});let b="",n=0;m.forEach((c,v)=>{if(c>n){n=c;b=v}});return b}
+function tlBuild(){
+  const g=new Map(),td=todayS();
+  (db.talep||[]).forEach(r=>{const k=tlKey(r.malz);if(!k)return;if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
+  const fav=tlFav(),out=[];
+  g.forEach((L,k)=>{
+    L.sort((a,b)=>String(b.tarih||"").localeCompare(String(a.tarih||""))||(b.add||0)-(a.add||0));
+    const last=L[0],dates=[...new Set(L.map(r=>r.tarih).filter(d=>dN(d)!=null))].sort();
+    const gaps=[];for(let i=1;i<dates.length;i++)gaps.push(dN(dates[i])-dN(dates[i-1]));
+    const med=gaps.length?gaps.slice().sort((a,b)=>a-b)[Math.floor(gaps.length/2)]:null;
+    const reg=dates.length>=3&&med!=null?(med<=10?"Haftalık":med<=20?"2 haftalık":med<=40?"Aylık":""):"";
+    const next=reg&&dates.length?iso(new Date(new Date(dates[dates.length-1]+"T00:00").getTime()+med*864e5)):"";
+    const qty={};L.forEach(r=>{const v=parseFloat(String(r.miktar||"").replace(",","."));if(isFinite(v)){const b=r.birim||"";qty[b]=(qty[b]||0)+v}});
+    const open=L.filter(r=>!TQ_DONE(r.durum)).length;
+    out.push({k,name:tlMode(L.map(r=>r.malz))||last.malz,kat:tlMode(L.map(r=>r.kat))||last.kat||"",birim:tlMode(L.map(r=>r.birim))||last.birim||"",marka:last.marka||tlMode(L.map(r=>r.marka)),miktar:last.miktar||"",proje:last.proje||"",acik:"",n:L.length,last:dates[dates.length-1]||"",first:dates[0]||"",med,reg,next,due:!!(next&&next<=td&&!open),open,qty,L,fav:!!fav[k]});
+  });
+  return out;
+}
+function tlFiltered(all){
+  const q=gsN(tlV.q||"").split(/\s+/).filter(Boolean);
+  let a=all.filter(x=>{
+    if(tlV.k&&x.kat!==tlV.k)return false;
+    if(tlV.f==="fav"&&!x.fav)return false;if(tlV.f==="reg"&&!x.reg)return false;if(tlV.f==="due"&&!x.due)return false;
+    if(q.length){const h=gsN([x.name,x.kat,x.marka,x.birim,x.L.map(r=>r.proje).join(" ")].join(" "));if(!q.every(w=>h.includes(w)))return false}
+    return true});
+  const S={due:(a,b)=>(b.due-a.due)||(b.fav-a.fav)||(a.next||"9").localeCompare(b.next||"9")||b.n-a.n,n:(a,b)=>b.n-a.n||b.last.localeCompare(a.last),last:(a,b)=>b.last.localeCompare(a.last),name:(a,b)=>a.name.localeCompare(b.name,"tr")};
+  return a.sort((x,y)=>(y.fav-x.fav)||(S[tlV.s]||S.due)(x,y));
+}
+function tlOpen(){
+  let el=$("#tlModal");
+  if(!el){el=document.createElement("div");el.id="tlModal";el.className="mback";el.innerHTML='<div class="mbox tlbox" role="dialog" aria-modal="true" aria-label="Malzeme kütüphanesi"><div id="tlBody"></div></div>';document.body.append(el);
+    el.addEventListener("click",tlClick);el.addEventListener("change",tlChange);
+    el.addEventListener("input",e=>{if(e.target.id==="tlQ"){tlV.q=e.target.value;tlVS();clearTimeout(tlOpen.t);tlOpen.t=setTimeout(tlDraw,180)}});
+    el.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();el.hidden=true}});}
+  el.hidden=false;tlSel.clear();tlDraw();setTimeout(()=>{const q=$("#tlQ");if(q)q.focus()},30);
+}
+function tlDraw(){
+  const all=tlBuild(),A=tlFiltered(all),td=todayS(),cats=[...new Set(all.map(x=>x.kat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
+  const fk=document.activeElement&&document.activeElement.id==="tlQ"?document.activeElement.selectionStart:null;
+  const cnt={all:all.length,fav:all.filter(x=>x.fav).length,reg:all.filter(x=>x.reg).length,due:all.filter(x=>x.due).length};
+  const sel=[...tlSel].filter(k=>all.some(x=>x.k===k));
+  $("#tlBody").innerHTML=`<div class="tf-top"><div><h3>📚 Malzeme kütüphanesi</h3><small class="tag">${all.length} farklı malzeme · ${(db.talep||[]).length} talepten (açık, bekleyen, teslim alınan ve iptal hepsi) otomatik derlenir</small></div><button class="x" type="button" data-tlx aria-label="Kapat">✕</button></div>
+  <div class="tl-bar"><input type="search" id="tlQ" placeholder="Malzeme, kategori, marka ya da proje ara…" value="${esc(tlV.q)}" aria-label="Malzeme ara">
+    <select id="tlK" aria-label="Kategori"><option value="">Tüm kategoriler</option>${cats.map(c=>`<option ${tlV.k===c?"selected":""}>${esc(c)}</option>`).join("")}</select>
+    <select id="tlS" aria-label="Sırala"><option value="due" ${tlV.s==="due"?"selected":""}>Sırala: zamanı gelen önce</option><option value="n" ${tlV.s==="n"?"selected":""}>En sık talep edilen</option><option value="last" ${tlV.s==="last"?"selected":""}>En son talep edilen</option><option value="name" ${tlV.s==="name"?"selected":""}>Ada göre</option></select></div>
+  <div class="tq-chips tl-chips">${[["all","Tümü"],["due","⏰ Zamanı gelen"],["reg","↻ Düzenli"],["fav","★ Favoriler"]].map(([k,l])=>`<button class="chip ${tlV.f===k?"on":""}" type="button" data-tlf="${k}">${l} <b>${cnt[k]}</b></button>`).join("")}</div>
+  <div class="tl-list">${A.length?A.map(x=>{const on=tlSel.has(x.k),op=tlOpenK===x.k;
+    return `<div class="tl-it ${on?"on":""} ${x.due?"due":""}"><div class="tl-row"><input type="checkbox" data-tlck="${esc(x.k)}" ${on?"checked":""} aria-label="${esc(x.name)} seç"><button type="button" class="tl-fv ${x.fav?"on":""}" data-tlfav="${esc(x.k)}" title="${x.fav?"Favorilerden çıkar":"Favorilere ekle"}" aria-label="Favori">${x.fav?"★":"☆"}</button>
+      <div class="tl-main" data-tlh="${esc(x.k)}"><div class="tl-nm">${esc(x.name)}</div><div class="tl-meta">${[x.kat,x.marka,x.birim].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join("")}${x.reg?`<span class="tl-reg" title="Talep aralığı ortalama ${x.med} gün">↻ ${x.reg}</span>`:""}${x.due?`<span class="tl-due" title="Düzenli aralığa göre yeniden talep zamanı geldi (beklenen: ${esc(tqFD(x.next))})">⏰ Zamanı geldi</span>`:x.next?`<span title="Düzenli aralığa göre bir sonraki talep">sonraki ~${esc(tqFD(x.next))}</span>`:""}${x.open?`<span class="tl-op">${x.open} açık talep</span>`:""}</div></div>
+      <div class="tl-st"><b>${x.n}×</b><small>son: ${esc(x.last?tqFD(x.last):"—")}</small><small>son miktar: ${esc(x.miktar?tqMQ(x.miktar)+" "+(x.birim||""):"—")}</small></div>
+      <button type="button" class="btn g tl-one" data-tlone="${esc(x.k)}" title="Son bilgilerle yeni talep oluştur">＋ Talep et</button></div>
+      ${op?`<div class="tl-hist"><table><thead><tr><th>Talep tarihi</th><th>Proje</th><th>Miktar</th><th>Termin</th><th>Durum</th><th>Teslim</th></tr></thead><tbody>${x.L.map(r=>`<tr data-tlr="${r.id}"><td>${esc(tqFD(r.tarih))}</td><td>${esc(r.proje||"—")}</td><td>${esc(r.miktar?tqMQ(r.miktar)+" "+(r.birim||""):"—")}</td><td>${esc(r.termin?tqFD(r.termin):"—")}</td><td>${esc(r.durum)}</td><td>${esc(r.teslim?tqFD(r.teslim):"—")}</td></tr>`).join("")}</tbody></table><small class="tag">Toplam: ${Object.entries(x.qty).map(([b,v])=>tqMQ(String(Math.round(v*100)/100))+" "+b).join(" · ")||"—"} · ilk talep ${esc(x.first?tqFD(x.first):"—")} · satıra tıklayınca talep açılır</small></div>`:""}</div>`}).join(""):`<div class="rp-empty">${all.length?"Bu filtreyle eşleşen malzeme yok.":"Henüz talep yok. Talepler eklendikçe kütüphane kendiliğinden oluşur."}</div>`}</div>
+  <div class="tl-foot">${sel.length?`<b>${sel.length} malzeme seçili</b>`:'<span class="tag">Birden çok malzeme seçip tek seferde talep oluşturabilirsin</span>'}
+    <label>Durum<select id="tlDur"><option value="Bekliyor" ${tlV.d!=="Açık"?"selected":""}>Bekliyor</option><option value="Açık" ${tlV.d==="Açık"?"selected":""}>Açık</option></select></label>
+    <label>Proje<input type="text" id="tlPj" list="tqDL2_proje" placeholder="son talepteki proje" value="${esc(tlV.pj||"")}"></label><datalist id="tqDL2_proje">${tqOpts("proje").map(v=>`<option value="${esc(v)}">`).join("")}</datalist>
+    <label>Termin<input type="date" id="tlTer" value="${esc(tlV.ter||"")}"></label>
+    <button class="btn" type="button" id="tlGo" ${sel.length?"":"disabled"}>＋ Seçilenleri talep et (${sel.length})</button></div>`;
+  if(fk!=null){const q=$("#tlQ");q.focus();try{q.setSelectionRange(fk,fk)}catch(e){}}
+}
+/* yeni talep(ler): son talebin kategori, birim, marka, miktar ve projesiyle; durum/proje/termin alttaki seçimlerden */
+function tlCreate(keys){
+  const all=tlBuild(),pick=all.filter(x=>keys.includes(x.k));if(!pick.length)return;
+  const dur=($("#tlDur")||{}).value||"Bekliyor",pj=(($("#tlPj")||{}).value||"").trim(),ter=($("#tlTer")||{}).value||"";
+  const made=pick.map(x=>{const r={id:uid(),tarih:todayS(),no:"",proje:pj||x.proje||"",kat:x.kat||"",malz:x.name,birim:x.birim||"",miktar:x.miktar||"",marka:x.marka||"",acik:"",termin:ter,durum:dur,add:Date.now()};db.talep.push(r);return r});
+  save();tlSel.clear();
+  toastAct(`${made.length} talep oluşturuldu (${dur}). Miktarları kontrol et.`,"Geri al",()=>{const ids=new Set(made.map(r=>r.id));db.talep=db.talep.filter(r=>!ids.has(r.id));save()});
+  return made;
+}
+function tlClick(e){
+  const t=e.target;let x;
+  if(t===$("#tlModal")||t.closest("[data-tlx]")){$("#tlModal").hidden=true;return}
+  if(x=t.closest("[data-tlf]")){tlV.f=x.dataset.tlf;tlVS();tlDraw();return}
+  if(x=t.closest("[data-tlfav]")){const f={...tlFav()},k=x.dataset.tlfav;if(f[k])delete f[k];else f[k]=1;db.settings.tqFav=f;cfgTouch();save(true);tlDraw();return}
+  if(x=t.closest("[data-tlone]")){const m=tlCreate([x.dataset.tlone]);if(m&&m[0]){$("#tlModal").hidden=true;tqV.st=m[0].durum==="Bekliyor"?"Bekliyor":"aktif";tqVS();go("talep");tqEdit=m[0].id;tqFormDraw();const f=$("#tqForm");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}return}
+  if(t.id==="tlGo"){const m=tlCreate([...tlSel]);if(m&&m.length){$("#tlModal").hidden=true;tqV.st=m[0].durum==="Bekliyor"?"Bekliyor":"aktif";tqVS();go("talep");tqSel.clear();m.forEach(r=>tqSel.add(r.id));tqRender()}return}
+  if(x=t.closest("[data-tlr]")){$("#tlModal").hidden=true;tqV.st="all";tqVS();go("talep");tqEdit=x.dataset.tlr;tqFormDraw();return}
+  if(t.closest("input,select,label"))return;
+  if(x=t.closest("[data-tlh]")){tlOpenK=tlOpenK===x.dataset.tlh?"":x.dataset.tlh;tlDraw();return}
+}
+function tlChange(e){
+  const t=e.target;
+  if(t.dataset.tlck){const k=t.dataset.tlck;if(t.checked)tlSel.add(k);else tlSel.delete(k);tlDraw();return}
+  if(t.id==="tlK"){tlV.k=t.value;tlVS();tlDraw()}else if(t.id==="tlS"){tlV.s=t.value;tlVS();tlDraw()}
+  else if(t.id==="tlDur"){tlV.d=t.value;tlVS()}else if(t.id==="tlPj"){tlV.pj=t.value;tlVS()}else if(t.id==="tlTer"){tlV.ter=t.value;tlVS()}
+}
+/* talep formunda malzeme adı yazınca geçmişten doldur */
+function tqMalzFill(inp){
+  const x=tlBuild().find(m=>m.k===tlKey(inp.value));if(!x)return;
+  const box=$("#tqForm");if(!box)return;let n=0;
+  [["kat",x.kat],["birim",x.birim],["marka",x.marka],["miktar",x.miktar?tqMQ(x.miktar):""]].forEach(([k,v])=>{const i=box.querySelector(`[data-tqf="${k}"]`);if(i&&!i.value&&v){i.value=v;n++}});
+  if(n){let h=box.querySelector(".tq-hint2");if(!h){h=document.createElement("small");h.className="tag tq-hint2";inp.closest(".tq-fg").after(h)}h.textContent=`Geçmişten dolduruldu: bu malzeme ${x.n} kez talep edilmiş, son ${tqFD(x.last)}. Miktarı kontrol et.`}
+}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;for(const id of ["tlModal","tfModal"]){const m=document.getElementById(id);if(m&&!m.hidden){e.preventDefault();e.stopPropagation();m.hidden=true;return}}},true);
+GS_CMD.push({t:"Malzeme kütüphanesi",k:"malzeme kütüphane geçmiş talep tekrar düzenli haftalık",fn:()=>{go("talep");tlOpen()}});
 
 /* ===== İş modu =====
    Yalnızca bu cihazda saklanır. Açıkken seçilen sekmeler ve panel kartları CSS ile gizlenir; veriye ve bildirimlere dokunulmaz. */
