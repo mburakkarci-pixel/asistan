@@ -4783,7 +4783,9 @@ function tqFromRows(rows){
     const o={};Object.entries(map).forEach(([k,j])=>o[k]=r[j]);
     if(!TQ_F.some(([k])=>String(o[k]??"").trim()))return;out.push(tqMk(o))});
   const missing=TQ_F.filter(([k])=>map[k]==null).map(([,l])=>l);
-  return{rows:out,header:hi>=0,unknown,missing};
+  /* MALZEME ADI kütüphanede varsa boş kategori, birim ve markayı oradan doldur */
+  let filled=0;if(out.length&&typeof tlBuild==="function"){const lib=new Map(tlBuild().map(x=>[x.k,x]));out.forEach(r=>{const x=lib.get(tlKey(r.malz));if(!x)return;let f=0;[["kat","kat"],["birim","birim"],["marka","marka"]].forEach(([a,b])=>{if(!String(r[a]||"").trim()&&x[b]){r[a]=x[b];f=1}});filled+=f})}
+  return{rows:out,header:hi>=0,unknown,missing,filled};
 }
 let tqPending=null,tqUpdMode=false;
 function tqPreview(res,src){
@@ -4795,7 +4797,7 @@ function tqPreview(res,src){
   const cols=TQ_F.map(([,l])=>`<th>${esc(l)}</th>`).join("");
   $("#tqPrev").innerHTML=`<div class="tq-prev"><div class="row" style="justify-content:space-between"><b>${esc(src)}: ${res.rows.length} satır okundu</b><button class="x" data-tqx aria-label="Kapat">✕</button></div>
     <div class="row tq-pc"><span class="tq-pill ok">${fresh.length} yeni (eklenecek)</span><span class="tq-pill">${dup.length} zaten listede (atlanacak)</span>${changed.length?`<span class="tq-pill warn">${changed.length} tanesi listede aynı talep no + malzemeyle var ama farklı</span>`:""}</div>
-    ${!res.header?'<p class="tag">Başlık satırı bulunamadı; sütunlar şablon sırasında kabul edildi.</p>':""}${res.missing.length&&res.header?`<p class="tag">Dosyada olmayan sütunlar (boş kalacak): ${esc(res.missing.join(", "))}</p>`:""}${res.unknown.length?`<p class="tag">Tanınmayan sütunlar (alınmadı): ${esc(res.unknown.join(", "))}</p>`:""}
+    ${!res.header?'<p class="tag">Başlık satırı bulunamadı; sütunlar şablon sırasında kabul edildi.</p>':""}${res.filled?`<p class="tag">📚 ${res.filled} satırda boş kalan kategori, birim ya da marka Malzeme kütüphanesinden dolduruldu.</p>`:""}${res.missing.length&&res.header?`<p class="tag">Dosyada olmayan sütunlar (boş kalacak): ${esc(res.missing.join(", "))}</p>`:""}${res.unknown.length?`<p class="tag">Tanınmayan sütunlar (alınmadı): ${esc(res.unknown.join(", "))}</p>`:""}
     ${changed.length?`<label class="tag"><input type="checkbox" id="tqUpd"> Farklı olanları yeni satır olarak ekleme, mevcut talebi güncelle</label>`:""}
     ${fresh.length?`<div class="pwrap" style="max-height:260px"><table class="pt tq-t"><thead><tr>${cols}</tr></thead><tbody>${fresh.slice(0,30).map(r=>`<tr>${TQ_F.map(([k,,t])=>`<td>${esc(t==="date"?tqFD(r[k]):r[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${fresh.length>30?`<p class="tag">… ve ${fresh.length-30} satır daha</p>`:""}`:""}
     <div class="row" style="margin-top:8px">${fresh.length?`<button class="btn" id="tqAdd">${fresh.length} talebi listeye ekle</button>`:""}<button class="btn g" data-tqx>Vazgeç</button></div></div>`;
@@ -4910,22 +4912,28 @@ function zipStore(files){
   const cs=cen.reduce((a,b)=>a+b.length,0),E=new DataView(new ArrayBuffer(22));E.setUint32(0,0x06054b50,true);E.setUint16(8,files.length,true);E.setUint16(10,files.length,true);E.setUint32(12,cs,true);E.setUint32(16,off,true);
   return new Blob([...parts,...cen,new Uint8Array(E.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
 }
-function xlsxBlob(head,rows,dateCols,widths,sheet){
+function xlsxBlob(head,rows,dateCols,widths,sheet){return xlsxBook([{name:sheet||"Talepler",head,rows,dateCols,widths}])}
+/* çok sayfalı .xlsx: her sayfa {name, head, rows, dateCols, widths, dv:[{col, ref, n, prompt}]} — dv: açılır liste (veri doğrulama) */
+function xlsxBook(sheets){
   const xe=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"");
   const cn=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
   const serial=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||"");return m?Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-Date.UTC(1899,11,30))/864e5):null};
-  const cell=(v,r,c,hdr)=>{const ref=cn(c)+r;if(hdr)return `<c r="${ref}" t="inlineStr" s="1"><is><t>${xe(v)}</t></is></c>`;if(v===""||v==null)return"";
-    if(dateCols.includes(c)){const n=serial(v);if(n!=null)return `<c r="${ref}" s="2"><v>${n}</v></c>`}
-    if(typeof v==="number"||(/^-?\d+(\.\d+)?$/.test(String(v))&&String(v).length<15&&!/^0\d/.test(String(v))))return `<c r="${ref}"><v>${v}</v></c>`;
-    return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`};
-  const sd=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData><row r="1">${head.map((h,c)=>cell(h,1,c,true)).join("")}</row>${rows.map((r,i)=>`<row r="${i+2}">${r.map((v,c)=>cell(v,i+2,c)).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${cn(head.length-1)}${rows.length+1}"/></worksheet>`;
+  const sheetXml=({head,rows,dateCols,widths,dv})=>{
+    dateCols=dateCols||[];widths=widths||[];
+    const cell=(v,r,c,hdr)=>{const ref=cn(c)+r;if(hdr)return `<c r="${ref}" t="inlineStr" s="1"><is><t>${xe(v)}</t></is></c>`;if(v===""||v==null)return"";
+      if(dateCols.includes(c)){const n=serial(v);if(n!=null)return `<c r="${ref}" s="2"><v>${n}</v></c>`}
+      if(typeof v==="number"||(/^-?\d+(\.\d+)?$/.test(String(v))&&String(v).length<15&&!/^0\d/.test(String(v))))return `<c r="${ref}"><v>${v}</v></c>`;
+      return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`};
+    const dvx=dv&&dv.length?`<dataValidations count="${dv.length}">${dv.map(d=>`<dataValidation type="list" allowBlank="1" showInputMessage="${d.prompt?1:0}" showErrorMessage="0"${d.prompt?` promptTitle="${xe(d.title||"")}" prompt="${xe(d.prompt)}"`:""} sqref="${cn(d.col)}2:${cn(d.col)}${(d.n||1000)+1}"><formula1>${xe(d.ref)}</formula1></dataValidation>`).join("")}</dataValidations>`:"";
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData><row r="1">${head.map((h,c)=>cell(h,1,c,true)).join("")}</row>${rows.map((r,i)=>`<row r="${i+2}">${r.map((v,c)=>cell(v,i+2,c)).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${cn(head.length-1)}${rows.length+1}"/>${dvx}</worksheet>`};
+  const N=sheets.length;
   return zipStore([
-    ["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
     ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-    ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xe(sheet||"Talepler")}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${xe(sheet||"Talepler")}'!$A$1:$${cn(head.length-1)}$${rows.length+1}</definedName></definedNames></workbook>`],
-    ["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((sh,i)=>`<sheet name="${xe(sh.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets><definedNames>${sheets.map((sh,i)=>`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${xe(sh.name)}'!$A$1:$${cn(sh.head.length-1)}$${sh.rows.length+1}</definedName>`).join("")}</definedNames></workbook>`],
+    ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${N+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
     ["xl/styles.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd.mm.yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDEBF7"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
-    ["xl/worksheets/sheet1.xml",sd]
+    ...sheets.map((sh,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(sh)])
   ]);
 }
 const TQ_HEAD=["TALEP TARİHİ","Talep No","PROJE","TALEP KATEGORİSİ","MALZEME ADI","BİRİM","MİKTAR","KALİTE MARKA","AÇIKLAMA","TERMİN TARİHİ"],TQ_W=[14,12,16,20,32,9,10,18,36,15];
@@ -4938,7 +4946,16 @@ function tqExport(list,name){
 $("#tqNew").onclick=()=>{tqEdit="new";tqFormDraw();const f=$('#tqForm [data-tqf="malz"]');if(f)f.focus()};
 $("#tqLib").onclick=tlOpen;
 $("#tqForm2").onclick=()=>{const ids=tqSel.size?[...tqSel]:tqSorted(tqFiltered()).map(r=>r.id);tfOpen(ids,tqSel.size?"sel":"list")};
-$("#tqTpl").onclick=()=>tqDownload(xlsxBlob(TQ_HEAD,[],[0,9],TQ_W,"Talepler"),"Talep_Sablonu.xlsx");
+/* boş şablon: 1. sayfa Talepler (MALZEME ADI açılır listeli), 2. sayfa Malzeme Kütüphanesi (geçmiş taleplerden) */
+function tqTplBook(){
+  const lib=tlBuild().sort((a,b)=>a.name.localeCompare(b.name,"tr")),n=Math.max(lib.length,1),LS="Malzeme Kütüphanesi";
+  const libRows=lib.map(x=>[x.name,x.kat||"",x.birim||"",x.marka||"",x.miktar!==""&&isFinite(+x.miktar)?+x.miktar:x.miktar||"",x.n,x.last||"",x.reg||"",x.fav?"★":""]);
+  return xlsxBook([
+    {name:"Talepler",head:TQ_HEAD,rows:[],dateCols:[0,9],widths:TQ_W,dv:lib.length?[{col:4,ref:`'${LS}'!$A$2:$A$${n+1}`,n:1000,title:"Malzeme adı",prompt:"Listeden seç ya da yeni malzeme yaz. İçe aktarınca boş kalan kategori, birim ve marka kütüphaneden doldurulur."}]:[]},
+    {name:LS,head:["MALZEME ADI","TALEP KATEGORİSİ","BİRİM","KALİTE MARKA","SON MİKTAR","TALEP SAYISI","SON TALEP","DÜZENLİ","FAVORİ"],rows:libRows,dateCols:[6],widths:[40,20,9,18,11,12,13,12,8]}
+  ]);
+}
+$("#tqTpl").onclick=()=>{tqDownload(tqTplBook(),"Talep_Sablonu.xlsx");const n=tlBuild().length;toast(n?`Şablon indiriliyor: Malzeme Kütüphanesi sayfasında ${n} malzeme var; Talepler sayfasında MALZEME ADI hücresinden seçebilirsin.`:"Şablon indiriliyor. Kütüphane henüz boş; talepler eklendikçe dolacak.")};
 $("#tqOut").onclick=()=>{const l=tqSorted(tqFiltered());if(!l.length)return toast("Aktarılacak talep yok.");tqExport(l,"Talepler_"+todayS()+".xlsx")};
 $("#tqPasteB").onclick=()=>{const b=$("#tqPasteBox");b.hidden=!b.hidden;if(!b.hidden)$("#tqPasteT").focus()};
 $("#tqPasteT").addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData).getData("text");if(!t)return;e.preventDefault();tqPasteText(t)});
