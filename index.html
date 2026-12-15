@@ -1029,6 +1029,17 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
  #tfPrintRoot .tf-t thead{display:table-header-group}#tfPrintRoot .tf-t tr{break-inside:avoid}
 }
 @media(max-width:900px){.tf-wrap{grid-template-columns:1fr}.tf-scale.land{zoom:.32}.tf-scale.port{zoom:.45}}
+/* Aktif talepler PDF */
+#taPrintRoot{display:none}
+.ta-page .tf-ht{font-size:18pt}.ta-page .tf-hm{line-height:1.5;font-size:10pt}
+.ta-t td{font-size:9.5pt;height:auto;padding:2px 4px}.ta-t td.b{font-weight:700}.ta-t td small{display:block;font-size:7.5pt;color:#b3261e;font-weight:600}
+.ta-t tr.lt td{background:#fdecea}.ta-lt{color:#b3261e}.ta-ft{margin-top:3mm;font-size:8pt;color:#555;text-align:right}
+@media print{
+ body.ta-printing{display:block!important;background:#fff!important;margin:0!important;min-height:0!important}
+ body.ta-printing>*:not(#taPrintRoot){display:none!important}
+ body.ta-printing #taPrintRoot{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #taPrintRoot .ta-t thead{display:table-header-group}#taPrintRoot .ta-t tr{break-inside:avoid}
+}
 /* Excel tarzı sütun filtresi */
 .xf-b{margin-left:4px;font-size:11px;line-height:1.5;vertical-align:middle;padding:0 4px}
 .tf-page .xf-b,.tf-page caption{display:none}
@@ -1229,6 +1240,7 @@ caption.xf-cap span{margin-right:10px}caption.xf-cap b{color:var(--ink)}
       <button class="btn g" id="tqTpl" type="button">⬇ Boş şablonu indir</button>
       <button class="btn g" id="tqOut" type="button">⇩ Listeyi Excel'e aktar</button>
       <button class="btn g" id="tqLib" type="button" title="Geçmiş taleplerden malzeme listesi: ne kadar sık, en son ne zaman, ne kadar talep edildi; tek tıkla yeniden talep et">📚 Malzeme kütüphanesi</button>
+      <button class="btn g" id="tqActPdf" type="button" title="Tüm aktif talepleri (Açık ve Sipariş verildi) talep tarihine göre sıralı PDF listesi olarak al">⎙ Aktif talepler PDF</button>
       <button class="btn g" id="tqForm2" type="button" title="Seçili taleplerden (seçim yoksa listede görünenlerden) Atölye Talep Formu oluştur; PDF olarak kaydet ya da yazdır">🖨 Talep formu</button>
     </div>
     <p class="tag" style="margin:8px 0 0">Excel düzeni: <b>Talep tarihi · Talep no · Proje · Talep kategorisi · Malzeme adı · Birim · Miktar · Kalite/Marka · Açıklama · Termin tarihi</b> (isteğe bağlı: Durum). Başlık satırı ilk 15 satırın içinde herhangi bir yerde olabilir, sütun sırası önemli değil. Eski .xls dosyalarını önce Excel'de .xlsx olarak kaydet.</p>
@@ -5842,6 +5854,30 @@ function tfXlsxDoc(c,R,date){
   tqDownload(xlsxBlob(head,rows,ter?[7]:[],[10,26,18,36,8,9,16,...(ter?[12]:[]),34],"Talep Formu"),`Talep_Formu_${date}.xlsx`);
 }
 GS_CMD.push({t:"Talep formu oluştur",k:"talep formu atölye form pdf yazdır",fn:()=>{go("talep");const ids=tqSel.size?[...tqSel]:tqSorted(tqFiltered()).map(r=>r.id);tfOpen(ids,tqSel.size?"sel":"list")}});
+
+/* ===== Aktif talepler PDF listesi: en solda talep tarihi, talep tarihine göre sıralı ===== */
+function taHTML(){
+  const c=tfCfg(),td=todayS(),R=(db.talep||[]).filter(tqOpen).sort((a,b)=>{const x=a.tarih||"9999",y=b.tarih||"9999";return x.localeCompare(y)||String(a.termin||"9999").localeCompare(String(b.termin||"9999"))||(a.add||0)-(b.add||0)});
+  const late=R.filter(r=>r.termin&&r.termin<td).length,pj=new Set(R.map(r=>r.proje).filter(Boolean)).size;
+  const cols=[["TALEP\nTARİHİ",8],["TALEP NO",7],["PROJE",13],["TALEP\nKATEGORİSİ",10],["MALZEME ADI",19],["BİRİM",5],["MİKTAR",6],["KALİTE\nMARKA",9],["TERMİN",9],["DURUM",7],["AÇIKLAMA",14]];
+  const cell=v=>esc(v||"");
+  const rows=R.map(r=>{const lt=r.termin&&r.termin<td,d=lt?dN(td)-dN(r.termin):0;
+    return `<tr class="${lt?"lt":""}"><td class="c b">${esc(tqFD(r.tarih)||"—")}</td><td class="c">${cell(r.no)}</td><td>${cell(r.proje)}</td><td>${cell(r.kat)}</td><td>${cell(r.malz)}</td><td class="c">${cell(r.birim)}</td><td class="c">${esc(r.miktar?tqMQ(r.miktar):"")}</td><td>${cell(r.marka)}</td><td class="c">${esc(tqFD(r.termin))}${lt?`<small>${d} gün gecikti</small>`:""}</td><td class="c">${cell(r.durum)}</td><td>${cell(r.acik)}</td></tr>`}).join("");
+  return {n:R.length,html:`<div class="tf-page ta-page"><table class="tf-hd"><tr><td class="tf-hl"><img src="${tfLogo()}" alt=""></td><td class="tf-ht">${esc(c.firm)}<br>AKTİF TALEPLER LİSTESİ</td><td class="tf-hm"><div><b>Tarih:</b> ${esc(tqFD(td))}</div><div><b>Talep:</b> ${R.length}</div><div><b>Proje:</b> ${pj}</div>${late?`<div class="ta-lt"><b>Termini geçen:</b> ${late}</div>`:""}</td></tr></table>
+  <table class="tf-t ta-t"><colgroup>${cols.map(([,w])=>`<col style="width:${w}%">`).join("")}</colgroup><thead><tr>${cols.map(([h])=>`<th>${esc(h).replace(/\n/g,"<br>")}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${cols.length}" class="c" style="padding:8mm">Aktif talep yok.</td></tr>`}</tbody></table>
+  <div class="ta-ft">Açık ve siparişi verilmiş talepler · talep tarihine göre sıralı · ${esc(new Date().toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}))}</div></div>`};
+}
+function taPrint(){
+  const o=taHTML();if(!o.n)return toast("Aktif talep yok.");
+  let root=$("#taPrintRoot");if(!root){root=document.createElement("div");root.id="taPrintRoot";document.body.append(root)}
+  root.innerHTML=o.html;$("#pgStyle").textContent="@page{size:A4 landscape;margin:8mm}";
+  const t0=document.title;document.title="Aktif_Talepler_"+todayS();document.body.classList.add("ta-printing");
+  const done=()=>{document.body.classList.remove("ta-printing");document.title=t0;$("#pgStyle").textContent="";root.innerHTML="";removeEventListener("afterprint",done)};
+  addEventListener("afterprint",done);
+  const imgs=[...root.querySelectorAll("img")];Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(()=>print(),60));
+}
+$("#tqActPdf").onclick=taPrint;
+GS_CMD.push({t:"Aktif talepler PDF",k:"aktif talepler pdf liste yazdır çıktı",fn:()=>{go("talep");taPrint()}});
 
 /* ===== HAZIRLANAN TALEP FORMLARI (Talep Formu PDF sekmesi) =====
    PDF ya da Excel çıktısı alınan her form, o anki satırları ve ayarlarıyla db.tforms içinde saklanır (Gist ile eşitlenir).
