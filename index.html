@@ -6524,12 +6524,12 @@ function wsSideSVG(sd,std,x,by,d,stagShift){
   const lt=wsLeft(sd,std),rt=wsRight(sd,std),ty=by+d*(h/2)+5;
   if(lt)o+=`<text class="ws-t" x="${x-20}" y="${ty}" text-anchor="end">${esc(lt)}</text>`;
   if(rt)o+=`<text class="ws-t" x="${x+20}" y="${ty}">${esc(rt)}</text>`;
-  let yy=by+d*(h+6);
-  if(std==="aws"&&WS_GROOVE.includes(sd.t)){const g=wsN(sd.gap);if(g!=null)o+=`<text class="ws-ts" x="${x}" y="${by+d*(h*0.45)+4}" text-anchor="middle">${esc(wsQ(g))}</text>`}
-  if(sd.co){const cy=yy+d*2;if(sd.co==="flat")o+=`<path class="ws-s" d="M${x-14} ${cy}L${x+14} ${cy}"/>`;
+  /* AWS: sembolden dışarıya doğru sıra → kök aralığı, ağız açısı, yüzey şekli, son işlem harfi */
+  let yy=by+d*(h+4);const gx=x+(["bevel","J","flareB"].includes(sd.t)?2:0),line=(txt,cls)=>{const ty=yy+d*9+5;o+=`<text class="${cls||"ws-t"}" x="${gx}" y="${ty}" text-anchor="middle">${esc(txt)}</text>`;yy+=d*19};
+  if(std==="aws"&&WS_GROOVE.includes(sd.t)){const g=wsN(sd.gap),a=wsN(sd.ang);if(g!=null)line(wsQ(g));if(a!=null)line(wsQ(a)+"°")}
+  if(sd.co){const cy=yy+d*6;if(sd.co==="flat")o+=`<path class="ws-s" d="M${x-14} ${cy}L${x+14} ${cy}"/>`;
     else{const bul=(sd.co==="convex"?1:-1)*d*7;o+=`<path class="ws-s" d="M${x-14} ${cy}Q${x} ${cy+bul} ${x+14} ${cy}"/>`}yy=cy+d*10}
-  if(std==="aws"&&WS_GROOVE.includes(sd.t)){const a=wsN(sd.ang);if(a!=null){o+=`<text class="ws-ts" x="${x}" y="${yy+d*8+4}" text-anchor="middle">${esc(wsQ(a))}°</text>`;yy+=d*16}}
-  if(sd.fin&&std==="aws")o+=`<text class="ws-t" x="${x}" y="${yy+d*10+5}" text-anchor="middle">${esc(sd.fin)}</text>`;
+  if(sd.fin&&std==="aws")line(sd.fin);
   return o;
 }
 function wsSym(st,small){
@@ -6540,7 +6540,7 @@ function wsSym(st,small){
   if(dashed)o+=`<line class="ws-rl ws-dash" x1="${RX0+6}" y1="${RY+7}" x2="${RX1-4}" y2="${RY+7}"/>`;
   /* ok */
   const ax=RX0-110,ay=RY+105;
-  if(st.brk&&sides.some(([,s])=>s.t==="bevel"||s.t==="J"||s.t==="flareB")){const mx=RX0-55,my=RY+52;o+=`<path class="ws-rl" d="M${RX0} ${RY}L${mx} ${my}L${mx-20} ${my+5}L${ax} ${ay}" fill="none"/>`;o+=wsArrowHead(mx-20,my+5,ax,ay)}
+  if(st.brk&&sides.some(([,s])=>s.t==="bevel"||s.t==="J"||s.t==="flareB")){/* kırık ok: tek kırılma — önce eğik, sonra hazırlanacak parçaya doğru dik iner */const mx=RX0-70,my=RY+40,tx=mx-22,ty=ay;o+=`<path class="ws-rl" d="M${RX0} ${RY}L${mx} ${my}L${tx} ${ty}" fill="none" stroke-linejoin="miter"/>`;o+=wsArrowHead(mx,my,tx,ty)}
   else{o+=`<line class="ws-rl" x1="${RX0}" y1="${RY}" x2="${ax}" y2="${ay}"/>`+wsArrowHead(RX0,RY,ax,ay)}
   if(st.around)o+=`<circle class="ws-s" cx="${RX0}" cy="${RY}" r="8"/>`;
   if(st.field)o+=`<path class="ws-rl" d="M${RX0} ${RY}L${RX0} ${RY-44}"/><path class="ws-sf" d="M${RX0} ${RY-44}L${RX0+20} ${RY-37}L${RX0} ${RY-30}Z"/>`;
