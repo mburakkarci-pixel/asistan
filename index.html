@@ -1029,6 +1029,16 @@ body.nav-icon .nbadge{position:absolute;top:2px;right:2px;margin:0;min-width:15p
  #tfPrintRoot .tf-t thead{display:table-header-group}#tfPrintRoot .tf-t tr{break-inside:avoid}
 }
 @media(max-width:900px){.tf-wrap{grid-template-columns:1fr}.tf-scale.land{zoom:.32}.tf-scale.port{zoom:.45}}
+/* kısmi teslim */
+.tq-gc{white-space:nowrap}.tq-gb{border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:2px 7px 4px;cursor:pointer;font:inherit;font-size:13px;position:relative;min-width:30px;font-variant-numeric:tabular-nums}
+.tq-gb.yok{color:var(--mute);opacity:.55;padding:2px 9px}.tr:hover .tq-gb.yok,.tq-r:hover .tq-gb.yok{opacity:1}.tq-gb:hover{border-color:var(--acc)}
+.tq-gb small{color:var(--mute);margin-left:1px}.tq-gb i{position:absolute;left:4px;right:4px;bottom:1px;height:3px;border-radius:2px;background:linear-gradient(90deg,#2e9d5b var(--p),color-mix(in srgb,var(--mute) 25%,transparent) var(--p))}
+.tq-gb.kismi{border-color:#d9822b}.tq-gb.tam{border-color:#2e9d5b}.tq-kal{display:block;font-size:11px;color:#b5601a;text-align:right}.tq-kal.over{color:#3a6ea5}
+.tq-gelbox{max-width:640px;width:calc(100vw - 32px)}.tq-gsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.tq-gsum div{padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--mute) 8%,transparent)}.tq-gsum span{display:block;font-size:12px;color:var(--mute)}.tq-gsum b{font-size:18px}.tq-gsum b.k{color:#b5601a}
+.tq-gbar{position:relative;height:16px;border-radius:8px;background:color-mix(in srgb,var(--mute) 18%,transparent);overflow:hidden;margin-bottom:10px}.tq-gbar i{position:absolute;inset:0 auto 0 0;background:#2e9d5b}.tq-gbar span{position:relative;font-size:11px;font-weight:700;padding-left:8px;line-height:16px}
+.tq-glist{margin-bottom:10px}.tq-glist td.n,.tq-glist th.n{text-align:right}
+.tq-gadd{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.tq-gadd .f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}.tq-gadd .f input{font-size:14px;color:var(--ink);width:140px}.tq-gadd .tq-gn{flex:1;min-width:160px}.tq-gadd .tq-gn input{width:100%}
+.tq-gelf{margin-top:8px;font-size:13.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 /* Aktif talepler PDF */
 #taPrintRoot{display:none}
 .ta-page .tf-ht{font-size:18pt}.ta-page .tf-hm{line-height:1.5;font-size:10pt}
@@ -3467,7 +3477,8 @@ function cxTalepMenu(id){
   const fd=x=>tqFD(x||""),tsv=()=>L().map(x=>[...TQ_F.map(([k,,t])=>t==="date"?fd(x[k]):k==="miktar"?tqMQ(x[k]):String(x[k]||"").replace(/[\t\n]+/g," ")),x.durum||"",fd(x.teslim)].join("\t")).join("\n");
   const done=TQ_DONE(r.durum),it=[];
   if(multi)it.push({t:n+" talep seçili",i:"☑",dis:true,fn:()=>{}});
-  else it.push({t:"Düzenle",i:"✎",fn:()=>{tqEdit=id;tqFormDraw();const f=$("#tqForm");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}});
+  else{it.push({t:"Düzenle",i:"✎",fn:()=>{tqEdit=id;tqFormDraw();const f=$("#tqForm");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}});
+    if(!TQ_DONE(r.durum)||(r.gel||[]).length)it.push({t:(r.gel||[]).length?`Gelen miktar (${tqQf(tqGel(r))}${tqQn(r.miktar)!=null?" / "+tqQf(tqQn(r.miktar)):""})`:"Gelen miktar gir (kısmi teslim)",i:"📦",fn:()=>tqGelOpen(id)})}
   if(multi||!done)it.push({t:multi?"Seçilenleri tamamla (teslim alındı)":"Talebi tamamla (teslim alındı)",i:"✓",fn:()=>setAll("Teslim alındı")});
   if(multi||done)it.push({t:multi?"Seçilenleri yeniden aç":"Yeniden aç",i:"↺",fn:()=>setAll("Açık")});
   if(multi?L().some(x=>tqWait(x.durum)):tqWait(r.durum))it.push({t:multi?"Bekleyenleri aktife al (tarih bugün)":"Aktife al (talep tarihi bugün)",i:"▶",fn:()=>tqActivate(ids)});
@@ -4968,9 +4979,19 @@ function tqActivate(ids){
   toastAct(`${L.length} talep aktife alındı · talep tarihi ${tqFD(td)}`,"Geri al",()=>{old.forEach(([r,t,d])=>{r.tarih=t;r.durum=d});save()});
 }
 function TQ_DONE(s){return s==="Teslim alındı"||s==="İptal"}
+/* --- kısmi teslim: r.gel = [{id, d (tarih), q (miktar), a (not)}] --- */
+const tqQn=v=>{const x=parseFloat(String(v??"").replace(",","."));return isFinite(x)?x:null};
+const tqQf=n=>tqMQ(String(+(+n).toFixed(3)));
+function tqGel(r){return (r.gel||[]).reduce((a,x)=>a+(+x.q||0),0)}
+function tqGelSt(r){const g=tqGel(r),m=tqQn(r.miktar);if(!(r.gel||[]).length||!g)return"yok";return m!=null&&g>=m?"tam":"kismi"}
+const TQ_GL={yok:"Gelmedi",kismi:"Kısmi geldi",tam:"Tamamı geldi"};
+function tqGelTd(r){const L=r.gel||[],g=tqGel(r),m=tqQn(r.miktar),st=tqGelSt(r);
+  if(!L.length)return `<td class="num tq-gc"><button type="button" class="tq-gb yok" data-tqgel="${r.id}" title="Gelen miktar gir (kısmi teslim takibi)" aria-label="Gelen miktar gir">＋</button></td>`;
+  const last=L.map(x=>x.d).sort().pop(),kal=m!=null?m-g:null,pct=m?Math.min(100,g/m*100):100;
+  return `<td class="num tq-gc"><button type="button" class="tq-gb ${st}" data-tqgel="${r.id}" title="${L.length} teslimat · son ${esc(tqFD(last))}${kal>0?" · kalan "+tqQf(kal):""} — açmak için tıkla"><b>${tqQf(g)}</b>${m!=null?`<small>/${tqQf(m)}</small>`:""}<i style="--p:${pct.toFixed(0)}%"></i></button>${kal>0?`<small class="tq-kal">kalan ${tqQf(kal)}</small>`:kal<0?`<small class="tq-kal over">+${tqQf(-kal)} fazla</small>`:""}</td>`}
 /* durum değişince tamamlanma (kapanış) tarihi: teslim alındı ya da iptal olunca o günün tarihi yazılır, yeniden açılınca silinir */
 function tqSetDur(r,v){const old=r.durum;if(old===v)return;r.durum=v;if(TQ_DONE(v)){if(!TQ_DONE(old)||!r.teslim)r.teslim=todayS()}else delete r.teslim}
-const TQ_AL={tarih:["TALEPTARIHI","TARIH","TALEPTARIH"],no:["TALEPNO","TALEPNUMARASI","NO","TALEPNR"],proje:["PROJE","PROJEADI","PROJENO"],kat:["TALEPKATEGORISI","KATEGORI","TALEPKATEGORI"],malz:["MALZEMEADI","MALZEME","URUN","URUNADI","MALZEMEISMI"],birim:["BIRIM"],miktar:["MIKTAR","ADET"],marka:["KALITEMARKA","KALITE","MARKA","KALITEVEMARKA"],acik:["ACIKLAMA","NOT","NOTLAR"],termin:["TERMINTARIHI","TERMIN","TERMINTARIH"],durum:["DURUM"]};
+const TQ_AL={tarih:["TALEPTARIHI","TARIH","TALEPTARIH"],no:["TALEPNO","TALEPNUMARASI","NO","TALEPNR"],proje:["PROJE","PROJEADI","PROJENO"],kat:["TALEPKATEGORISI","KATEGORI","TALEPKATEGORI"],malz:["MALZEMEADI","MALZEME","URUN","URUNADI","MALZEMEISMI"],birim:["BIRIM"],miktar:["MIKTAR","ADET"],marka:["KALITEMARKA","KALITE","MARKA","KALITEVEMARKA"],acik:["ACIKLAMA","NOT","NOTLAR"],termin:["TERMINTARIHI","TERMIN","TERMINTARIH"],durum:["DURUM"],gelen:["GELEN","GELENMIKTAR","GELENADET","GELENMIKTARI"],kalan:["KALAN","KALANMIKTAR","KALANADET"],teslim:["TAMAMLANMATARIHI","TESLIMTARIHI"]};
 const tqHN=s=>String(s||"").toLocaleUpperCase("tr").replace(/İ/g,"I").replace(/Ş/g,"S").replace(/Ğ/g,"G").replace(/Ü/g,"U").replace(/Ö/g,"O").replace(/Ç/g,"C").replace(/[^A-Z0-9]/g,"");
 const tqFieldOf=h=>{const n=tqHN(h);if(!n)return null;for(const[k,a]of Object.entries(TQ_AL))if(a.includes(n))return k;return null};
 /* tarih: Excel seri sayısı, 01.12.2026, 1/12/2026, 2026-12-01 */
@@ -5038,7 +5059,7 @@ function tqFromRows(rows){
   const out=[];let empty=0;
   rows.slice(hi+1).forEach(r=>{if(!r||!r.some(v=>String(v??"").trim()!=="")){empty++;return}
     const o={};Object.entries(map).forEach(([k,j])=>o[k]=r[j]);
-    if(!TQ_F.some(([k])=>String(o[k]??"").trim()))return;out.push(tqMk(o))});
+    if(!TQ_F.some(([k])=>String(o[k]??"").trim()))return;const nr=tqMk(o),gq=tqQn(tqNum(o.gelen));if(gq>0)nr.gel=[{id:uid(),d:todayS(),q:gq,a:"Excel'den aktarıldı"}];out.push(nr)});
   const missing=TQ_F.filter(([k])=>map[k]==null).map(([,l])=>l);
   /* MALZEME ADI kütüphanede varsa boş kategori, birim ve markayı oradan doldur */
   let filled=0;if(out.length&&typeof tlBuild==="function"){const lib=new Map(tlBuild().map(x=>[x.k,x]));out.forEach(r=>{const x=lib.get(tlKey(r.malz));if(!x)return;let f=0;[["kat","kat"],["birim","birim"],["marka","marka"]].forEach(([a,b])=>{if(!String(r[a]||"").trim()&&x[b]){r[a]=x[b];f=1}});filled+=f})}
@@ -5071,13 +5092,14 @@ const tqFD=v=>/^\d{4}-\d\d-\d\d$/.test(v||"")?v.slice(8,10)+"."+v.slice(5,7)+"."
 /* --- liste --- */
 let tqIdF=null,tqXH={};
 /* Talepler: Excel tarzı filtrede bir hücrenin görünen değeri */
-function tqXV(r,k){const v=r[k];if(k==="tarih"||k==="termin"||k==="teslim"||k==="formAt")return v?tqFD(v):"";if(k==="miktar")return v!==""&&v!=null?String(tqMQ(v)):"";return String(v??"").replace(/\s+/g," ").trim()}
+function tqXV(r,k){if(k==="gelen")return TQ_GL[tqGelSt(r)];const v=r[k];if(k==="tarih"||k==="termin"||k==="teslim"||k==="formAt")return v?tqFD(v):"";if(k==="miktar")return v!==""&&v!=null?String(tqMQ(v)):"";return String(v??"").replace(/\s+/g," ").trim()}
 let tqV=(()=>{try{return Object.assign({st:"aktif",q:"",p:"",k:"",sort:"termin",dir:1,near:3,cf:{}},JSON.parse(localStorage.getItem("tqView")||"{}"))}catch(e){return{st:"aktif",q:"",p:"",k:"",sort:"termin",dir:1,near:3,cf:{}}}})();
 if(!tqV.cf||typeof tqV.cf!=="object")tqV.cf={};
 /* sütun filtresi: içerir (büyük/küçük harf ve Türkçe karakter duyarsız) · a|b: biri · !metin: içermeyen · boş / dolu ·
    tarih ve miktarda >, <, >=, <=, = ve aralık (01.12.2026..31.12.2026) */
 function tqCfMatch(r,k,f){
   f=String(f||"").trim();if(!f)return true;
+  if(k==="gelen")return tqGelSt(r)===f.replace(/^=/,"");
   const raw=k==="durum"?r.durum:r[k],isD=k==="tarih"||k==="termin"||k==="teslim",isN=k==="miktar";
   const shown=isD?tqFD(raw):isN?tqMQ(raw):String(raw||""),lo=gsN(f),sv=gsN(shown);
   if(lo==="bos")return !String(raw||"").trim();if(lo==="dolu")return !!String(raw||"").trim();
@@ -5104,6 +5126,7 @@ function tqFiltered(skipX){
     const s=tqState(r);
     if(tqV.st==="aktif"&&!tqOpen(r))return false;
     if(tqV.st==="late"&&s!=="late")return false;if(tqV.st==="near"&&s!=="near")return false;
+    if(tqV.st==="kismi"&&!(!TQ_DONE(r.durum)&&tqGelSt(r)==="kismi"))return false;
     if(TQ_ST.includes(tqV.st)&&r.durum!==tqV.st)return false;
     if(tqV.p&&r.proje!==tqV.p)return false;if(tqV.k&&r.kat!==tqV.k)return false;
     if(q.length){const t=gsN(TQ_F.map(([k])=>r[k]).join(" ")+" "+r.durum);if(!q.every(x=>t.includes(x)))return false}
@@ -5115,6 +5138,7 @@ function tqSorted(arr){
   const k=tqV.sort,d=tqV.dir,num=k==="miktar";
   return arr.slice().sort((a,b)=>{
     if(k==="termin"){const x=(TQ_DONE(a.durum)?2:tqWait(a.durum)?1:0)-(TQ_DONE(b.durum)?2:tqWait(b.durum)?1:0);if(x)return x}
+    if(k==="gelen"){const f=r=>{const g=tqGel(r),m=tqQn(r.miktar);return (r.gel||[]).length?(m?g/m:1):-1};return (f(a)-f(b))*d||(a.add||0)-(b.add||0)}
     let A=a[k]||"",B=b[k]||"";if(!A&&B)return 1;if(A&&!B)return -1;
     const c=num?(+A||0)-(+B||0):String(A).localeCompare(String(B),"tr",{numeric:true});return c*d||(a.add||0)-(b.add||0)});
 }
@@ -5122,7 +5146,7 @@ function tqRender(){
   if(!$("#talep"))return;db.talep=db.talep||[];
   {const b=$("#tqIdBan");if(b){b.hidden=!tqIdF;b.innerHTML=tqIdF?`<div class="tq-idban">📄 Yalnızca <b>${esc(tqIdF.label)}</b> taleplerini görüyorsun (${tqIdF.ids.size}). <button type="button" class="btn g" data-tqidx>✕ Filtreyi kaldır</button></div>`:""}}
   const all=db.talep,act=all.filter(tqOpen),wait=all.filter(r=>tqWait(r.durum)),late=all.filter(r=>tqState(r)==="late"),near=all.filter(r=>tqState(r)==="near");
-  const ch=[["aktif","Aktif",act.length,""],["Bekliyor","⏸ Bekleyen",wait.length,""],["late","Termini geçen",late.length,"bad"],["near",`${tqV.near} gün içinde`,near.length,"warn"],["Sipariş verildi","Sipariş verildi",all.filter(r=>r.durum==="Sipariş verildi").length,""],["Teslim alındı","✓ Tamamlanan",all.filter(r=>r.durum==="Teslim alındı").length,""],["İptal","İptal",all.filter(r=>r.durum==="İptal").length,""],["all","Tümü",all.length,""]];
+  const ch=[["aktif","Aktif",act.length,""],["Bekliyor","⏸ Bekleyen",wait.length,""],["late","Termini geçen",late.length,"bad"],["near",`${tqV.near} gün içinde`,near.length,"warn"],["Sipariş verildi","Sipariş verildi",all.filter(r=>r.durum==="Sipariş verildi").length,""],["kismi","📦 Kısmi gelen",all.filter(r=>!TQ_DONE(r.durum)&&tqGelSt(r)==="kismi").length,""],["Teslim alındı","✓ Tamamlanan",all.filter(r=>r.durum==="Teslim alındı").length,""],["İptal","İptal",all.filter(r=>r.durum==="İptal").length,""],["all","Tümü",all.length,""]];
   $("#tqChips").innerHTML=ch.map(([k,l,n,c])=>`<button class="chip ${tqV.st===k?"on":""} ${c}" data-tqst="${esc(k)}">${esc(l)} <b>${n}</b></button>`).join("");
   const sel=(id,k,lab)=>{const el=$("#"+id),o=tqOpts(k);if(tqV[id==="tqFP"?"p":"k"]&&!o.includes(tqV[id==="tqFP"?"p":"k"]))o.push(tqV[id==="tqFP"?"p":"k"]);el.innerHTML=`<option value="">${lab}</option>`+o.map(x=>`<option>${esc(x)}</option>`).join("");el.value=tqV[id==="tqFP"?"p":"k"]||""};
   sel("tqFP","proje","Tüm projeler");sel("tqFK","kat","Tüm kategoriler");
@@ -5131,9 +5155,10 @@ function tqRender(){
   tqSel.forEach(id=>{if(!all.some(r=>r.id===id))tqSel.delete(id)});
   const ar=k=>tqV.sort===k?(tqV.dir>0?" ▲":" ▼"):"";
   const showDone=["Teslim alındı","İptal","all"].includes(tqV.st)||!!String((tqV.cf||{}).teslim||"").trim()||!!(tqXH.teslim&&tqXH.teslim.size);
-  const COLS2=[...TQ_F.map(([k,l,t])=>[k,l,t]),["durum","Durum"],...(showDone?[["teslim","Tamamlanma","date"]]:[])];
+  const COLS2=[...TQ_F.flatMap(([k,l,t])=>k==="miktar"?[[k,l,t],["gelen","Gelen"]]:[[k,l,t]]),["durum","Durum"],...(showDone?[["teslim","Tamamlanma","date"]]:[])];
   const cfPh=(k,t)=>t==="date"?"ör. 12.2026":k==="miktar"?"ör. >10":"Ara…";
   const cfCell=([k,l,t])=>{const v=(tqV.cf||{})[k]||"";
+    if(k==="gelen")return `<th class="tq-fc"><select data-tqcf="gelen" aria-label="Gelen filtresi" class="${v?"on":""}"><option value="">Tümü</option>${Object.entries(TQ_GL).map(([a,b])=>`<option value="=${a}" ${v==="="+a?"selected":""}>${b}</option>`).join("")}</select></th>`;
     if(k==="durum")return `<th class="tq-fc"><select data-tqcf="durum" aria-label="Durum filtresi" class="${v?"on":""}"><option value="">Tümü</option>${TQ_ST.map(x=>`<option ${("="+x)===v?"selected":""} value="=${esc(x)}">${esc(x)}</option>`).join("")}</select></th>`;
     const dl=["no","proje","kat","malz","birim","marka"].includes(k);
     return `<th class="tq-fc"><input type="search" data-tqcf="${k}" value="${esc(v)}" placeholder="${esc(cfPh(k,t))}" aria-label="${esc(l)} filtresi" class="${v?"on":""}" ${dl?`list="tqCfDL_${k}"`:""} autocomplete="off" title="Yaz: içerenler · a|b: biri · !x: içermeyenler · boş / dolu${t==="date"||k==="miktar"?" · >, <, >=, <=, = ve aralık (a..b)":" · =x: tam eşleşme"}"></th>`};
@@ -5141,9 +5166,9 @@ function tqRender(){
   const cdl=["no","proje","kat","malz","birim","marka"].map(k=>`<datalist id="tqCfDL_${k}">${tqOpts(k).slice(0,300).map(x=>`<option value="${esc(x)}">`).join("")}</datalist>`).join("");
   const body=rows.map(r=>{const s=tqState(r),d=tqDays(r);
     const tm=r.termin?`${esc(tqFD(r.termin))}${s==="late"?`<small>${-d} gün gecikti</small>`:s==="near"?`<small>${d===0?"bugün":d+" gün kaldı"}</small>`:""}`:"";
-    return `<tr class="tq-r ${s}" data-tqid="${r.id}" data-rk="${r.id}"><td class="tq-ck"><input type="checkbox" data-tqck="${r.id}" ${tqSel.has(r.id)?"checked":""} aria-label="Seç"></td>${TQ_F.map(([k,,t])=>k==="termin"?`<td class="tq-tm">${tm}</td>`:`<td class="${k==="miktar"?"num":""}${k==="acik"||k==="malz"?" tq-w":""}" title="${esc(r[k])}">${esc(t==="date"?tqFD(r[k]):k==="miktar"?tqMQ(r[k]):r[k])}</td>`).join("")}<td>${r.formAt?`<span class="tq-fm" title="Talep formuna eklendi: ${esc(tqFD(r.formAt))}">🖨</span>`:""}${tqWait(r.durum)?`<button type="button" class="tq-actb" data-tqact="${r.id}" title="Durumu Açık yapar, talep tarihini bugün olarak atar">▶ Aktife al</button>`:""}<select data-tqdur="${r.id}" aria-label="Durum" class="tq-ds ${tqHN(r.durum).toLowerCase()}">${TQ_ST.map(x=>`<option ${x===r.durum?"selected":""}>${x}</option>`).join("")}</select></td>${showDone?`<td class="tq-cd">${r.teslim?esc(tqFD(r.teslim))+(r.durum==="Teslim alındı"&&/^\d{4}-\d\d-\d\d$/.test(r.termin||"")?(()=>{const g=dN(r.teslim)-dN(r.termin);return g>0?`<small class="lt">termin +${g} gün</small>`:`<small class="ok">zamanında</small>`})():r.durum==="İptal"?'<small>iptal</small>':""):(TQ_DONE(r.durum)?'<span class="tag">—</span>':"")}</td>`:""}</tr>`}).join("");
+    return `<tr class="tq-r ${s}" data-tqid="${r.id}" data-rk="${r.id}"><td class="tq-ck"><input type="checkbox" data-tqck="${r.id}" ${tqSel.has(r.id)?"checked":""} aria-label="Seç"></td>${TQ_F.map(([k,,t])=>(k==="miktar"?c=>c+tqGelTd(r):c=>c)(k==="termin"?`<td class="tq-tm">${tm}</td>`:`<td class="${k==="miktar"?"num":""}${k==="acik"||k==="malz"?" tq-w":""}" title="${esc(r[k])}">${esc(t==="date"?tqFD(r[k]):k==="miktar"?tqMQ(r[k]):r[k])}</td>`)).join("")}<td>${r.formAt?`<span class="tq-fm" title="Talep formuna eklendi: ${esc(tqFD(r.formAt))}">🖨</span>`:""}${tqWait(r.durum)?`<button type="button" class="tq-actb" data-tqact="${r.id}" title="Durumu Açık yapar, talep tarihini bugün olarak atar">▶ Aktife al</button>`:""}<select data-tqdur="${r.id}" aria-label="Durum" class="tq-ds ${tqHN(r.durum).toLowerCase()}">${TQ_ST.map(x=>`<option ${x===r.durum?"selected":""}>${x}</option>`).join("")}</select></td>${showDone?`<td class="tq-cd">${r.teslim?esc(tqFD(r.teslim))+(r.durum==="Teslim alındı"&&/^\d{4}-\d\d-\d\d$/.test(r.termin||"")?(()=>{const g=dN(r.teslim)-dN(r.termin);return g>0?`<small class="lt">termin +${g} gün</small>`:`<small class="ok">zamanında</small>`})():r.durum==="İptal"?'<small>iptal</small>':""):(TQ_DONE(r.durum)?'<span class="tag">—</span>':"")}</td>`:""}</tr>`}).join("");
   const tb=$("#tqTable"),fa=document.activeElement,fk=fa&&fa.dataset&&fa.dataset.tqcf,fs=fk&&fa.tagName==="INPUT"?[fa.selectionStart,fa.selectionEnd]:null;
-  tb.dataset.rz=showDone?"tqd":"tq";
+  tb.dataset.rz=showDone?"tqd2":"tq2";
   tb.innerHTML=head+`<tbody>${body||`<tr><td colspan="${COLS2.length+1}" class="empty">${all.length?"Bu filtreyle eşleşen talep yok."+(tqCfN()?' <button type="button" class="d-lnk2" data-tqcfclr>Sütun filtrelerini temizle</button>':""):"Henüz talep yok. Excel'den içe aktar, yapıştır ya da yeni talep ekle."}</td></tr>`}</tbody>`;
   $("#tqCfDL").innerHTML=cdl;
   rzTable(tb);
@@ -5160,6 +5185,7 @@ function tqFormDraw(){
   const r=tqEdit==="new"?{id:"",durum:"Açık",tarih:todayS()}:(db.talep||[]).find(x=>x.id===tqEdit);if(!r){tqEdit=null;box.innerHTML="";return}
   const dl=k=>`<datalist id="tqDL_${k}">${tqOpts(k).slice(0,k==="malz"?600:400).map(x=>`<option value="${esc(x)}">`).join("")}</datalist>`;
   box.innerHTML=`<div class="tq-form"><div class="row" style="justify-content:space-between"><b>${tqEdit==="new"?"Yeni talep":"Talebi düzenle"}</b><button class="x" data-tqfx aria-label="Kapat">✕</button></div><div class="tq-fg">${TQ_F.map(([k,l,t])=>`<label class="f">${esc(l)}${t==="date"?`<input type="date" data-tqf="${k}" value="${esc(/^\d{4}-\d\d-\d\d$/.test(r[k]||"")?r[k]:"")}">`:k==="acik"?`<textarea data-tqf="${k}" rows="2">${esc(r[k]||"")}</textarea>`:`<input type="text" data-tqf="${k}" value="${esc(k==="miktar"?tqMQ(r[k]):r[k]||"")}" ${["proje","kat","birim","marka","malz"].includes(k)?`list="tqDL_${k}"`:""} ${k==="miktar"?'inputmode="decimal"':""}>`}</label>`).join("")}<label class="f">Durum<select data-tqf="durum">${TQ_ST.map(x=>`<option ${x===r.durum?"selected":""}>${x}</option>`).join("")}</select></label><label class="f" title="Teslim alındı ya da iptal olunca otomatik dolar; elle de değiştirebilirsin">Tamamlanma tarihi<input type="date" id="tqTeslim" value="${esc(/^\d{4}-\d\d-\d\d$/.test(r.teslim||"")?r.teslim:"")}"></label></div>${["proje","kat","birim","marka","malz"].map(dl).join("")}
+  ${tqEdit!=="new"?`<div class="tq-gelf">📦 Gelen: <b>${(r.gel||[]).length?tqQf(tqGel(r))+(tqQn(r.miktar)!=null?" / "+tqQf(tqQn(r.miktar)):"")+` <span class="tag">(${(r.gel||[]).length} teslimat · ${TQ_GL[tqGelSt(r)].toLowerCase()})</span>`:"henüz gelmedi"}</b> <button type="button" class="btn g" data-tqgel="${r.id}">Gelen miktarları yönet</button></div>`:""}
   <div class="row" style="margin-top:8px"><button class="btn" id="tqSave">${tqEdit==="new"?"Ekle":"Kaydet"}</button>${tqEdit!=="new"?'<button class="btn g" id="tqDup">Kopyala</button><button class="btn g danger" id="tqDel">Sil</button>':""}<button class="btn g" data-tqfx>Vazgeç</button></div></div>`;
 }
 /* --- .xlsx yazıcı (kütüphanesiz): sıkıştırmasız zip --- */
@@ -5202,9 +5228,51 @@ function xlsxBook(sheets){
 const TQ_HEAD=["TALEP TARİHİ","Talep No","PROJE","TALEP KATEGORİSİ","MALZEME ADI","BİRİM","MİKTAR","KALİTE MARKA","AÇIKLAMA","TERMİN TARİHİ"],TQ_W=[14,12,16,20,32,9,10,18,36,15];
 function tqDownload(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 function tqExport(list,name){
-  const rows=list.map(r=>[...TQ_F.map(([k])=>k==="miktar"&&r[k]!==""&&isFinite(+r[k])?+r[k]:r[k]||""),r.durum||"",r.teslim||""]);
-  tqDownload(xlsxBlob([...TQ_HEAD,"DURUM","TAMAMLANMA TARİHİ"],rows,[0,9,11],[...TQ_W,16,16],"Talepler"),name);
+  const rows=list.map(r=>{const g=(r.gel||[]).length?tqGel(r):"",m=tqQn(r.miktar);return[...TQ_F.map(([k])=>k==="miktar"&&r[k]!==""&&isFinite(+r[k])?+r[k]:r[k]||""),r.durum||"",r.teslim||"",g,g!==""&&m!=null?+(m-g).toFixed(3):""]});
+  tqDownload(xlsxBlob([...TQ_HEAD,"DURUM","TAMAMLANMA TARİHİ","GELEN MİKTAR","KALAN MİKTAR"],rows,[0,9,11],[...TQ_W,16,16,14,14],"Talepler"),name);
 }
+/* --- kısmi teslim penceresi: gelen miktarları kaydet, tamamı gelince talebi kapat --- */
+let tqGelId=null;
+function tqGelOpen(id){
+  const r=(db.talep||[]).find(x=>x.id===id);if(!r)return;tqGelId=id;
+  let el=$("#tqGelM");
+  if(!el){el=document.createElement("div");el.id="tqGelM";el.className="mback";el.innerHTML='<div class="mbox tq-gelbox" role="dialog" aria-modal="true" aria-label="Gelen miktar"><div id="tqGelB"></div></div>';document.body.append(el);
+    el.addEventListener("click",e=>{const t=e.target;if(t===el||t.closest("[data-tqgx]")){el.hidden=true;return}let x;
+      if(t.id==="tqGelAdd")tqGelAdd();else if(t.id==="tqGelAll")tqGelAdd(true);else if(x=t.closest("[data-tqgdel]"))tqGelDel(x.dataset.tqgdel)});
+    el.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();el.hidden=true}else if(e.key==="Enter"&&e.target.closest(".tq-gadd")&&e.target.tagName==="INPUT"){e.preventDefault();tqGelAdd()}})}
+  el.hidden=false;tqGelDraw();const q=$("#tqGelQ");if(q){q.focus();q.select()}
+}
+function tqGelDraw(){
+  const r=(db.talep||[]).find(x=>x.id===tqGelId),B=$("#tqGelB");if(!r||!B)return;
+  const L=(r.gel||[]).slice().sort((a,b)=>String(a.d).localeCompare(String(b.d))),g=tqGel(r),m=tqQn(r.miktar),kal=m!=null?m-g:null,pct=m?Math.min(100,g/m*100):0,bi=esc(r.birim||"");
+  B.innerHTML=`<div class="tf-top"><div><h3>📦 Gelen miktar</h3><small class="tag">${esc(r.malz||"(malzeme adı yok)")}${r.proje?" · "+esc(r.proje):""}${r.no?" · "+esc(r.no):""} · durum: ${esc(r.durum||"")}</small></div><button class="x" type="button" data-tqgx aria-label="Kapat">✕</button></div>
+  <div class="tq-gsum"><div><span>Talep</span><b>${m!=null?tqQf(m):"—"} ${bi}</b></div><div><span>Gelen</span><b>${tqQf(g)} ${bi}</b></div><div><span>${kal!=null&&kal<0?"Fazla":"Kalan"}</span><b class="${kal>0?"k":""}">${kal!=null?tqQf(Math.abs(kal))+" "+bi:"—"}</b></div></div>
+  ${m?`<div class="tq-gbar" role="progressbar" aria-valuenow="${pct.toFixed(0)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i><span>%${pct.toFixed(0)}</span></div>`:""}
+  <table class="tfl-t tq-glist"><thead><tr><th>Geliş tarihi</th><th class="n">Miktar</th><th>Not (irsaliye no vb.)</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(tqFD(x.d))}</td><td class="n"><b>${tqQf(x.q)}</b> ${bi}</td><td>${esc(x.a||"")}</td><td class="a"><button type="button" class="ib" data-tqgdel="${esc(x.id)}" aria-label="Bu teslimatı sil" title="Sil">✕</button></td></tr>`).join("")||`<tr><td colspan="4" class="tag" style="text-align:center;padding:12px">Henüz gelen kayıt yok.</td></tr>`}</tbody></table>
+  <div class="tq-gadd"><label class="f"><span>Geliş tarihi</span><input type="date" id="tqGelD" value="${todayS()}"></label><label class="f"><span>Gelen miktar ${bi?`(${bi})`:""}</span><input type="text" inputmode="decimal" id="tqGelQ" value="${kal>0?tqQf(kal):""}" placeholder="ör. 20"></label><label class="f tq-gn"><span>Not</span><input type="text" id="tqGelA" placeholder="irsaliye no, tedarikçi…"></label>
+   <button type="button" class="btn" id="tqGelAdd">＋ Ekle</button>${kal>0?`<button type="button" class="btn g" id="tqGelAll" title="Kalan miktarın tamamını bugünkü tarihle kaydet">Kalanın tamamı geldi (${tqQf(kal)})</button>`:""}</div>
+  <p class="tag">Toplam gelen talep miktarına ulaşınca talep otomatik "Teslim alındı" olur; tamamlanma tarihi son gelişin tarihi olur. Kayıt silinip miktar düşerse talep yeniden açılır.</p>`;
+}
+function tqGelAdd(all){
+  const r=(db.talep||[]).find(x=>x.id===tqGelId);if(!r)return;const m=tqQn(r.miktar),g0=tqGel(r);
+  const d=($("#tqGelD")||{}).value||todayS(),q=all?(m!=null?m-g0:null):tqQn(($("#tqGelQ")||{}).value),a=String(($("#tqGelA")||{}).value||"").trim();
+  if(!(q>0))return toast("Gelen miktarı gir.");
+  const snap={gel:JSON.parse(JSON.stringify(r.gel||[])),durum:r.durum,teslim:r.teslim,ga:r.gelAuto,gp:r.gelPrev};
+  r.gel=[...(r.gel||[]),{id:uid(),d:all?todayS():d,q:+q.toFixed(4),a}];
+  let closed=false;if(tqGelSt(r)==="tam"&&!TQ_DONE(r.durum)){r.gelPrev=r.durum;tqSetDur(r,"Teslim alındı");r.teslim=r.gel.map(x=>x.d).sort().pop();r.gelAuto=true;closed=true}
+  save();tqGelDraw();const k=$("#tqGelQ");if(k&&!closed)k.focus();
+  const undo=()=>{r.gel=snap.gel;r.durum=snap.durum;if(snap.teslim)r.teslim=snap.teslim;else delete r.teslim;if(snap.ga)r.gelAuto=snap.ga;else delete r.gelAuto;if(snap.gp)r.gelPrev=snap.gp;else delete r.gelPrev;save();if(!$("#tqGelM").hidden)tqGelDraw()};
+  toastAct(closed?`Tamamı geldi (${tqQf(tqGel(r))}${m!=null?" / "+tqQf(m):""}) · talep "Teslim alındı" olarak kapandı`:`${tqQf(q)} ${r.birim||""} gelen kaydedildi · toplam ${tqQf(tqGel(r))}${m!=null?" / "+tqQf(m):""}`,"Geri al",undo);
+}
+function tqGelDel(gid){
+  const r=(db.talep||[]).find(x=>x.id===tqGelId);if(!r)return;const it=(r.gel||[]).find(x=>x.id===gid);if(!it)return;
+  const snap={gel:JSON.parse(JSON.stringify(r.gel)),durum:r.durum,teslim:r.teslim,ga:r.gelAuto};
+  r.gel=r.gel.filter(x=>x.id!==gid);if(!r.gel.length)delete r.gel;
+  let re=false;if(r.durum==="Teslim alındı"&&r.gelAuto&&tqGelSt(r)!=="tam"){tqSetDur(r,r.gelPrev&&!TQ_DONE(r.gelPrev)?r.gelPrev:"Sipariş verildi");delete r.gelAuto;re=true}
+  save();tqGelDraw();
+  toastAct(re?"Teslimat silindi · talep yeniden açıldı":"Teslimat silindi","Geri al",()=>{r.gel=snap.gel;r.durum=snap.durum;if(snap.teslim)r.teslim=snap.teslim;else delete r.teslim;if(snap.ga)r.gelAuto=true;save();if(!$("#tqGelM").hidden)tqGelDraw()});
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=$("#tqGelM");if(m&&!m.hidden){m.hidden=true;e.stopPropagation()}}},true);
 /* --- olaylar --- */
 $("#tqNew").onclick=()=>{tqEdit="new";tqFormDraw();const f=$('#tqForm [data-tqf="malz"]');if(f)f.focus()};
 $("#tqLib").onclick=tlOpen;
@@ -5254,6 +5322,7 @@ $("#talep").addEventListener("click",e=>{
   if(t.id==="tqBulkAct"){tqActivate([...tqSel]);return}
   if(t.id==="tqBulkForm"){tfOpen([...tqSel],"sel");return}
   {const ab=t.closest&&t.closest("[data-tqact]");if(ab){tqActivate([ab.dataset.tqact]);return}}
+  if(x=t.closest("[data-tqgel]")){tqGelOpen(x.dataset.tqgel);return}
   if(t.closest("input,select,button,a,textarea,.col-rz,.row-rz"))return;
   if(x=t.closest("[data-tqid]")){tqEdit=x.dataset.tqid;tqFormDraw();$("#tqForm").scrollIntoView({block:"nearest",behavior:"smooth"})}
 });
@@ -5265,12 +5334,12 @@ $("#talep").addEventListener("change",e=>{
   if(t.dataset.tqdur){const r=db.talep.find(y=>y.id===t.dataset.tqdur);if(r){tqSetDur(r,t.value);save();if(TQ_DONE(r.durum))toast("Talep kapandı · tamamlanma tarihi: "+tqFD(r.teslim))}return}
   if(t.id==="tqBulkSt"&&t.value){db.talep.forEach(r=>{if(tqSel.has(r.id))tqSetDur(r,t.value)});toast(tqSel.size+" talebin durumu: "+t.value);save();return}
   if(t.id==="tqFP"){tqV.p=t.value;tqVS();tqRender()}else if(t.id==="tqFK"){tqV.k=t.value;tqVS();tqRender()}
-  if(t.dataset.tqcf==="durum"){tqV.cf.durum=t.value;tqVS();tqRender()}
+  if(t.dataset.tqcf==="durum"||t.dataset.tqcf==="gelen"){tqV.cf[t.dataset.tqcf]=t.value;tqVS();tqRender()}
 });
 $("#talep").addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.tqcf||t.tagName==="SELECT")return;tqV.cf[t.dataset.tqcf]=t.value;tqVS();clearTimeout(tqQT);tqQT=setTimeout(tqRender,250)});
 $("#talep").addEventListener("keydown",e=>{const t=e.target;if(t.dataset&&t.dataset.tqcf&&e.key==="Escape"&&t.value){e.preventDefault();e.stopPropagation();t.value="";tqV.cf[t.dataset.tqcf]="";tqVS();tqRender()}});
 function tqXOpen(k,btn){
-  const lab=({durum:"Durum",teslim:"Tamamlanma"})[k]||((TQ_F.find(f=>f[0]===k)||[])[1])||k;
+  const lab=({durum:"Durum",teslim:"Tamamlanma",gelen:"Gelen"})[k]||((TQ_F.find(f=>f[0]===k)||[])[1])||k;
   xfOpen(btn,{btnKey:"tq|"+k,title:lab,
     vals(){const m=new Map();tqFiltered(k).forEach(r=>{const v=tqXV(r,k)||XF_E,e=m.get(v)||{n:0,k:v===XF_E?null:(k==="miktar"?(+r.miktar||0):/^(tarih|termin|teslim)$/.test(k)?dN(r[k]):v.toLocaleLowerCase("tr"))};e.n++;m.set(v,e)});(tqXH[k]||new Set()).forEach(v=>{if(!m.has(v))m.set(v,{n:0,k:null})});return m},
     hid:()=>tqXH[k]||new Set(),set(h){if(h.size)tqXH[k]=h;else delete tqXH[k];const vis=new Set(tqFiltered().map(r=>r.id));[...tqSel].forEach(id=>{if(!vis.has(id))tqSel.delete(id)});tqRender()},
@@ -5964,10 +6033,10 @@ GS_CMD.push({t:"Talep formu oluştur",k:"talep formu atölye form pdf yazdır",f
 function taHTML(){
   const c=tfCfg(),td=todayS(),R=(db.talep||[]).filter(tqOpen).sort((a,b)=>{const x=a.tarih||"9999",y=b.tarih||"9999";return x.localeCompare(y)||String(a.termin||"9999").localeCompare(String(b.termin||"9999"))||(a.add||0)-(b.add||0)});
   const late=R.filter(r=>r.termin&&r.termin<td).length,pj=new Set(R.map(r=>r.proje).filter(Boolean)).size;
-  const cols=[["TALEP\nTARİHİ",8],["TALEP NO",7],["PROJE",13],["TALEP\nKATEGORİSİ",10],["MALZEME ADI",19],["BİRİM",5],["MİKTAR",6],["KALİTE\nMARKA",9],["TERMİN",9],["DURUM",7],["AÇIKLAMA",14]];
+  const hg=R.some(r=>(r.gel||[]).length),cols=[["TALEP\nTARİHİ",8],["TALEP NO",7],["PROJE",13],["TALEP\nKATEGORİSİ",10],["MALZEME ADI",19],["BİRİM",5],["MİKTAR",6],...(hg?[["GELEN",6]]:[]),["KALİTE\nMARKA",9],["TERMİN",9],["DURUM",7],["AÇIKLAMA",14]];
   const cell=v=>esc(v||"");
   const rows=R.map(r=>{const lt=r.termin&&r.termin<td,d=lt?dN(td)-dN(r.termin):0;
-    return `<tr class="${lt?"lt":""}"><td class="c b">${esc(tqFD(r.tarih)||"—")}</td><td class="c">${cell(r.no)}</td><td>${cell(r.proje)}</td><td>${cell(r.kat)}</td><td>${cell(r.malz)}</td><td class="c">${cell(r.birim)}</td><td class="c">${esc(r.miktar?tqMQ(r.miktar):"")}</td><td>${cell(r.marka)}</td><td class="c">${esc(tqFD(r.termin))}${lt?`<small>${d} gün gecikti</small>`:""}</td><td class="c">${cell(r.durum)}</td><td>${cell(r.acik)}</td></tr>`}).join("");
+    return `<tr class="${lt?"lt":""}"><td class="c b">${esc(tqFD(r.tarih)||"—")}</td><td class="c">${cell(r.no)}</td><td>${cell(r.proje)}</td><td>${cell(r.kat)}</td><td>${cell(r.malz)}</td><td class="c">${cell(r.birim)}</td><td class="c">${esc(r.miktar?tqMQ(r.miktar):"")}</td>${hg?`<td class="c">${(r.gel||[]).length?esc(tqQf(tqGel(r))):""}</td>`:""}<td>${cell(r.marka)}</td><td class="c">${esc(tqFD(r.termin))}${lt?`<small>${d} gün gecikti</small>`:""}</td><td class="c">${cell(r.durum)}</td><td>${cell(r.acik)}</td></tr>`}).join("");
   return {n:R.length,html:`<div class="tf-page ta-page"><table class="tf-hd"><tr><td class="tf-hl"><img src="${tfLogo()}" alt=""></td><td class="tf-ht">${esc(c.firm)}<br>AKTİF TALEPLER LİSTESİ</td><td class="tf-hm"><div><b>Tarih:</b> ${esc(tqFD(td))}</div><div><b>Talep:</b> ${R.length}</div><div><b>Proje:</b> ${pj}</div>${late?`<div class="ta-lt"><b>Termini geçen:</b> ${late}</div>`:""}</td></tr></table>
   <table class="tf-t ta-t"><colgroup>${cols.map(([,w])=>`<col style="width:${w}%">`).join("")}</colgroup><thead><tr>${cols.map(([h])=>`<th>${esc(h).replace(/\n/g,"<br>")}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${cols.length}" class="c" style="padding:8mm">Aktif talep yok.</td></tr>`}</tbody></table>
   <div class="ta-ft">Açık ve siparişi verilmiş talepler · talep tarihine göre sıralı · ${esc(new Date().toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}))}</div></div>`};
@@ -5983,7 +6052,7 @@ GS_CMD.push({t:"Aktif talepler PDF",k:"aktif talepler pdf liste yazdır çıktı
    Ayarlar ve kayıtlı şablonlar db.settings.tqPdf / tqPdfP içinde tutulur (Gist ile eşitlenir). */
 const TP_C=[
   ["sira","#","SIRA",3,"c"],["tarih","Talep tarihi","TALEP\nTARİHİ",8,"c"],["no","Talep no","TALEP NO",7,"c"],["proje","Proje","PROJE",13,""],
-  ["kat","Kategori","TALEP\nKATEGORİSİ",10,""],["malz","Malzeme adı","MALZEME ADI",20,""],["birim","Birim","BİRİM",5,"c"],["miktar","Miktar","MİKTAR",6,"c"],
+  ["kat","Kategori","TALEP\nKATEGORİSİ",10,""],["malz","Malzeme adı","MALZEME ADI",20,""],["birim","Birim","BİRİM",5,"c"],["miktar","Miktar","MİKTAR",6,"c"],["gelen","Gelen miktar","GELEN",6,"c"],["kalan","Kalan miktar","KALAN",6,"c"],
   ["marka","Kalite / Marka","KALİTE\nMARKA",9,""],["termin","Termin tarihi","TERMİN",9,"c"],["kalan","Kalan / gecikme","KALAN /\nGECİKME",8,"c"],["durum","Durum","DURUM",8,"c"],
   ["teslim","Tamamlanma tarihi","TAMAM-\nLANMA",8,"c"],["sure","Süre (gün)","SÜRE\n(GÜN)",5,"c"],["formAt","Forma eklendi","FORMA\nEKLENDİ",8,"c"],
   ["acik","Açıklama","AÇIKLAMA",14,""],["ctrl","Kontrol kutusu (☐)","KONTROL",6,"c"],["not","Boş not sütunu","NOT",12,""]];
@@ -6003,7 +6072,7 @@ function tpRows(c){
   R=R.filter(r=>{const d=r[c.df]||"";if(c.from&&(!d||d<c.from))return false;if(c.to&&(!d||d>c.to))return false;
     if(c.pj&&(r.proje||"")!==c.pj)return false;if(c.kt&&(r.kat||"")!==c.kt)return false;
     if(c.late&&!(tqOpen(r)&&r.termin&&r.termin<td))return false;return true});
-  const sv=r=>{const k=c.sort;if(k==="miktar")return +r.miktar||0;if(k==="kalan"){const d=tqDays(r);return tqOpen(r)&&d!=null?d:1e9}if(k==="sure")return tpSure(r)??1e9;return String(r[k]||"").toLocaleLowerCase("tr")};
+  const sv=r=>{const k=c.sort;if(k==="miktar")return +r.miktar||0;if(k==="gelen")return tqGel(r);if(k==="kalan")return (tqQn(r.miktar)||0)-tqGel(r);if(k==="kalan"){const d=tqDays(r);return tqOpen(r)&&d!=null?d:1e9}if(k==="sure")return tpSure(r)??1e9;return String(r[k]||"").toLocaleLowerCase("tr")};
   const cmp=(a,b)=>{const x=sv(a),y=sv(b),ex=x===""||x==null,ey=y===""||y==null;if(ex&&!ey)return 1;if(ey&&!ex)return -1;
     const v=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"tr",{numeric:true});return v*c.dir||(a.add||0)-(b.add||0)};
   R=R.slice().sort(cmp);
@@ -6015,6 +6084,8 @@ function tpCell(k,r,i,c,td){
   if(k==="sira")return String(i+1);
   if(k==="tarih"||k==="teslim"||k==="formAt")return esc(tqFD(r[k]));
   if(k==="miktar")return esc(r.miktar?tqMQ(r.miktar):"");
+  if(k==="gelen")return (r.gel||[]).length?esc(tqQf(tqGel(r))):"";
+  if(k==="kalan"){if(!(r.gel||[]).length)return"";const m=tqQn(r.miktar);return m!=null?esc(tqQf(m-tqGel(r))):""}
   if(k==="termin"){const lt=c.hl&&tqOpen(r)&&r.termin&&r.termin<td;return esc(tqFD(r.termin))+(lt?`<small>${dN(td)-dN(r.termin)} gün gecikti</small>`:"")}
   if(k==="kalan"){if(!tqOpen(r))return"—";const d=tqDays(r);if(d==null)return"";return d<0?`<b class="tp-red">${-d} gün gecikti</b>`:d===0?"bugün":d+" gün"}
   if(k==="sure"){const s=tpSure(r);return s==null?"":String(s)}
@@ -6112,7 +6183,7 @@ function tpClick(e){
   if(t.id==="tpPAdd"){tpPresetAdd();return}
   if(t.id==="tpPrint"){const c=tpCollect();tpSave(c);const R=tpRows(c);if(!R.length)return toast("Listeye girecek talep yok.");tpPrintDoc(tpHTML(c,R),c.paper,String(c.title||"Talep_Listesi").replace(/\s+/g,"_")+"_"+todayS());return}
   if(t.id==="tpXls"){const c=tpCollect();tpSave(c);const R=tpRows(c);if(!R.length)return toast("Listeye girecek talep yok.");const on=c.cols.filter(y=>y[1]).map(y=>TP_C.find(z=>z[0]===y[0])),td=todayS();
-    const val=(k,r,i)=>k==="sira"?i+1:k==="miktar"?(r.miktar!==""&&isFinite(+r.miktar)?+r.miktar:r.miktar||""):k==="kalan"?(tqOpen(r)&&tqDays(r)!=null?tqDays(r):""):k==="sure"?(tpSure(r)??""):k==="ctrl"||k==="not"?"":r[k]||"";
+    const val=(k,r,i)=>k==="gelen"?((r.gel||[]).length?tqGel(r):""):k==="kalan"?((r.gel||[]).length&&tqQn(r.miktar)!=null?tqQn(r.miktar)-tqGel(r):""):k==="sira"?i+1:k==="miktar"?(r.miktar!==""&&isFinite(+r.miktar)?+r.miktar:r.miktar||""):k==="kalan"?(tqOpen(r)&&tqDays(r)!=null?tqDays(r):""):k==="sure"?(tpSure(r)??""):k==="ctrl"||k==="not"?"":r[k]||"";
     const dc=on.map((y,i)=>["tarih","termin","teslim","formAt"].includes(y[0])?i:-1).filter(i=>i>=0);
     tqDownload(xlsxBlob(on.map(y=>y[2].replace(/\n/g," ").replace("- ","")),R.map((r,i)=>on.map(y=>val(y[0],r,i))),dc,on.map(y=>Math.max(8,Math.round(y[3]*1.8))),"Talepler"),String(c.title||"Talep_Listesi").replace(/\s+/g,"_")+"_"+td+".xlsx");return}
 }
